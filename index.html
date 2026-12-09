@@ -94,6 +94,37 @@ button.b.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .card h3{font-size:15px;margin:0 0 6px}
 .card p{margin:0 0 8px}
 pre{background:var(--term);color:#efe8d8;border-radius:8px;padding:12px;margin:0;overflow-x:auto;font:14px/1.6 "IBM Plex Mono",ui-monospace,monospace}
+.side .foot{display:grid;gap:4px;margin:14px 10px 0;font-size:13px;color:var(--soft)}
+.reset{all:unset;cursor:pointer;font-size:13px;color:var(--soft);text-decoration:underline;min-height:32px}
+.reset:focus-visible{outline:2px solid var(--acc)}
+.mods button.locked{color:var(--soft)}
+.ic{width:15px;height:15px;stroke:var(--soft);fill:none;stroke-width:1.7;vertical-align:-2px}
+.ic.ok{stroke:var(--acc);stroke-width:2.4}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font:15px/1.4 "IBM Plex Mono",monospace;z-index:9;width:max-content;max-width:min(92vw,520px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+button.b[aria-pressed=true]{border-color:var(--acc);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card.ex{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.quiz{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.quiz h2{font-size:24px;margin:0 0 4px}
+#qinfo{color:var(--soft);margin:0 0 6px}
+.qq{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0;min-width:0}
+.qq legend{font-weight:600;font-size:17px;padding:0;float:left;width:100%;margin-bottom:10px}
+.opts{clear:both;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:var(--paper)}
+.opt:hover{border-color:var(--ink)}
+.opt input{accent-color:var(--acc);width:18px;height:18px;margin:0;flex:none}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.opt.ans{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 12%,var(--paper))}
+.qq.wrong .opt:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.why{margin:10px 0 0;font-size:15px}
+.qq.right .why{color:var(--acc)}
+.qact{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.res{margin-top:16px;padding:16px;border-radius:12px;border:1.5px solid}
+.res.pass{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.res.fail{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.res p{margin:6px 0 12px}
+.res .b{margin-right:8px}
 foot,footer{display:block;font-size:14px;color:var(--soft);margin-top:24px}
 svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 .nl{font-size:14px;font-weight:700}.loopt{font-size:30px;font-weight:700;fill:color-mix(in srgb,var(--ink) 30%,transparent)}.ns{font-size:13px;fill:var(--soft)}.gl{font-size:13px;font-weight:700;fill:#24211c}
@@ -124,23 +155,25 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 <body>
 <header class="top"><b>DevOps Visual Lab</b><span class="pill">12 modules · step by step</span><span class="pill g" id="prog">Module 1 of 12</span></header>
 <div class="app">
-<aside class="side" aria-label="Modules"><h2>Course</h2><ul class="mods" id="mods"></ul></aside>
+<aside class="side" aria-label="Modules"><h2>Course</h2><ul class="mods" id="mods"></ul><div class="foot"><span id="done"></span><button type="button" class="reset" id="reset">Reset progress</button></div></aside>
 <main class="main">
 <div class="crumb" id="crumb"></div>
 <h1 id="title">DevOps Visual Lab</h1>
 <p class="lede" id="lede">Loading the lesson…</p>
 <div class="pills" id="pills"></div>
 <div class="bar"><div class="stats" id="stats"></div>
-<div class="ctl"><button class="b pri" id="play">Play</button><button class="b" id="replay">Restart</button></div></div>
+<div class="ctl"><button class="b pri" id="play">Play</button><button class="b" id="replay">Restart</button><button class="b" id="audio" aria-pressed="false">Audio: off</button></div></div>
 <div class="cv"><div class="scroll" id="scroll"><svg id="scene" role="img" aria-label="Isometric diagram of the current step"></svg></div>
 <div class="legend"><span><i></i>active now</span><span><i class="n"></i>connection</span><span><i class="x"></i>blocked or failed</span></div></div>
 <div class="cap" id="cap"><div class="capl"><div class="cmd" id="cmd" aria-live="polite"></div><h3 id="sname"></h3><p id="stext" aria-live="polite"></p></div><div class="log" id="log" hidden></div></div>
 <ol class="stepper" id="stepper" aria-label="In this lesson"></ol>
 <div class="nav"><button class="b" id="prev">← Back</button><button class="b pri" id="next">Next →</button></div>
-<div class="cards"><div class="card"><h3>Remember it as</h3><p id="rem"></p></div><div class="card"><h3>Try it yourself</h3><p id="tryp"></p><pre><code id="tryc"></code></pre></div></div>
+<div class="cards"><div class="card"><h3>Remember it as</h3><p id="rem"></p></div><div class="card ex"><h3>Real-life example</h3><p id="ex"></p></div><div class="card"><h3>Try it yourself</h3><p id="tryp"></p><pre><code id="tryc"></code></pre></div></div>
+<section class="quiz" id="quiz" aria-labelledby="qh"><h2 id="qh">Module quiz</h2><p id="qinfo"></p><form id="qform"></form><div id="qres" aria-live="polite"></div></section>
 <footer><b>DevOps Visual Lab</b> · created by Janvi Patel</footer>
 </main>
 </div>
+<div id="toast" role="status" hidden></div>
 <script>
 {
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -309,6 +342,94 @@ steps:[
 {k:'Fix',c:'kubectl scale deployment web --replicas=3',t:'A third server shares the load. CPU drops, the alert resolves by itself, and the graph shows what happened.',s:['40%','32%','resolved','3'],on:'w1 w2 w3:new prom graf alm:hl you',e:['w1>prom','w2>prom','w3>prom|scrape','~prom>alm','alm>you|resolved'],tag:['alm|resolved|g'],n:24}]}
 ];
 
+const EX={
+lifecycle:{ex:"A small online clothes shop wants a 'save for later' button. On Monday the team plans it and writes the code; the pipeline builds and tests it automatically within minutes. By Wednesday it is live. On Friday monitoring shows that people on phones hardly use it, because the button is hidden at the bottom of the page. That feedback goes into next week's plan, and the loop starts again.",
+quiz:[
+["Which two teams does DevOps bring together?",["Design and Marketing","Development and Operations","Sales and Support","Testing and Finance"],1,"Dev builds the software and Ops runs it. DevOps makes them work as one team."],
+["Which phase comes straight after Test?",["Plan","Build","Release","Monitor"],2,"Only tested code is released: Build, Test, then Release and Deploy."],
+["Why is DevOps drawn as a loop?",["Because testing is optional","Because each release teaches you something that feeds the next plan","Because Ops always works before Dev","Because servers restart in a circle"],1,"Monitoring feeds back into planning, so the work never ends in a straight line."],
+["What does CI (continuous integration) mean?",["Every push is built and tested automatically","Code is merged once a year","Servers are installed by hand","Customers test the code"],0,"CI checks every change as soon as it is pushed, so problems are caught early."],
+["Prometheus and Grafana belong to which phase?",["Code","Build","Monitor","Plan"],2,"They collect and show live numbers about the running app."]]},
+linux:{ex:"Your company's website suddenly shows an error. You log in to the server with SSH, run ps aux and see that the web server process has stopped. You read the logs in /var/log, find a typing mistake in a settings file in /etc, fix it and start the service again. These everyday commands are exactly what a cloud support engineer uses during a real incident.",
+quiz:[
+["What does chmod 755 give the file's owner?",["Read only","Read and write","Read, write and run","Nothing"],2,"7 = 4 (read) + 2 (write) + 1 (run)."],
+["Which folder usually holds log files?",["/etc","/var/log","/home","/bin"],1,"/var/log holds logs; /etc holds settings."],
+["What does ps aux show?",["Free disk space","Running processes","File permissions","Open network ports"],1,"ps lists the programs that are running, with their PIDs."],
+["ls -l shows -rw-r--r--. What is that as a number?",["644","755","777","600"],0,"rw- = 6, r-- = 4, r-- = 4."],
+["./run.sh says 'Permission denied'. What is the most likely fix?",["Delete the file","Give it run permission with chmod +x run.sh (or chmod 755)","Restart the computer","Rename it to run.txt"],1,"The file has no x (run) permission yet."]]},
+networking:{ex:"A customer types yourshop.co.uk on their phone. DNS turns the name into the server's IP address, the request travels across the internet to port 443, the AWS security group checks that it is allowed, and the web server replies with 200 OK and the page. If the security group had port 443 closed, the page would just time out, even though the server itself was running perfectly.",
+quiz:[
+["What does DNS do?",["Encrypts traffic","Turns a name like myapp.com into an IP address","Stores files","Blocks ports"],1,"DNS is like the contacts list on your phone: name in, number out."],
+["Which port does HTTPS normally use?",["22","80","443","3306"],2,"443 is HTTPS, 80 is HTTP, 22 is SSH, 3306 is MySQL."],
+["What does the status code 404 mean?",["OK","Not found","Server error","Too many requests"],1,"404 means the page or file does not exist on the server."],
+["The server is running but nobody can reach the site. What is a likely cause?",["The firewall or security group does not allow port 443","DNS is too fast","The code has too many comments","The server has too much memory"],0,"Traffic is blocked before it reaches the server."],
+["What is port 22 used for?",["SSH (logging in to a server)","HTTPS","Databases","DNS"],0,"You use port 22 when you run ssh to log in."]]},
+"system-design":{ex:"A ticket website sells concert tickets. On a normal day one server is enough, but when a big tour goes on sale, thousands of people arrive in the same minute. With a load balancer and auto scaling, new copies of the ticket service start automatically and share the traffic. If one copy crashes, health checks take it out and buyers carry on without noticing.",
+quiz:[
+["What does a load balancer do?",["Stores passwords","Shares incoming requests between several servers","Writes code","Backs up the database"],1,"It spreads the work so no single server is overloaded."],
+["Adding more copies of a server is called…",["Scaling up","Scaling out (horizontal scaling)","Shutting down","Caching"],1,"Scaling up means a bigger machine; scaling out means more machines."],
+["What is the main weakness of a monolith as it grows?",["It cannot use Git","One problem can slow down or break the whole app","It cannot have a database","It cannot use HTTPS"],1,"Everything is in one piece, so one fault affects everything."],
+["How does a load balancer know a copy is broken?",["It guesses","Health checks","Users email it","It never knows"],1,"It regularly asks each copy 'are you OK?' and stops sending traffic to ones that fail."],
+["In microservices, each service…",["Shares one big codebase","Has its own code and data and can be deployed on its own","Must run on the same laptop","Cannot talk to other services"],1,"Small, separate services can be changed and scaled independently."]]},
+git:{ex:"Two developers work on the same shop website. One builds a new checkout page on a branch called checkout; the other fixes a spelling mistake on main. Neither breaks the other's work. When the checkout page is finished and tested, it is merged into main and pushed to GitHub, which automatically starts the CI/CD pipeline.",
+quiz:[
+["What does git add do?",["Uploads to GitHub","Puts changes in the staging area for the next commit","Deletes a file","Creates a branch"],1,"add chooses what goes into the next snapshot."],
+["Straight after git commit, where is the commit?",["Only on your computer (local repo)","On GitHub","In the staging area","Nowhere yet"],0,"It reaches GitHub only when you push."],
+["Which command copies your commits to GitHub?",["git pull","git push","git status","git init"],1,"push sends; pull brings changes down."],
+["Why use a branch?",["To work on a change without affecting main","To delete history","To make the internet faster","To make files smaller"],0,"A branch keeps unfinished work away from main."],
+["Which command shows which files have changed?",["git log","git status","git push","git merge"],1,"Run git status before every add and commit."]]},
+scripting:{ex:"Every morning a support engineer checks that 20 servers are up by logging in to each one, which takes 30 minutes. Instead she writes a bash script with a for loop that pings every server and prints a warning for any that do not answer, then uses cron to run it every 5 minutes. Problems are now spotted within minutes, and nobody has to do it by hand.",
+quiz:[
+["What does #!/bin/bash at the top of a script do?",["Nothing, it is only a comment","Tells Linux to run the file with bash","Deletes the file","Makes it run faster"],1,"This first line is called the shebang."],
+["In for host in web1 web2 web3, how many times does the loop run?",["1","2","3","Forever"],2,"Once for each name in the list."],
+["When does the else part of an if run?",["When the condition is true","When the condition is false","Always","Never"],1,"then runs when it is true; else runs when it is false."],
+["Which tool runs a script on a schedule?",["cron","chmod","grep","ssh"],0,"You add the schedule with crontab -e."],
+["What does */5 * * * * mean in cron?",["Every 5 hours","Every 5 minutes","5 times a day","Every 5th day"],1,"The first field is minutes; */5 means every 5th minute."]]},
+aws:{ex:"An online shop on AWS keeps its web servers in a public subnet so customers can reach them on port 443, and its customer database in a private subnet that the internet cannot reach at all. Product photos are stored in S3. The web servers use an IAM role to read the photos, so no password is ever saved on a server where it could leak.",
+quiz:[
+["What is a VPC?",["A type of database","Your own private network inside AWS","A backup service","A programming language"],1,"VPC stands for Virtual Private Cloud."],
+["Where should the database go?",["In a public subnet","In a private subnet","On your laptop","In S3"],1,"Private subnets have no route from the internet."],
+["What connects a public subnet to the internet?",["An internet gateway","An IAM user","An S3 bucket","CloudWatch"],0,"Plus a route 0.0.0.0/0 pointing at it."],
+["What is a security group?",["A firewall on a resource that controls which ports and sources are allowed","A group of IAM users","A backup plan","A billing alarm"],0,"For example: allow 443 from anyone, allow 22 only from your IP."],
+["What is the safest way for an EC2 server to read files in S3?",["Save access keys in a file on the server","Attach an IAM role to the EC2 instance","Make the bucket public","Email the files"],1,"A role gives temporary permissions, with no keys stored on the server."]]},
+docker:{ex:"A developer's app works on her laptop but crashes on the test server, because the server has an older version of Python. The team puts the app into a Docker image with Python 3.12 inside. Now the same image runs on the laptop, the test server and AWS, and 'it works on my machine' stops being a problem.",
+quiz:[
+["What is the difference between an image and a container?",["They are the same thing","An image is the packaged template; a container is a running copy of it","A container stores images","An image is running and a container is stopped"],1,"Image = frozen meal, container = heated-up meal."],
+["Which file describes how to build an image?",["README.md","Dockerfile","Jenkinsfile","main.tf"],1,"docker build reads the Dockerfile."],
+["In docker run -p 80:5000, what is 80?",["The port inside the container","The port on the host (server)","The number of containers","The memory size"],1,"host:container, so 80 on the server goes to 5000 in the app."],
+["If you delete a container, what happens to its image?",["It is deleted too","It is still there","It turns into a container","It moves to GitHub"],1,"You can start new containers from it at any time."],
+["Where does docker push send an image?",["To a registry such as Docker Hub or Amazon ECR","To your browser","To a Git branch","To the Linux kernel"],0,"Servers then pull it from the registry."]]},
+kubernetes:{ex:"A food delivery app runs 5 copies of its order service on Kubernetes. At 2 am one server fails. Without anyone waking up, Kubernetes notices that only 3 copies are running, starts 2 new ones on the healthy servers, and the Service keeps sending orders to the working pods. Customers never notice.",
+quiz:[
+["What is a pod?",["A server","The smallest thing Kubernetes runs, wrapping one or more containers","A type of database","A YAML editor"],1,"Kubernetes manages pods, not single containers."],
+["Desired is 3 pods but only 2 are running. What does Kubernetes do?",["Nothing","Starts a new pod to get back to 3","Deletes all the pods","Emails you and waits"],1,"This is self-healing: it always works to make actual = desired."],
+["What does a Service do?",["Gives a group of pods one stable address and shares traffic between them","Builds images","Stores passwords in plain text","Creates servers in AWS"],0,"Pods come and go; the Service address stays the same."],
+["Which command changes the number of copies?",["kubectl scale","kubectl delete node","docker build","git merge"],0,"For example: kubectl scale deployment web --replicas=5."],
+["What is a node?",["A worker machine (server) where pods run","A YAML file","A container image","A log file"],0,"A cluster is made of several nodes."]]},
+cicd:{ex:"A developer pushes a change at 4 pm. Jenkins builds it and runs 300 tests. One test fails because the change breaks the password reset. The pipeline stops, nothing reaches customers, and the developer gets an email. She fixes it, pushes again, the tests pass and the fix is live by 4:30, without anyone copying files to a server by hand.",
+quiz:[
+["What usually tells Jenkins that a new push has happened?",["A webhook from GitHub","A phone call","A cron job once a year","The customer's browser"],0,"GitHub calls Jenkins automatically on every push."],
+["In which file are the pipeline stages written?",["Dockerfile","Jenkinsfile","index.html","inventory.ini"],1,"The Jenkinsfile lives in the repo with the code."],
+["The Test stage fails. What should happen?",["Deploy anyway","The pipeline stops, so broken code is not released","Delete the repo","Restart Jenkins"],1,"That is the whole point of automatic tests."],
+["What is the main benefit of CI/CD?",["More manual work","Every change is built, tested and released in the same reliable way","No need for Git any more","Bigger servers"],1,"It removes slow, error-prone manual steps."],
+["Which stage order is correct?",["Deploy → Test → Build","Build → Test → Deploy","Test → Deploy → Build","Deploy → Build → Test"],1,"You can only test what is built, and only deploy what is tested."]]},
+terraform:{ex:"A team needs the same network and servers for testing and for production. Instead of clicking through the AWS console twice and making small mistakes, they write it once in Terraform. terraform apply builds identical copies, and after a training lab, terraform destroy removes everything so there is no surprise bill.",
+quiz:[
+["What does terraform plan do?",["Builds the resources","Shows what would change, without changing anything","Deletes everything","Downloads Docker"],1,"Always read the plan before you apply."],
+["What does the state file store?",["Your passwords","What Terraform has already built, with their IDs","Your Git history","Docker images"],1,"Terraform compares the state with your code to work out changes."],
+["Which command creates the resources?",["terraform init","terraform plan","terraform apply","terraform fmt"],2,"init prepares, plan previews, apply builds."],
+["Why run terraform destroy after a lab?",["To make the code faster","To remove the resources so you are not billed","To update Terraform","To make a backup"],1,"Cloud resources cost money while they exist."],
+["What does terraform init download?",["The provider plugin, for example AWS","Your website","Ubuntu","Jenkins"],0,"The provider is what knows how to talk to AWS."]]},
+monitoring:{ex:"On a Friday evening an online shop's checkout slows down. Grafana shows CPU on one server climbing past 90%. An alert rule fires and Alertmanager sends a Slack message to the on-call engineer, who adds another server. The graph shows CPU dropping and the alert resolves, before most customers notice anything.",
+quiz:[
+["What does Prometheus do?",["Collects and stores metrics by scraping servers","Writes code","Builds images","Hosts websites"],0,"It visits each exporter on a timer and saves the numbers."],
+["What is Grafana mainly used for?",["Dashboards and graphs","Running containers","Storing code","DNS"],0,"It draws the numbers Prometheus stores."],
+["What does an exporter do?",["Shows a server's metrics on a page that Prometheus can read","Deletes logs","Sends emails","Builds the app"],0,"node_exporter, for example, shows CPU, memory and disk on port 9100."],
+["Why does an alert rule say 'for 5m'?",["To ignore short spikes and only alert on real problems","To delay every email by a day","To make the CPU faster","To turn monitoring off"],0,"Otherwise one busy second would wake someone up."],
+["What sends the alert to Slack or email?",["Alertmanager","Grafana","Terraform","Git"],0,"Prometheus decides an alert is firing; Alertmanager delivers it."]]}
+};
+M.forEach(m=>Object.assign(m,EX[m.id]));
+
 /* ---------- isometric drawing ---------- */
 const sv=(n,a,inner='')=>`<${n} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${inner}</${n}>`;
 const poly=(pts,cls,st='')=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" class="${cls}" style="${st}"/>`;
@@ -438,7 +559,7 @@ function render(){
   $('cmd').textContent=step.c;$('sname').textContent=`Step ${st.i+1} of ${mod.steps.length} · ${step.k}`;$('stext').textContent=step.t;
   $('stats').innerHTML=mod.stats.map((l,k)=>`<div class="stat${prev&&prev.s[k]!==step.s[k]?' ch':''}"><span>${e(l)}</span><b>${e(step.s[k])}</b></div>`).join('');
   [...$('stepper').children].forEach((li,k)=>{li.className=k<st.i?'done':k===st.i?'cur':'';li.querySelector('button').setAttribute('aria-current',k===st.i?'step':'false')});
-  $('prev').disabled=st.i===0&&st.m===0;$('next').textContent=st.i===mod.steps.length-1?(st.m<M.length-1?'Next module →':'Finished'):'Next →';$('next').disabled=st.i===mod.steps.length-1&&st.m===M.length-1;
+  const last=st.i===mod.steps.length-1,okq=passed.has(mod.id);$('prev').disabled=st.i===0&&st.m===0;$('next').textContent=last?(okq?(st.m<M.length-1?'Next module →':'Course complete'):'Take the quiz ↓'):'Next →';$('next').disabled=last&&okq&&st.m===M.length-1;
 }
 function chart(n,w){
   const D=[[35,37,34,36,38,35,37,36,39,38,40,42,45,60,78,92,95,96,95,94,70,48,42,40],[30,31,29,30,32,31,30,29,31,30,32,31,30,33,35,34,36,35,34,33,32,31,32,32],[,,,,,,,,,,,,,,,,,,,,30,36,38,38]];
@@ -452,28 +573,76 @@ function chart(n,w){
   if(!n)s+=`<text x="${w/2}" y="${h/2}" text-anchor="middle" style="font-size:13px;fill:var(--soft)">no data yet</text>`;
   return s+'</svg>';
 }
+const PK='dvl-progress',PASS=4;let passed=new Set();
+try{passed=new Set(JSON.parse(localStorage.getItem(PK)||'[]'))}catch(err){}
+const saveP=()=>{try{localStorage.setItem(PK,JSON.stringify([...passed]))}catch(err){}};
+const unlocked=m=>m===0||passed.has(M[m-1].id);
+const LOCK='<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
+const TICK='<svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},4500)}
+function renderMods(){
+  $('mods').innerHTML=M.map((m,k)=>{const lk=!unlocked(k),ok=passed.has(m.id);return `<li><button type="button" data-m="${k}" class="${lk?'locked':''}" aria-label="${e(m.name)}${lk?', locked':ok?', quiz passed':''}"><i style="background:var(--c-${m.col})"></i><span class="num">${String(k+1).padStart(2,'0')}.</span><span>${e(m.name)}</span><small>${lk?LOCK:ok?TICK:m.steps.length}</small></button></li>`}).join('');
+  [...$('mods').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===st.m));
+  $('done').textContent=`${passed.size} of ${M.length} quizzes passed`;
+}
+/* audio */
+const SS=window.speechSynthesis;let audioOn=false,voice=null,sp=0;
+const pickVoice=()=>{try{const vs=SS.getVoices();voice=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(err){}};
+if(SS){pickVoice();SS.onvoiceschanged=pickVoice}else $('audio').hidden=true;
+function speak(text,done){if(!SS||!audioOn){done&&done();return}const me=++sp;try{SS.cancel();const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-GB';u.rate=.95;const fin=()=>{if(me===sp&&done)done()};u.onend=fin;u.onerror=fin;SS.speak(u)}catch(err){done&&done()}}
+const narrate=cb=>{const s=M[st.m].steps[st.i];speak(`Step ${st.i+1}. ${s.k}. ${s.t}`,cb)};
+function stop(){st.playing=false;clearTimeout(st.timer);sp++;if(SS)try{SS.cancel()}catch(err){}$('play').textContent='Play'}
+function playStep(){if(!st.playing)return;narrate(()=>{if(!st.playing)return;st.timer=setTimeout(()=>{if(!st.playing)return;if(st.i>=M[st.m].steps.length-1){stop();if(!passed.has(M[st.m].id))toast('Lesson finished. Take the quiz below to unlock the next module.');return}st.i++;render();playStep()},audioOn?700:3800)})}
+/* modules */
 function openModule(m,push){
+  if(!unlocked(m)){const want=m;while(m>0&&!unlocked(m))m--;toast(`${M[want].name} is locked. Pass the ${M[m].name} quiz to move on.`)}
   stop();st.m=m;st.i=0;const mod=M[m];
   $('crumb').textContent=`Module ${String(m+1).padStart(2,'0')} / ${mod.name}`;
   $('title').textContent=mod.name;$('lede').textContent=mod.lede;
-  $('pills').innerHTML=`<span class="pill">⏱ ${e(mod.time)}</span><span class="pill">${mod.steps.length} steps</span><span class="pill g">Beginner</span>`;
-  $('rem').textContent=mod.rem;$('tryp').textContent=mod.tryp;$('tryc').textContent=mod.tryc;
+  $('pills').innerHTML=`<span class="pill">⏱ ${e(mod.time)}</span><span class="pill">${mod.steps.length} steps</span><span class="pill">${mod.quiz.length}-question quiz</span><span class="pill g">${passed.has(mod.id)?'Quiz passed':'Beginner'}</span>`;
+  $('rem').textContent=mod.rem;$('ex').textContent=mod.ex;$('tryp').textContent=mod.tryp;$('tryc').textContent=mod.tryc;
   $('prog').textContent=`Module ${m+1} of ${M.length}`;
   $('stepper').innerHTML=mod.steps.map((s,k)=>`<li><button type="button" data-k="${k}"><b>${k+1}</b>${e(s.k)}</button></li>`).join('');
-  [...$('mods').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===m));
-  if(push&&location.hash!=='#'+mod.id)history.replaceState(null,'','#'+mod.id);
-  render();
+  if(location.hash!=='#'+mod.id)history.replaceState(null,'','#'+mod.id);
+  renderMods();render();renderQuiz();
 }
-function go(i){const mod=M[st.m];if(i>=mod.steps.length){if(st.m<M.length-1){openModule(st.m+1,true);window.scrollTo({top:0})}return}if(i<0){if(st.m>0){openModule(st.m-1,true);st.i=M[st.m].steps.length-1;render()}return}st.i=i;render()}
-function stop(){clearInterval(st.timer);st.timer=null;$('play').textContent='Play'}
-$('mods').innerHTML=M.map((m,k)=>`<li><button type="button" data-m="${k}"><i style="background:var(--c-${m.col})"></i><span class="num">${String(k+1).padStart(2,'0')}.</span><span>${e(m.name)}</span><small>${m.steps.length}</small></button></li>`).join('');
-$('mods').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){openModule(+b.dataset.m,true);if(innerWidth<960)$('title').scrollIntoView({block:'start'})}});
+function go(i){const mod=M[st.m];
+  if(i>=mod.steps.length){
+    if(passed.has(mod.id)){if(st.m<M.length-1){openModule(st.m+1,true);window.scrollTo({top:0});narrate()}}
+    else{$('quiz').scrollIntoView({block:'start'});toast(`Score ${PASS} out of ${mod.quiz.length} in the quiz to unlock the next module.`)}
+    return}
+  if(i<0){if(st.m>0){openModule(st.m-1,true);st.i=M[st.m].steps.length-1;render();narrate()}return}
+  st.i=i;render();narrate()}
+/* quiz */
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function renderQuiz(){
+  const mod=M[st.m],Q=mod.quiz,next=st.m<M.length-1;
+  $('qinfo').textContent=passed.has(mod.id)?'Passed. You can retake it any time to revise.':`Answer all ${Q.length} questions. Score ${PASS} or more to ${next?'unlock '+M[st.m+1].name:'finish the course'}.`;
+  $('qform').innerHTML=Q.map((q,qi)=>`<fieldset class="qq"><legend><b>${qi+1}.</b> ${e(q[0])}</legend><div class="opts">${shuffle([0,1,2,3]).map(oi=>`<label class="opt"><input type="radio" name="q${qi}" value="${oi}"><span>${e(q[1][oi])}</span></label>`).join('')}</div><p class="why" hidden></p></fieldset>`).join('')+`<div class="qact"><button class="b pri" type="submit" id="qsub" disabled>Check answers</button><span id="qcount">0 of ${Q.length} answered</span></div>`;
+  $('qres').innerHTML='';
+}
+$('qform').addEventListener('change',()=>{const Q=M[st.m].quiz,n=Q.filter((q,qi)=>$('qform').querySelector(`input[name="q${qi}"]:checked`)).length;$('qcount').textContent=`${n} of ${Q.length} answered`;$('qsub').disabled=n<Q.length});
+$('qform').addEventListener('submit',ev=>{ev.preventDefault();const mod=M[st.m],Q=mod.quiz;let score=0;
+  [...$('qform').querySelectorAll('.qq')].forEach((fs,qi)=>{const ch=fs.querySelector('input:checked'),v=ch?+ch.value:-1,ok=v===Q[qi][2];if(ok)score++;
+    fs.classList.add(ok?'right':'wrong');fs.querySelectorAll('input').forEach(inp=>{inp.disabled=true;if(+inp.value===Q[qi][2])inp.parentNode.classList.add('ans')});
+    const w=fs.querySelector('.why');w.hidden=false;w.textContent=(ok?'Correct. ':`Not quite. The answer is: ${Q[qi][1][Q[qi][2]]}. `)+Q[qi][3]});
+  $('qsub').disabled=true;const pass=score>=PASS,next=st.m<M.length-1;
+  if(pass){passed.add(mod.id);saveP();renderMods();render();$('pills').lastElementChild.textContent='Quiz passed';
+    $('qres').innerHTML=`<div class="res pass"><b>You scored ${score} out of ${Q.length}. Passed!</b><p>${next?e(M[st.m+1].name)+' is now unlocked.':'You have finished every module in DevOps Visual Lab.'}</p>${next?`<button class="b pri" type="button" id="qnext">Start ${e(M[st.m+1].name)} →</button>`:''}<button class="b" type="button" id="qretry">Retake quiz</button></div>`}
+  else $('qres').innerHTML=`<div class="res fail"><b>You scored ${score} out of ${Q.length}.</b><p>You need ${PASS} to unlock the next module. Read the explanations above, step through the lesson again, then try again.</p><button class="b pri" type="button" id="qretry">Try again</button></div>`;
+  speak(pass?`You scored ${score} out of ${Q.length}. Passed!`:`You scored ${score} out of ${Q.length}. You need ${PASS} to pass.`);
+});
+$('qres').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='qnext'){openModule(st.m+1,true);window.scrollTo({top:0});narrate()}else if(b.id==='qretry'){renderQuiz();$('quiz').scrollIntoView({block:'start'})}});
+/* controls */
+$('mods').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){openModule(+b.dataset.m,true);narrate();if(innerWidth<960)$('title').scrollIntoView({block:'start'})}});
 $('stepper').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){stop();go(+b.dataset.k)}});
 $('next').addEventListener('click',()=>{stop();go(st.i+1)});
 $('prev').addEventListener('click',()=>{stop();go(st.i-1)});
-$('replay').addEventListener('click',()=>{stop();st.i=0;render()});
-$('play').addEventListener('click',()=>{if(st.timer){stop();return}const mod=M[st.m];if(st.i===mod.steps.length-1){st.i=0;render()}$('play').textContent='Pause';st.timer=setInterval(()=>{if(st.i>=M[st.m].steps.length-1)stop();else{st.i++;render()}},4000)});
-document.addEventListener('keydown',ev=>{if(ev.target.closest('input,textarea'))return;if(ev.key==='ArrowRight'){stop();go(st.i+1)}else if(ev.key==='ArrowLeft'){stop();go(st.i-1)}});
+$('replay').addEventListener('click',()=>{stop();st.i=0;render();narrate()});
+$('play').addEventListener('click',()=>{if(st.playing){stop();return}if(st.i===M[st.m].steps.length-1){st.i=0;render()}st.playing=true;$('play').textContent='Pause';playStep()});
+$('audio').addEventListener('click',()=>{audioOn=!audioOn;$('audio').setAttribute('aria-pressed',String(audioOn));$('audio').textContent=audioOn?'Audio: on':'Audio: off';if(audioOn){if(!st.playing)narrate()}else{sp++;if(SS)try{SS.cancel()}catch(err){}}});
+$('reset').addEventListener('click',ev=>{const b=ev.currentTarget;if(b.dataset.arm){passed.clear();saveP();delete b.dataset.arm;b.textContent='Reset progress';openModule(0,true);toast('Progress reset. All modules after Lifecycle are locked again.')}else{b.dataset.arm='1';b.textContent='Click again to reset';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset progress'},3000)}});
+document.addEventListener('keydown',ev=>{if(ev.target.closest('input,textarea,select'))return;if(ev.key==='ArrowRight'){stop();go(st.i+1)}else if(ev.key==='ArrowLeft'){stop();go(st.i-1)}});
 const fromHash=()=>{const k=M.findIndex(m=>'#'+m.id===location.hash);return k<0?0:k};
 addEventListener('hashchange',()=>{const k=fromHash();if(k!==st.m)openModule(k,false)});
 const ro=new ResizeObserver(()=>{const w=$('scroll').clientWidth;if(w&&w!==st.W){st.W=w;render()}});
