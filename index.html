@@ -103,6 +103,13 @@ pre{background:var(--term);color:#efe8d8;border-radius:8px;padding:12px;margin:0
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font:15px/1.4 "IBM Plex Mono",monospace;z-index:9;width:max-content;max-width:min(92vw,520px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
 select.sel{font:14px "IBM Plex Mono",monospace;max-width:240px;padding:0 10px;cursor:pointer}
 button.b[aria-pressed=true]{border-color:var(--acc);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card.wide{grid-column:1/-1}
+.tscroll{overflow-x:auto}
+.tt{width:100%;border-collapse:collapse;font-size:15px}
+.tt th{text-align:left;font:500 13px "IBM Plex Mono",monospace;color:var(--soft);padding:6px 10px;border-bottom:1px solid var(--line)}
+.tt td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tt td:first-child,.tt td:nth-child(2){white-space:nowrap;font-family:"IBM Plex Mono",monospace}
+@media(max-width:600px){.tt td:nth-child(2){white-space:normal}}
 .card.ex{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .quiz{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
 .quiz h2{font-size:24px;margin:0 0 4px}
@@ -169,7 +176,7 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 <div class="cap" id="cap"><div class="capl"><div class="cmd" id="cmd" aria-live="polite"></div><h3 id="sname"></h3><p id="stext" aria-live="polite"></p></div><div class="log" id="log" hidden></div></div>
 <ol class="stepper" id="stepper" aria-label="In this lesson"></ol>
 <div class="nav"><button class="b" id="prev">← Back</button><button class="b pri" id="next">Next →</button></div>
-<div class="cards"><div class="card"><h3>Remember it as</h3><p id="rem"></p></div><div class="card ex"><h3>Real-life example</h3><p id="ex"></p></div><div class="card"><h3>Try it yourself</h3><p id="tryp"></p><pre><code id="tryc"></code></pre></div></div>
+<div class="cards"><div class="card"><h3>Remember it as</h3><p id="rem"></p></div><div class="card ex"><h3>Real-life example</h3><p id="ex"></p></div><div class="card"><h3>Try it yourself</h3><p id="tryp"></p><pre><code id="tryc"></code></pre></div><div class="card wide" id="tools" hidden><h3>Tools in this loop</h3><div class="tscroll"><table class="tt"><thead><tr><th>Phase</th><th>Tools</th><th>What they do, in one line</th></tr></thead><tbody id="toolsb"></tbody></table></div></div></div>
 <section class="quiz" id="quiz" aria-labelledby="qh"><h2 id="qh">Module quiz</h2><p id="qinfo"></p><form id="qform"></form><div id="qres" aria-live="polite"></div></section>
 <footer><b>DevOps Visual Lab</b> · created by Janvi Patel</footer>
 </main>
@@ -344,7 +351,16 @@ steps:[
 ];
 
 const EX={
-lifecycle:{ex:"A small online clothes shop wants a 'save for later' button. On Monday the team plans it and writes the code; the pipeline builds and tests it automatically within minutes. By Wednesday it is live. On Friday monitoring shows that people on phones hardly use it, because the button is hidden at the bottom of the page. That feedback goes into next week's plan, and the loop starts again.",
+lifecycle:{tools:[
+["Plan","Jira, Trello","A to-do board for the team: what to build next and who is doing it."],
+["Code","Git, GitHub","Git saves every version of your code; GitHub stores those Git repos online."],
+["Build","Docker, Maven","Docker packs the app with everything it needs into an image; Maven builds Java apps."],
+["Test","pytest, Selenium","pytest runs automatic tests on Python code; Selenium clicks through a website like a robot user."],
+["Release","Jenkins, GitHub Actions","Run the pipeline (build, test, deploy) automatically on every push."],
+["Deploy","Kubernetes, Terraform","Kubernetes runs and manages containers across servers; Terraform creates cloud servers and networks from code."],
+["Operate","AWS, Linux","AWS rents you servers, storage and databases; Linux is the operating system most servers run."],
+["Monitor","Prometheus, Grafana","Prometheus collects numbers like CPU and memory every few seconds; Grafana draws them as graphs."]],
+ex:"A small online clothes shop wants a 'save for later' button. On Monday the team plans it and writes the code; the pipeline builds and tests it automatically within minutes. By Wednesday it is live. On Friday monitoring shows that people on phones hardly use it, because the button is hidden at the bottom of the page. That feedback goes into next week's plan, and the loop starts again.",
 quiz:[
 ["Which two teams does DevOps bring together?",["Design and Marketing","Development and Operations","Sales and Support","Testing and Finance"],1,"Dev builds the software and Ops runs it. DevOps makes them work as one team."],
 ["Which phase comes straight after Test?",["Plan","Build","Release","Monitor"],2,"Only tested code is released: Build, Test, then Release and Deploy."],
@@ -608,7 +624,7 @@ function openModule(m,push){
   $('crumb').textContent=`Module ${String(m+1).padStart(2,'0')} / ${mod.name}`;
   $('title').textContent=mod.name;$('lede').textContent=mod.lede;
   $('pills').innerHTML=`<span class="pill">⏱ ${e(mod.time)}</span><span class="pill">${mod.steps.length} steps</span><span class="pill">${mod.quiz.length}-question quiz</span><span class="pill g">${passed.has(mod.id)?'Quiz passed':'Beginner'}</span>`;
-  $('rem').textContent=mod.rem;$('ex').textContent=mod.ex;$('tryp').textContent=mod.tryp;$('tryc').textContent=mod.tryc;
+  $('tools').hidden=!mod.tools;$('toolsb').innerHTML=(mod.tools||[]).map(t=>`<tr><td>${e(t[0])}</td><td><b>${e(t[1])}</b></td><td>${e(t[2])}</td></tr>`).join('');$('rem').textContent=mod.rem;$('ex').textContent=mod.ex;$('tryp').textContent=mod.tryp;$('tryc').textContent=mod.tryc;
   $('prog').textContent=`Module ${m+1} of ${M.length}`;
   $('stepper').innerHTML=mod.steps.map((s,k)=>`<li><button type="button" data-k="${k}"><b>${k+1}</b>${e(s.k)}</button></li>`).join('');
   if(location.hash!=='#'+mod.id)history.replaceState(null,'','#'+mod.id);
