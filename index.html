@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps Visual Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and exact, like a good course app
+   IDEA an engineer's notebook on grid paper: each DevOps tool drawn as an isometric model you can step through
+   PICTURE the isometric scene for the open lesson, with arrows, tags, a moving packet and a console box
+   COLOUR warm grid paper, dark ink, pastel blocks (yellow, blue, lilac, green, peach, pink), green for "now", red for failure
+   TYPE IBM Plex Mono for the app, IBM Plex Sans for reading text
+   LAYOUT laptop: module sidebar left, lesson right (header, live numbers, scene, caption, step timeline). Phone: module strip on top, then the same lesson stacked */
+:root{color-scheme:light dark;--bg:light-dark(#efe9dd,#171613);--paper:light-dark(#f6f2ea,#1e1c18);--panel:light-dark(#fffdf8,#25231e);--ink:light-dark(#24211c,#ede6d6);--soft:light-dark(#6d665a,#a8a091);--line:light-dark(#d9d1c1,#3a362e);--grid:light-dark(rgba(36,33,28,.06),rgba(237,230,214,.05));--acc:light-dark(#178a4c,#4cc985);--red:light-dark(#cf3f3f,#ff7a70);--term:light-dark(#24211c,#0f0e0c);
+--c-y:light-dark(#f6d97f,#d6b65a);--c-b:light-dark(#a9cdf0,#79a9d8);--c-p:light-dark(#cfbbed,#a690d3);--c-g:light-dark(#b5dcaf,#86bf7f);--c-o:light-dark(#f5c391,#d99a5f);--c-k:light-dark(#f4b8cc,#d98aa8);--c-s:light-dark(#dcd5c6,#8e8779);--c-r:light-dark(#f3aaa3,#e07c73);--c-d:light-dark(#57524a,#4c4840)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.mono,h1,h2,h3,button,.side,.top,.crumb,.pill,.stat,.cmd,.stepper,.log{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px max(2vw,16px);border-bottom:1px solid var(--line);background:var(--paper)}
+.top b{font-size:17px}
+.top .pill{margin-left:auto}
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100vh - 56px)}
+@media(min-width:960px){.app{grid-template-columns:260px minmax(0,1fr)}}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:18px 12px}
+.side h2{font-size:13px;font-weight:500;color:var(--soft);margin:0 10px 10px}
+.mods{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.mods button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:4px 2.2em minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 10px 6px 0;border-radius:8px;cursor:pointer;font-size:15px}
+.mods button i{align-self:stretch;border-radius:2px}
+.mods button .num{color:var(--soft);text-align:right}
+.mods button small{font-size:13px;color:var(--soft)}
+.mods button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.mods button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.mods button[aria-current=true]{background:var(--panel);box-shadow:inset 0 -2px 0 var(--acc);font-weight:700}
+@media(max-width:959px){.side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}.side h2{display:none}.mods{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}.mods li{flex:none}.mods button{grid-template-columns:4px auto auto;padding-right:12px}.mods button small{display:none}}
+.main{padding:22px clamp(16px,3vw,40px) 40px;max-width:1240px;width:100%}
+.crumb{font-size:13px;color:var(--soft);margin-bottom:6px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+.lede{color:var(--soft);margin:0 0 12px;max-width:70ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill.g{border-color:color-mix(in srgb,var(--acc) 50%,transparent);color:var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;flex:1 1 480px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.stat span{display:block;font-size:13px;color:var(--soft)}
+.stat b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.ch{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button.b{font-size:15px;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.b:hover{border-color:var(--ink)}
+button.b:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.b:disabled{opacity:.4;cursor:default}
+button.b.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cv{position:relative;border:1px solid var(--line);border-radius:14px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.scroll{overflow-x:auto;overflow-y:hidden;border-radius:14px}
+.scroll svg{display:block}
+.log{background:var(--panel);border:1px solid var(--ink);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 15%,transparent)}
+.log h3{font-size:13px;font-weight:500;color:var(--soft);margin:0 0 4px}
+.log div{white-space:pre-wrap;overflow-wrap:anywhere}
+.log .r{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.log .g{color:var(--acc)}
+.log .h{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);padding:0 14px 10px}
+@media(max-width:700px){.legend::after{content:"Swipe the diagram sideways to see all of it.";flex-basis:100%;color:var(--ink)}}
+.legend i{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--acc);vertical-align:middle;margin-right:6px}
+.legend i.x{border-top:2px dashed var(--red)}.legend i.n{border-top:1.5px solid var(--soft)}
+.cap{display:grid;gap:14px;margin:14px 0}
+.capl{display:grid;gap:10px;align-content:start}
+@media(min-width:760px){.cap.haslog{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.cmd{background:var(--term);color:#efe8d8;border-radius:10px;padding:12px 14px;font-size:14px;min-height:48px;overflow-wrap:anywhere}
+.cmd::before{content:"$ ";color:#7fd6a3}
+.cap h3{font-size:17px;margin:0 0 2px}
+.cap p{margin:0;font-size:17px}
+.stepper{list-style:none;margin:0 0 16px;padding:12px 4px 4px;display:flex;overflow-x:auto;border-top:1px solid var(--line)}
+.stepper li{flex:1 0 82px;position:relative;text-align:center}
+.stepper li::before{content:"";position:absolute;top:21px;left:-50%;width:100%;border-top:2px solid var(--line)}
+.stepper li:first-child::before{display:none}
+.stepper li.done::before,.stepper li.cur::before{border-color:var(--ink)}
+.stepper button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-height:44px;font-size:13px;color:var(--soft);position:relative}
+.stepper button b{width:26px;height:26px;margin-top:8px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;font-size:13px;color:var(--soft)}
+.stepper .done b{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.stepper .cur b{border-color:var(--acc);background:var(--acc);color:var(--paper)}
+.stepper .cur button{color:var(--ink);font-weight:700}
+.stepper button:focus-visible b{outline:2px solid var(--acc);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-bottom:24px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-size:15px;margin:0 0 6px}
+.card p{margin:0 0 8px}
+pre{background:var(--term);color:#efe8d8;border-radius:8px;padding:12px;margin:0;overflow-x:auto;font:14px/1.6 "IBM Plex Mono",ui-monospace,monospace}
+foot,footer{display:block;font-size:14px;color:var(--soft);margin-top:24px}
+svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
+.nl{font-size:14px;font-weight:700}.loopt{font-size:30px;font-weight:700;fill:color-mix(in srgb,var(--ink) 30%,transparent)}.ns{font-size:13px;fill:var(--soft)}.gl{font-size:13px;font-weight:700;fill:#24211c}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.edge{fill:none;stroke:var(--soft);stroke-width:1.6}
+.edge.on{stroke:var(--acc);stroke-width:2.6;stroke-dasharray:8 6;animation:flow .8s linear infinite}
+.edge.bad{stroke:var(--red);stroke-width:2.2;stroke-dasharray:4 5}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.pk{fill:var(--acc)}
+.ep rect{fill:var(--panel);stroke:var(--line)}.ep.on rect{stroke:var(--acc)}.ep.bad rect{stroke:var(--red)}.ep.bad text{fill:var(--red)}
+.ep text{font-size:13px}
+.tg rect{stroke:var(--ink);stroke-width:1.2}.tg text{font-size:13px;font-weight:700;fill:#24211c}
+.tg.a rect{fill:var(--c-y)}.tg.g rect{fill:var(--c-g)}.tg.r rect{fill:var(--c-r)}.tg.b rect{fill:var(--c-b)}
+.ol{stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.ol.hl{stroke:var(--acc);stroke-width:2.6}.ol.bad{stroke:var(--red);stroke-width:2.6}
+.glow{fill:color-mix(in srgb,var(--acc) 28%,transparent)}
+.glow.bad{fill:color-mix(in srgb,var(--red) 25%,transparent)}
+.shadow{fill:color-mix(in srgb,var(--ink) 10%,transparent)}
+.plate{stroke:var(--soft);stroke-width:1.3;stroke-dasharray:6 5}
+.pl{font-size:13px;font-weight:700;fill:var(--soft)}
+.dim{opacity:.28}
+.pop{animation:pop .55s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.85)}}
+.fade{animation:fd .5s both}@keyframes fd{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.edge.on,.pop,.fade{animation:none}.pk{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><b>DevOps Visual Lab</b><span class="pill">12 modules · step by step</span><span class="pill g" id="prog">Module 1 of 12</span></header>
+<div class="app">
+<aside class="side" aria-label="Modules"><h2>Course</h2><ul class="mods" id="mods"></ul></aside>
+<main class="main">
+<div class="crumb" id="crumb"></div>
+<h1 id="title">DevOps Visual Lab</h1>
+<p class="lede" id="lede">Loading the lesson…</p>
+<div class="pills" id="pills"></div>
+<div class="bar"><div class="stats" id="stats"></div>
+<div class="ctl"><button class="b pri" id="play">Play</button><button class="b" id="replay">Restart</button></div></div>
+<div class="cv"><div class="scroll" id="scroll"><svg id="scene" role="img" aria-label="Isometric diagram of the current step"></svg></div>
+<div class="legend"><span><i></i>active now</span><span><i class="n"></i>connection</span><span><i class="x"></i>blocked or failed</span></div></div>
+<div class="cap" id="cap"><div class="capl"><div class="cmd" id="cmd" aria-live="polite"></div><h3 id="sname"></h3><p id="stext" aria-live="polite"></p></div><div class="log" id="log" hidden></div></div>
+<ol class="stepper" id="stepper" aria-label="In this lesson"></ol>
+<div class="nav"><button class="b" id="prev">← Back</button><button class="b pri" id="next">Next →</button></div>
+<div class="cards"><div class="card"><h3>Remember it as</h3><p id="rem"></p></div><div class="card"><h3>Try it yourself</h3><p id="tryp"></p><pre><code id="tryc"></code></pre></div></div>
+<footer><b>DevOps Visual Lab</b> · created by Janvi Patel</footer>
+</main>
+</div>
+<script>
+{
+const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+/* ---------- course content ---------- */
+const M=[
+{id:'lifecycle',name:'Lifecycle',col:'y',time:'4 min',lede:'Every tool in this course has a place in one loop. Dev builds the software, Ops runs it, and feedback joins them.',
+rem:'A loop that never stops: Dev on one side, Ops on the other, and what you learn from monitoring carried back to planning.',tryp:'Without looking, name one tool for each phase. Then step through the loop to check.',tryc:'Plan    → ?\nCode    → ?\nBuild   → ?\nTest    → ?\nRelease → ?\nDeploy  → ?\nOperate → ?\nMonitor → ?',
+stats:['Phase','Team','Example tool'],
+nodes:{plan:['cube',0,0,'Plan','boards','y','PL'],code:['laptop',0,-1.6,'Code','Git'],build:['stack',0,-3.2,'Build','Docker','b'],test:['cube',0,-4.8,'Test','pytest','g','✓'],release:['cube',3,-4.8,'Release','Jenkins','k','RL'],deploy:['cube',3,-3.2,'Deploy','Kubernetes','b','K8'],operate:['cyl',3,-1.6,'Operate','AWS','p'],monitor:['cube',3,0,'Monitor','Prometheus','o','MO']},
+loop:true,
+steps:[
+{k:'Loop',c:'(the DevOps loop)',t:'DevOps joins two teams: Dev builds the software and Ops runs it. The work goes round this loop again and again, not in a straight line.',s:['all 8','Dev + Ops','—'],on:'*',e:['~plan>code','~code>build','~build>test','~test>release','~release>deploy','~deploy>operate','~operate>monitor','~monitor>plan']},
+{k:'Plan, code',c:'git commit -m "Add login page"',t:'Plan and code: the team agrees what to build, writes it, and saves it in Git.',s:['Plan → Code','Dev','Git'],on:'* plan:hl code:hl',e:['plan>code|idea → code','~code>build','~build>test','~test>release','~release>deploy','~deploy>operate','~operate>monitor','~monitor>plan']},
+{k:'Build, test',c:'docker build -t myapp . && pytest',t:'Build and test: the code is packaged and checked automatically, so mistakes are caught early.',s:['Build → Test','Dev','Docker, pytest'],on:'* build:hl test:hl',e:['~plan>code','code>build|package','build>test|check','~test>release','~release>deploy','~deploy>operate','~operate>monitor','~monitor>plan']},
+{k:'Release, deploy',c:"stage('Deploy') { sh './deploy.sh' }",t:'Release and deploy: a pipeline ships the tested version to servers, often many times a day.',s:['Release → Deploy','Ops','Jenkins, Kubernetes'],on:'* release:hl deploy:hl',e:['~plan>code','~code>build','~build>test','test>release|passed','release>deploy|ship','~deploy>operate','~operate>monitor','~monitor>plan']},
+{k:'Operate, monitor',c:'kubectl get pods',t:'Operate and monitor: the app runs in the cloud and its numbers are watched all the time.',s:['Operate → Monitor','Ops','AWS, Prometheus'],on:'* operate:hl monitor:hl',e:['~plan>code','~code>build','~build>test','~test>release','~release>deploy','deploy>operate|live','operate>monitor|metrics','~monitor>plan']},
+{k:'Feedback',c:'(feedback → plan)',t:'What monitoring shows goes back into planning, and the loop starts again. That feedback is the heart of DevOps.',s:['Monitor → Plan','both','all of them'],on:'* monitor:hl plan:hl',e:['~plan>code','~code>build','~build>test','~test>release','~release>deploy','~deploy>operate','~operate>monitor','monitor>plan|feedback']}]},
+
+{id:'linux',name:'Linux',col:'g',time:'6 min',lede:'Almost every server runs Linux. You log in over SSH and control it with commands: files, permissions and running programs.',
+rem:'A building. Folders are rooms starting from the front door /, permissions are the keys, processes are the people working inside.',tryp:'On an EC2 instance or WSL, make a script and run it.',tryc:'mkdir app && cd app\necho \'echo "Hello from Linux"\' > run.sh\nls -l run.sh\nchmod 755 run.sh\n./run.sh\nps aux | head',
+stats:['Folder','run.sh','Processes'],log:'terminal',
+nodes:{you:['laptop',-1.6,1,'You','ssh client'],sh:['cube',1.6,1,'bash','the shell','s','$_'],file:['doc',1.6,-1.4,'app/run.sh','a file','y'],sshd:['cube',4,-1.7,'sshd','PID 812','b'],nginx:['cube',4,0,'nginx','PID 950','b'],proc:['cube',4,1.7,'run.sh','PID 2048','g']},
+plates:[{ids:['sh','file','sshd','proc'],label:'EC2 · UBUNTU',pad:.85}],
+steps:[
+{k:'Log in',c:'ssh ubuntu@ec2-host && pwd',t:'You log in over SSH and land in your home folder. Everything in Linux hangs off one tree that starts at / (root).',s:['/home/ubuntu','—','2'],on:'you:hl sh:hl sshd nginx',e:['you>sh|ssh :22'],log:['$ pwd','/home/ubuntu','$ ls /','bin  etc  home  var  ...']},
+{k:'Make file',c:'mkdir -p app && touch app/run.sh',t:'mkdir makes a folder and touch makes an empty file. Your new script now sits in the tree.',s:['/home/ubuntu','created','2'],on:'you sh file:new sshd nginx',e:['~you>sh','sh>file|touch'],log:['$ ls app','run.sh']},
+{k:'Permissions',c:'ls -l app/run.sh',t:'Every file has three permission sets: owner, group and others. r is read, w is write, x is run. Nobody can run this file yet.',s:['/home/ubuntu','644 rw-r--r--','2'],on:'you sh file:hl sshd nginx',e:['~you>sh','~sh>file'],tag:['file|rw-r--r--|r'],log:['$ ls -l app/run.sh','-rw-r--r-- 1 ubuntu ubuntu 0 run.sh']},
+{k:'chmod',c:'chmod 755 app/run.sh',t:'7 = rwx (4+2+1) and 5 = r-x (4+1). The owner can now edit and run it; everyone else can read and run it.',s:['/home/ubuntu','755 rwxr-xr-x','2'],on:'you sh file:hl sshd nginx',e:['~you>sh','~sh>file'],tag:['file|rwxr-xr-x|g'],log:['$ chmod 755 app/run.sh','$ ls -l app/run.sh','+-rwxr-xr-x 1 ubuntu ubuntu 0 run.sh']},
+{k:'Run',c:'./app/run.sh &',t:'Running a program creates a process with its own ID, the PID. The & keeps it running in the background.',s:['/home/ubuntu','755','3'],on:'you sh file sshd nginx proc:new',e:['~you>sh','file>proc|runs as'],tag:['proc|PID 2048|g'],log:['$ ./app/run.sh &','[1] 2048']},
+{k:'ps',c:'ps aux',t:'ps lists running processes. A server always has others too: sshd lets you log in, nginx serves web pages.',s:['/home/ubuntu','755','3'],on:'you sh file sshd:hl nginx:hl proc:hl',e:['~you>sh','~file>proc'],log:['$ ps aux','  PID COMMAND','  812 sshd','  950 nginx','>2048 run.sh']},
+{k:'kill',c:'kill 2048',t:'kill stops a process by its PID. The file is still on disk; only the running copy has stopped.',s:['/home/ubuntu','755','2'],on:'you sh file sshd nginx proc:bad',e:['~you>sh','!sh>proc|kill 2048'],tag:['proc|stopped|r'],log:['$ kill 2048','![1]+ Terminated  ./app/run.sh']}]},
+
+{id:'networking',name:'Networking',col:'b',time:'5 min',lede:'What happens between typing a web address and seeing the page: DNS, IP addresses, ports, firewalls and status codes.',
+rem:'Posting a letter. DNS finds the street address, the port is the flat number, the firewall is the security guard at the door.',tryp:'Follow a real request from your own computer.',tryc:'nslookup github.com\nping -c 3 github.com\ncurl -I https://github.com',
+stats:['Hop','Time so far','Port','Status'],log:'request',
+nodes:{you:['laptop',0,0,'Browser','your laptop'],dns:['cube',0,-2.4,'DNS','resolver','y','DNS'],rt:['cube',2.4,0,'Router','internet','s','RT'],fw:['cube',4.8,0,'Firewall','security group','o','FW'],srv:['cube',7.2,0,'Web server','nginx :443','b','WEB']},
+plates:[{ids:['fw','srv'],label:'AWS VPC',pad:.8}],
+steps:[
+{k:'Type URL',c:'open https://myapp.com',t:'You type a name, but computers find each other by number: an IP address. So the first job is to look the name up.',s:['browser','0 ms','—','waiting'],on:'you:hl dns rt fw srv',e:['~you>dns','~you>rt','~rt>fw','~fw>srv'],log:['GET https://myapp.com']},
+{k:'Ask DNS',c:'nslookup myapp.com',t:'Your computer asks a DNS resolver: what is the address for myapp.com?',s:['DNS','20 ms','53','asking'],on:'you dns:hl rt fw srv',e:['you>dns|myapp.com ?','~you>rt','~rt>fw','~fw>srv'],log:['GET https://myapp.com','> who is myapp.com?']},
+{k:'Answer',c:'nslookup myapp.com   (answer)',t:'DNS replies with an A record: the IP address. It is cached for a few minutes, so the next lookup is instant.',s:['DNS','25 ms','53','found'],on:'you:hl dns rt fw srv',e:['dns>you|A 203.0.113.10','~you>rt','~rt>fw','~fw>srv'],tag:['dns|cached 5 min|a'],log:['GET https://myapp.com','+A myapp.com = 203.0.113.10']},
+{k:'Travel',c:'curl -v https://203.0.113.10',t:'The request is split into packets and passed between routers. Port 443 means HTTPS; 80 is HTTP and 22 is SSH.',s:['routers','60 ms','443','travelling'],on:'you dns rt:hl fw srv',e:['you>rt|TCP :443','rt>fw','~fw>srv'],log:['> connect 203.0.113.10:443','> TLS handshake']},
+{k:'Firewall',c:'(security group rules)',t:'The firewall only lets in ports you opened: 443 from anyone, 22 only from your IP, 3306 from nobody.',s:['firewall','62 ms','443','allowed'],on:'you dns rt fw:hl srv',e:['~you>rt','~rt>fw','fw>srv|443 allowed'],tag:['fw|22 my IP · 3306 no|a'],log:['+allow 443  0.0.0.0/0','allow 22   my IP only','!deny  3306 everyone']},
+{k:'200 OK',c:'HTTP/1.1 200 OK',t:'The server answers with a status code: 200 OK, 404 not found, 500 server error. The page appears.',s:['back home','120 ms','443','200 OK'],on:'you:hl dns rt fw srv:hl',e:['~you>dns','srv>you|HTML · 120 ms'],tag:['srv|200 OK|g'],log:['+HTTP/1.1 200 OK','content-type: text/html','total: 120 ms']}]},
+
+{id:'system-design',name:'System design',col:'p',time:'6 min',lede:'How an app is shaped decides how it grows: one big app or many small services, behind a load balancer that keeps it available.',
+rem:'A takeaway shop. One cook doing everything gets swamped; several cooks at separate stations, with someone at the counter sharing out orders, keep the queue moving.',tryp:'Run two copies of a demo web app with Docker and see each one answer.',tryc:'docker run -d -p 8081:80 nginxdemos/hello\ndocker run -d -p 8082:80 nginxdemos/hello\ncurl -s localhost:8081 | grep "Server name"\ncurl -s localhost:8082 | grep "Server name"\n# a load balancer would share requests between them',
+stats:['Order copies','Avg response','Availability','Weak point'],
+nodes:{users:['user',0,0,'Users','browsers'],mono:['cube',2.6,0,'Monolith','one big app','s','APP'],lb:['cube',1.8,0,'Load balancer','health checks','k','LB'],usvc:['cube',2.4,-2.6,'Users svc','own DB','g','USR'],o1:['cube',3.8,-.9,'Orders 1','copy','b','ORD'],o2:['cube',3.8,.5,'Orders 2','copy','b','ORD'],o3:['cube',3.8,1.9,'Orders 3','copy','b','ORD'],o4:['cube',3.8,3.3,'Orders 4','new copy','b','ORD'],pay:['cube',1.4,2.8,'Payments svc','own DB','p','PAY']},
+steps:[
+{k:'Monolith',c:'(one app does everything)',t:'A monolith is one big app: users, orders and payments in the same code on the same server. Simple to start with.',s:['1 (all in one)','300 ms','one server','the whole app'],on:'users mono:hl',e:['users>mono|all requests']},
+{k:'Overload',c:'(traffic grows)',t:'As traffic grows the whole app slows down, and one bug in payments can take everything down with it.',s:['1','4 s','one server','the whole app'],on:'users mono:bad',e:['!users>mono|queue grows'],tag:['mono|CPU 98%|r']},
+{k:'Split',c:'(split into services)',t:'Microservices split the app into small services, each with its own code and data, talking over APIs. Each can be changed and deployed alone.',s:['1','280 ms','per service','orders'],on:'users usvc:new o1:new pay:new',e:['users>usvc','users>o1|/orders','users>pay']},
+{k:'Load balance',c:'(add a load balancer)',t:'A load balancer sits in front of several copies of a service and shares requests between them. That is horizontal scaling.',s:['3','150 ms','99.9%','none'],on:'users usvc pay lb:new o1 o2:new o3:new',e:['~users>usvc','~users>pay','users>lb|/orders','lb>o1','lb>o2','lb>o3'],tag:['lb|round robin|a']},
+{k:'Copy fails',c:'(health check fails on copy 2)',t:'Health checks spot the broken copy and the load balancer stops sending it traffic. Users still get answers: that is high availability.',s:['2 of 3 healthy','170 ms','99.9%','none'],on:'users usvc pay lb o1 o2:bad o3',e:['~users>usvc','~users>pay','users>lb','lb>o1','!lb>o2|health ✗','lb>o3'],tag:['o2|down|r']},
+{k:'Auto scale',c:'(auto scaling adds a copy)',t:'When load rises a new copy is added automatically. More machines is scaling out; a bigger machine is scaling up.',s:['3 of 4 healthy','140 ms','99.9%','none'],on:'users usvc pay lb o1 o2:bad o3 o4:new',e:['~users>usvc','~users>pay','users>lb','lb>o1','!lb>o2','lb>o3','lb>o4|new'],tag:['o4|auto scaled|g']}]},
+
+{id:'git',name:'Git',col:'o',time:'6 min',lede:'Git keeps the history of your code. Each change moves through three places on your computer before it reaches GitHub.',
+rem:'A save-game system. add picks what to save, commit saves it, push uploads the save to the cloud.',tryp:'Make a test folder and watch your first snapshot appear.',tryc:'mkdir git-test && cd git-test\ngit init\necho "hello" > notes.txt\ngit status\ngit add notes.txt\ngit commit -m "First note"\ngit log --oneline',
+stats:['Changed','Staged','Local commits','On GitHub'],log:'git log --graph',
+nodes:{wd:['doc',0,0,'Working folder','app.py','y'],st:['cube',1.8,0,'Staging area','next snapshot','s','IDX'],repo:['cyl',3.6,0,'Local repo','.git','o'],gh:['cube',3.6,-2.8,'GitHub','origin','d','GH']},
+plates:[{ids:['wd','repo'],label:'YOUR COMPUTER',pad:.8},{ids:['gh'],label:'REMOTE',pad:.8}],
+steps:[
+{k:'Edit',c:'edit app.py',t:'You change app.py in your editor. Git can see the change, but nothing is saved in history yet.',s:['1','0','0','0'],on:'wd:hl st repo gh',e:['~wd>st','~st>repo','~repo>gh'],tag:['wd|changed|a'],log:['(no commits yet)']},
+{k:'Status',c:'git status',t:'git status lists changed files in red. Check it before every add and commit so nothing surprises you.',s:['1','0','0','0'],on:'wd:hl st repo gh',e:['~wd>st','~st>repo','~repo>gh'],tag:['wd|modified|r'],log:['Changes not staged for commit:','!  modified: app.py']},
+{k:'Add',c:'git add app.py',t:'git add puts the file in the staging area. You choose exactly what goes into the next snapshot.',s:['0','1','0','0'],on:'wd st:hl repo gh',e:['wd>st|git add','~st>repo','~repo>gh'],tag:['st|app.py|g'],log:['Changes to be committed:','+  modified: app.py']},
+{k:'Commit',c:'git commit -m "Add login"',t:'A commit saves a snapshot with an ID and a message. It lives only on your computer for now.',s:['0','0','1','0'],on:'wd st repo:hl gh',e:['~wd>st','st>repo|git commit','~repo>gh'],tag:['repo|main|a'],log:['+* a1f3 (HEAD -> main) Add login']},
+{k:'Branch',c:'git switch -c feature',t:'A branch is a separate line of work. You can experiment without touching main.',s:['0','0','1','0'],on:'wd st repo:hl gh',e:['~wd>st','~st>repo','~repo>gh'],tag:['repo|main · feature|a'],log:['* a1f3 (HEAD -> feature, main) Add login']},
+{k:'Commit 2',c:'git commit -am "Add button"',t:'New commits on feature stay away from main until you are ready.',s:['0','0','2','0'],on:'wd st repo:hl gh',e:['wd>st','st>repo|on feature','~repo>gh'],tag:['repo|feature +1|a'],log:['+* b72c (HEAD -> feature) Add button','* a1f3 (main) Add login']},
+{k:'Merge',c:'git switch main && git merge feature',t:'Merging brings the feature work into main, joined by a merge commit.',s:['0','0','3','0'],on:'wd st repo:hl gh',e:['~wd>st','~st>repo','~repo>gh'],tag:['repo|main ← feature|g'],log:['+*   e09d (HEAD -> main) Merge feature','|\\','| * b72c (feature) Add button','|/','* a1f3 Add login']},
+{k:'Push',c:'git push origin main',t:'git push copies your commits to GitHub. Now teammates and pipelines can see them.',s:['0','0','3','3'],on:'wd st repo gh:hl',e:['~wd>st','~st>repo','repo>gh|git push'],tag:['gh|3 commits|g'],log:['*   e09d (HEAD -> main, origin/main) Merge','|\\','| * b72c Add button','|/','* a1f3 Add login','+To github.com:you/app.git  main -> main']}]},
+
+{id:'scripting',name:'Scripting',col:'k',time:'5 min',lede:'Scripts turn commands you type often into one file that runs by itself, with loops, conditions and a schedule.',
+rem:'A to-do list that does itself. The loop is "for each server", the if is "if it answers", and cron is the alarm clock that starts the list.',tryp:'Save this as check.sh, make it executable, and run it.',tryc:'#!/bin/bash\nfor host in google.com github.com nosuchhost.test; do\n  if ping -c1 $host &>/dev/null; then\n    echo "$host is up"\n  else\n    echo "$host is DOWN"\n  fi\ndone',
+stats:['Line','$host','Checked','Down'],log:'check.sh',
+nodes:{sc:['doc',0,0,'check.sh','script','y'],bash:['cube',1.8,0,'bash','runs it','s','$_'],cron:['clock',1.8,-2.4,'cron','scheduler'],w1:['cube',3.8,-1.4,'web1','server','b','W1'],w2:['cube',3.8,0,'web2','server','b','W2'],w3:['cube',3.8,1.4,'web3','server','b','W3']},
+plates:[{ids:['w1','w3'],label:'SERVERS',pad:.8}],
+steps:[
+{k:'Shebang',c:'nano check.sh',t:'The first line, the shebang, tells Linux to run this file with bash. The rest checks three servers.',s:['1','—','0','0'],on:'sc:hl bash w1 w2 w3',e:['sc>bash|#!/bin/bash'],log:['>#!/bin/bash','for host in web1 web2 web3; do','  if ping -c1 $host &>/dev/null; then','    echo "$host is up"','  else','    echo "$host is DOWN"','  fi','done']},
+{k:'Loop',c:'chmod +x check.sh && ./check.sh',t:'The for loop repeats its body once for each name. First time round, host = web1.',s:['2','web1','0','0'],on:'sc bash:hl w1:hl w2 w3',e:['~sc>bash'],tag:['bash|host=web1|a'],log:['#!/bin/bash','>for host in web1 web2 web3; do','  if ping -c1 $host &>/dev/null; then','    echo "$host is up"','  else','    echo "$host is DOWN"','  fi','done']},
+{k:'web1',c:'ping -c1 web1',t:'if runs ping. It worked, so the then part prints "web1 is up".',s:['3–4','web1','1','0'],on:'sc bash w1:hl w2 w3',e:['bash>w1|ping'],tag:['w1|up|g'],log:['  if ping -c1 $host &>/dev/null; then','>    echo "$host is up"','+output: web1 is up']},
+{k:'web2',c:'ping -c1 web2',t:'The loop goes back to the top with the next name and checks web2 the same way.',s:['3–4','web2','2','0'],on:'sc bash w1 w2:hl w3',e:['bash>w2|ping'],tag:['w1|up|g','w2|up|g'],log:['>for host in web1 web2 web3; do','>    echo "$host is up"','web1 is up','+web2 is up']},
+{k:'web3',c:'ping -c1 web3',t:'ping to web3 gets no answer, so the else part runs and prints a warning instead.',s:['5–6','web3','3','1'],on:'sc bash w1 w2 w3:bad',e:['!bash>w3|no reply'],tag:['w1|up|g','w2|up|g','w3|DOWN|r'],log:['  else','>    echo "$host is DOWN"','web1 is up','web2 is up','!web3 is DOWN']},
+{k:'cron',c:'crontab -e   */5 * * * * /home/ubuntu/check.sh',t:'cron runs the script for you on a schedule. The five fields are minute, hour, day, month, weekday; */5 means every 5 minutes.',s:['—','—','every 5 min','—'],on:'sc bash cron:new w1 w2 w3',e:['cron>bash|every 5 min','~bash>w1','~bash>w2','~bash>w3'],log:['$ crontab -l','+*/5 * * * * /home/ubuntu/check.sh','min hour day month weekday']}]},
+
+{id:'aws',name:'AWS',col:'o',time:'6 min',lede:'Your app in the cloud lives inside a VPC: a private network you design, with public and private subnets, firewalls and managed services.',
+rem:'A gated estate. The VPC is the fence, the internet gateway is the main gate, public subnets are houses on the street, private subnets are back gardens.',tryp:'With the AWS CLI set up, look at the default network AWS gave you.',tryc:'aws ec2 describe-vpcs --query "Vpcs[].CidrBlock"\naws ec2 describe-subnets --query "Subnets[].[CidrBlock,MapPublicIpOnLaunch]"\naws s3 ls',
+stats:['Subnets','Servers','Open to internet','Public IPs'],
+nodes:{user:['user',-1.6,0,'Users','internet'],igw:['cube',.2,0,'Internet gateway','the main gate','s','IGW'],ec2:['cube',2.2,0,'EC2 web','public subnet','b','EC2'],rds:['cyl',2.2,2.4,'RDS database','private subnet','p'],s3:['cyl',2.2,-2.6,'S3 bucket','myapp-assets','o']},
+plates:[{ids:['igw','rds'],label:'VPC 10.0.0.0/16',pad:.9},{ids:['ec2'],label:'PUBLIC 10.0.1.0/24',pad:.7},{ids:['rds'],label:'PRIVATE 10.0.2.0/24',pad:.7}],
+steps:[
+{k:'VPC',c:'aws ec2 create-vpc --cidr-block 10.0.0.0/16',t:'A VPC is your own private network in AWS. You split it into subnets: public for what users reach, private for what they must not.',s:['2','0','nothing','0'],on:'user',e:[]},
+{k:'Gateway',c:'aws ec2 create-internet-gateway',t:'An internet gateway, plus a route 0.0.0.0/0 in the public route table, connects the public subnet to the internet.',s:['2','0','nothing yet','0'],on:'user igw:new',e:['~user>igw'],tag:['igw|route 0.0.0.0/0|a']},
+{k:'Servers',c:'aws ec2 run-instances ...',t:'The web server (EC2) goes in the public subnet. The database (RDS) goes in the private subnet, with no route from the internet.',s:['2','2','not yet','1'],on:'user igw ec2:new rds:new',e:['~user>igw','~igw>ec2','~ec2>rds']},
+{k:'Security groups',c:'aws ec2 authorize-security-group-ingress ...',t:'Security groups are firewalls on each resource: the web server accepts 443 from anyone; the database only accepts the web server.',s:['2','2','443 only','1'],on:'user igw ec2:hl rds:hl',e:['~user>igw','~igw>ec2','~ec2>rds'],tag:['ec2|SG: 443 in|g','rds|SG: web only|a']},
+{k:'S3 + IAM',c:'aws s3 cp logo.png s3://myapp-assets/',t:'S3 stores files. An IAM role lets the EC2 server read the bucket without any password saved on the server.',s:['2','2','443 only','1'],on:'user igw ec2 rds s3:new',e:['~user>igw','~igw>ec2','~ec2>rds','ec2>s3|IAM role'],tag:['ec2|SG: 443 in|g']},
+{k:'Request',c:'curl https://myapp.com',t:'A request comes in through the gateway to the web server, which reads the database privately. The database is never exposed.',s:['2','2','443 only','1'],on:'user:hl igw ec2:hl rds:hl s3',e:['user>igw|HTTPS','igw>ec2|:443','ec2>rds|SQL :5432','~ec2>s3']}]},
+
+{id:'docker',name:'Docker',col:'b',time:'6 min',lede:'Docker packs your app with everything it needs, so it runs the same on your laptop, a test server and AWS.',
+rem:'An image is a frozen meal; a container is one you have heated up. You can heat many meals from the same packet.',tryp:'With Docker Desktop installed, see an image and a container side by side.',tryc:'docker run hello-world\ndocker images\ndocker ps -a',
+stats:['Layers','In registry','Running','Port'],log:'Dockerfile',
+nodes:{df:['doc',0,0,'Dockerfile','the recipe','y'],img:['stack',1.8,0,'Image','myapp:1.0','b'],reg:['cube',1.8,-2.6,'Registry','Docker Hub, ECR','p','REG'],c1:['cube',3.8,-1.6,'container 1','running','g','C1'],c2:['cube',3.8,-.2,'container 2','running','g','C2'],c3:['cube',3.8,1.2,'container 3','running','g','C3']},
+plates:[{ids:['c1','c3'],label:'SERVER',pad:.8}],
+steps:[
+{k:'Dockerfile',c:'cat Dockerfile',t:'A Dockerfile lists the steps to package your app: base system, your code, its libraries and the start command.',s:['0','—','0','—'],on:'df:hl',e:[],log:['FROM python:3.12','COPY . /app','RUN pip install -r /app/requirements.txt','CMD ["python","/app/app.py"]']},
+{k:'Build',c:'docker build -t myapp:1.0 .',t:'docker build turns each line into a read-only layer. Stacked together, the layers are the image.',s:['4','—','0','—'],on:'df img:new',e:['df>img|docker build'],log:['+[1/4] FROM python:3.12','+[2/4] COPY . /app','+[3/4] RUN pip install','+[4/4] CMD python app.py','naming image myapp:1.0']},
+{k:'Push',c:'docker push myuser/myapp:1.0',t:'Push uploads the image to a registry, so any server can download exactly the same package.',s:['4','myapp:1.0','0','—'],on:'df img reg:new',e:['~df>img','img>reg|docker push'],log:['The push refers to myuser/myapp','+1.0: digest: sha256:9f2c… pushed']},
+{k:'Run',c:'docker run -d -p 80:5000 myapp:1.0',t:'docker run pulls the image and starts a container: a running, isolated copy of it. Port 80 on the server points to 5000 in the app.',s:['4','myapp:1.0','1','80 → 5000'],on:'df img reg c1:new',e:['~df>img','~img>reg','reg>c1|pull + run'],tag:['c1|:80 → :5000|a'],log:['$ docker ps','+c1  myapp:1.0  Up 2s  0.0.0.0:80->5000']},
+{k:'Scale',c:'docker run -d myapp:1.0   (×2)',t:'One image, many containers. Each starts in seconds and cannot see the files of the others.',s:['4','myapp:1.0','3','80 → 5000'],on:'df img reg c1 c2:new c3:new',e:['~df>img','~img>reg','reg>c2','reg>c3'],log:['$ docker ps','c1  myapp:1.0  Up 1m','+c2  myapp:1.0  Up 3s','+c3  myapp:1.0  Up 2s']},
+{k:'Remove',c:'docker rm -f c1',t:'Remove a container and the image is untouched. Containers are throwaway; the image is the source of truth.',s:['4','myapp:1.0','2','80 → 5000'],on:'df img:hl reg c1:bad c2 c3',e:['~df>img','~img>reg','~reg>c2','~reg>c3'],tag:['c1|removed|r','img|still here|g'],log:['$ docker rm -f c1','!c1 removed','$ docker images','+myapp  1.0  still here']}]},
+
+{id:'kubernetes',name:'Kubernetes',col:'g',time:'7 min',lede:'Kubernetes runs many containers across many servers and keeps them at the number you asked for, even when things break.',
+rem:'A restaurant manager. You say "5 cooks on shift" and it keeps 5 working, replacing anyone who leaves.',tryp:'With minikube running, delete a pod and watch a new one appear.',tryc:'kubectl create deployment web --image=nginx --replicas=3\nkubectl get pods\nkubectl delete pod <one-pod-name>\nkubectl get pods -w',
+stats:['Desired','Running','Nodes ready','Service'],log:'kubectl get pods',
+nodes:{you:['laptop',-2,0,'You','kubectl'],api:['cube',0,0,'Control plane','API + scheduler','y','API'],svc:['cube',.6,-3.2,'Service','web :80','k','SVC'],
+a:['pod',2.6,-1.8,'web-a',''],b:['pod',3.9,-1.8,'web-b',''],e:['pod',3.9,-1.8,'web-e',''],g:['pod',5.2,-1.8,'web-g',''],h:['pod',2.6,-.5,'web-h',''],i:['pod',3.9,-.5,'web-i',''],
+c:['pod',2.6,1.6,'web-c',''],d:['pod',3.9,1.6,'web-d',''],f:['pod',5.2,1.6,'web-f','']},
+plates:[{pts:[[2.6,-1.8],[5.2,-.5]],label:'NODE 1',pad:.7},{pts:[[2.6,1.6],[5.2,1.6]],label:'NODE 2',pad:.7,badAt:[6,7]}],
+steps:[
+{k:'Apply',c:'kubectl apply -f web.yaml',t:'You describe what you want in a YAML file: 3 copies of the web app. Kubernetes stores this as the desired state.',s:['3','0','2/2','—'],on:'you:hl api:hl',e:['you>api|replicas: 3'],log:['deployment.apps/web created']},
+{k:'Schedule',c:'kubectl get pods',t:'The scheduler picks a node for each pod. A pod is the box Kubernetes puts your container in.',s:['3','3','2/2','—'],on:'you api a:new b:new c:new',e:['api>a','api>b','api>c'],log:['NAME    STATUS   NODE','+web-a   Running  node-1','+web-b   Running  node-1','+web-c   Running  node-2']},
+{k:'Service',c:'kubectl expose deployment web --port=80',t:'A Service gives the pods one stable address and shares incoming traffic between them.',s:['3','3','2/2','web :80'],on:'you api svc:new a b c',e:['=svc>a','=svc>b','=svc>c'],log:['+service/web exposed','NAME  TYPE       PORT','web   ClusterIP  80/TCP']},
+{k:'Crash',c:'kubectl get pods',t:'A pod crashes. The control plane notices the gap: it wants 3 but has 2.',s:['3','2','2/2','web :80'],on:'you api:hl svc a b:bad c',e:['=svc>a','!=svc>b','=svc>c'],tag:['b|CrashLoop|r'],log:['web-a   Running','!web-b   CrashLoopBackOff','web-c   Running']},
+{k:'Self-heal',c:'kubectl get pods',t:'Self-healing: Kubernetes starts a replacement by itself. You did not type a fix.',s:['3','3','2/2','web :80'],on:'you api svc a c d:new',e:['api>d|replace','=svc>a','=svc>c','=svc>d'],log:['web-a   Running','web-c   Running','+web-d   Running   (new)']},
+{k:'Scale',c:'kubectl scale deployment web --replicas=5',t:'Need more capacity? Change one number. New pods start and the Service sends traffic to them too.',s:['5','5','2/2','web :80'],on:'you:hl api svc a e:new c d f:new',e:['you>api|replicas: 5','api>e','api>f','~=svc>a','~=svc>c','~=svc>d'],log:['+deployment.apps/web scaled','5/5 pods Running']},
+{k:'Node down',c:'kubectl get nodes',t:'A whole server fails. Every pod on it is lost and the count drops to 2.',s:['5','2','1/2','web :80'],on:'you api:hl svc a e c:bad d:bad f:bad',e:['=svc>a','=svc>e','!=svc>c','!=svc>d','!=svc>f'],log:['node-1   Ready','!node-2   NotReady']},
+{k:'Reschedule',c:'kubectl get pods -o wide',t:'Kubernetes rebuilds the lost pods on the healthy node. The app stays online.',s:['5','5','1/2','web :80'],on:'you api svc a e g:new h:new i:new',e:['api>g','api>h','api>i','~=svc>a','~=svc>e'],log:['web-a  node-1','web-e  node-1','+web-g  node-1  (new)','+web-h  node-1  (new)','+web-i  node-1  (new)']}]},
+
+{id:'cicd',name:'CI/CD',col:'y',time:'6 min',lede:'CI/CD runs the same checks on every push and only releases code that passes. Here Jenkins runs the stages written in a Jenkinsfile.',
+rem:'A factory line with quality checks. Every push rides the belt; one failed check stops the line before anything reaches customers.',tryp:'In Jenkins choose New Item, then Pipeline. Paste this into the Pipeline script box, click Build Now and open Stage View.',tryc:"pipeline {\n  agent any\n  stages {\n    stage('Build')  { steps { echo 'Building' } }\n    stage('Test')   { steps { echo 'Testing' } }\n    stage('Deploy') { steps { echo 'Deploying' } }\n  }\n}",
+stats:['Build','Stage','Tests','Result'],log:'Jenkins console',
+nodes:{gh:['cube',0,0,'GitHub','your repo','d','GH'],jk:['cube',1.8,0,'Jenkins','controller','s','JK'],build:['cube',3.4,0,'Build','stage 1','y','B'],test:['cube',3.4,-1.6,'Test','stage 2','g','T'],dep:['cube',3.4,-3.2,'Deploy','stage 3','b','D'],ec2:['cube',5.2,-3.2,'EC2','production','p','EC2']},
+plates:[{ids:['build','dep'],label:'JENKINSFILE STAGES',pad:.8}],
+steps:[
+{k:'Push',c:'git push',t:'You push code. A GitHub webhook tells Jenkins, and Jenkins starts the pipeline written in your Jenkinsfile.',s:['#41','checkout','—','running'],on:'gh:hl jk:hl build test dep ec2',e:['gh>jk|webhook','~jk>build','~build>test','~test>dep','~dep>ec2'],log:['Started by GitHub push','+Checking out commit 9e2']},
+{k:'Build',c:"stage('Build') { sh 'pip install -r requirements.txt' }",t:'Build stage: Jenkins checks out the code on an agent and installs everything it needs.',s:['#41','Build','—','running'],on:'gh jk build:hl test dep ec2',e:['~gh>jk','jk>build','~build>test','~test>dep','~dep>ec2'],log:['[Pipeline] stage (Build)','+ pip install -r requirements.txt','+Successfully installed 12 packages']},
+{k:'Test fails',c:"stage('Test') { sh 'pytest' }",t:'Test stage: 2 tests fail, so the pipeline stops. Nothing broken goes live.',s:['#41','Test','22 / 24','FAILED'],on:'gh jk build test:bad dep:dim ec2:dim',e:['~gh>jk','~jk>build','build>test','!test>dep|blocked'],tag:['test|2 failed|r'],log:['[Pipeline] stage (Test)','+ pytest','!FAILED test_login.py::test_bad_password','!2 failed, 22 passed','!Finished: FAILURE']},
+{k:'Fix + push',c:'git commit -am "Fix login" && git push',t:'Jenkins marks the build red and emails you. You fix the code and push again; build #42 starts.',s:['#42','checkout','—','running'],on:'gh:hl jk:hl build test dep ec2',e:['gh>jk|webhook','~jk>build','~build>test','~test>dep','~dep>ec2'],log:['Started by GitHub push','+Checking out commit 4b1']},
+{k:'Tests pass',c:"stage('Test') { sh 'pytest' }",t:'This time every test passes, so the commit may move on.',s:['#42','Test','24 / 24','passing'],on:'gh jk build test:hl dep ec2',e:['~gh>jk','jk>build','build>test','~test>dep','~dep>ec2'],tag:['test|24 passed|g'],log:['[Pipeline] stage (Test)','+24 passed in 3.1s']},
+{k:'Deploy',c:"stage('Deploy') { sh './deploy.sh' }",t:'Deploy stage: the tested version is released to the server. Nobody copies files by hand.',s:['#42','Deploy','24 / 24','SUCCESS'],on:'gh jk build test dep:hl ec2:hl',e:['~gh>jk','~jk>build','~build>test','test>dep','dep>ec2|v1.2'],tag:['ec2|v1.2 live|g'],log:['[Pipeline] stage (Deploy)','+ ./deploy.sh','+Finished: SUCCESS']}]},
+
+{id:'terraform',name:'Terraform',col:'p',time:'6 min',lede:'Terraform builds cloud resources from code. You write what you want; it works out what to create, change or delete.',
+rem:"An architect's drawing. plan shows what the builders will do, apply builds it, and the state file records what is already standing.",tryp:'Create one S3 bucket from code, then remove it so you are not billed. Bucket names must be unique worldwide.',tryc:'# main.tf\nprovider "aws" { region = "eu-west-2" }\nresource "aws_s3_bucket" "lab" {\n  bucket = "janvi-tf-lab-12345"\n}\n\nterraform init\nterraform plan\nterraform apply\nterraform destroy',
+stats:['In code','Plan','In AWS','In state'],log:'terraform',
+nodes:{tf:['doc',0,0,'main.tf','your code','y'],cli:['cube',1.8,0,'terraform','CLI','p','TF'],state:['cyl',1.8,2.4,'tfstate','what exists','s'],vpc:['cube',4,-1.6,'aws_vpc','main','b','VPC'],sub:['cube',4,-.2,'aws_subnet','pub','b','SUB'],ec2:['cube',4,1.2,'aws_instance','web','b','EC2']},
+plates:[{ids:['vpc','ec2'],label:'AWS eu-west-2',pad:.8}],
+steps:[
+{k:'Write',c:'cat main.tf',t:'You describe the resources you want in .tf files: a VPC, a subnet and a server. Nothing exists in AWS yet.',s:['3','—','0','0'],on:'tf:hl cli state',e:['~tf>cli'],log:['resource "aws_vpc" "main" {...}','resource "aws_subnet" "pub" {...}','resource "aws_instance" "web" {','  instance_type = "t3.micro"','}']},
+{k:'Init',c:'terraform init',t:'init downloads the AWS provider, the plugin that knows how to talk to AWS.',s:['3','—','0','0'],on:'tf cli:hl state',e:['tf>cli|init'],log:['Initializing provider plugins...','+Installed hashicorp/aws','+Terraform has been successfully initialized!']},
+{k:'Plan',c:'terraform plan',t:'plan compares your code with the state and lists the changes. + means create. Still nothing is built.',s:['3','3 to add','0','0'],on:'tf cli:hl state vpc:dim sub:dim ec2:dim',e:['tf>cli|read','state>cli|compare'],log:['+ aws_vpc.main','+ aws_subnet.pub','+ aws_instance.web','Plan: 3 to add, 0 to change, 0 to destroy.']},
+{k:'Apply',c:'terraform apply',t:'apply builds the resources in AWS and writes their IDs into the state file, so Terraform remembers what it made.',s:['3','done','3','3'],on:'tf cli state:hl vpc:new sub:new ec2:new',e:['cli>vpc','cli>sub','cli>ec2','cli>state|save IDs'],tag:['ec2|t3.micro|a'],log:['+aws_vpc.main: Created [id=vpc-0a1]','+aws_subnet.pub: Created [id=subnet-7f2]','+aws_instance.web: Created [id=i-09c]','Apply complete! Resources: 3 added.']},
+{k:'Change',c:'edit instance_type = "t3.small", then terraform plan',t:'Change one line and plan again. Terraform only touches what differs: 1 to change, nothing rebuilt.',s:['3','1 to change','3','3'],on:'tf:hl cli state vpc sub ec2:hl',e:['tf>cli','cli>ec2|~ update'],tag:['ec2|t3.small|g'],log:['~ aws_instance.web','    instance_type: "t3.micro" -> "t3.small"','Plan: 0 to add, 1 to change, 0 to destroy.']},
+{k:'Destroy',c:'terraform destroy',t:'destroy removes everything Terraform built and empties the state. Do it after every lab so you are not billed.',s:['3','3 destroyed','0','0'],on:'tf cli:hl state vpc:bad sub:bad ec2:bad',e:['!cli>vpc','!cli>sub','!cli>ec2'],log:['!- aws_instance.web: Destroyed','!- aws_subnet.pub: Destroyed','!- aws_vpc.main: Destroyed','Destroy complete! Resources: 3 destroyed.']}]},
+
+{id:'monitoring',name:'Monitoring',col:'k',time:'5 min',lede:'Once the app is live you need to know it is healthy before users tell you it is not. Metrics are collected, graphed and turned into alerts.',
+rem:'A hospital heart monitor. Sensors read the numbers, the screen draws them, and the alarm rings when a line crosses the limit.',tryp:'On an EC2 instance, check the same numbers a monitoring tool reads.',tryc:'uptime\nfree -h\ndf -h\naws cloudwatch list-metrics --namespace AWS/EC2 --max-items 5',
+stats:['web1 CPU','web2 CPU','Alert','Servers'],log:'chart',
+nodes:{w1:['cube',0,-1.4,'web1','exporter :9100','b','W1'],w2:['cube',0,0,'web2','exporter :9100','b','W2'],w3:['cube',0,1.4,'web3','new server','b','W3'],prom:['cube',1.8,0,'Prometheus','stores metrics','o','PRM'],graf:['cube',3.4,-1.6,'Grafana','dashboards','y','GRF'],alm:['cube',3.4,1.6,'Alertmanager','sends alerts','k','ALM'],you:['laptop',5.4,1.6,'You','on call']},
+steps:[
+{k:'Exporters',c:'curl localhost:9100/metrics',t:'A small exporter on each server shows live numbers (metrics) such as CPU, memory and requests on a web page.',s:['35%','30%','none','2'],on:'w1:hl w2:hl prom graf alm you',e:[],n:0},
+{k:'Scrape',c:'scrape_interval: 15s',t:'Prometheus visits every server on a timer, called scraping, and stores each number with a timestamp.',s:['38%','31%','none','2'],on:'w1 w2 prom:hl graf alm you',e:['w1>prom|scrape','w2>prom|scrape'],n:9},
+{k:'Dashboard',c:'(open Grafana)',t:'Grafana reads from Prometheus and draws the numbers as graphs, so trends are easy to see.',s:['42%','31%','none','2'],on:'w1 w2 prom graf:hl alm you',e:['~w1>prom','~w2>prom','prom>graf|query'],n:13},
+{k:'Spike',c:'(traffic spike on web1)',t:'Traffic jumps and web1 goes over the limit. The graph shows it within one scrape.',s:['96%','35%','pending','2'],on:'w1:bad w2 prom graf:hl alm you',e:['!w1>prom|96%','~w2>prom','prom>graf'],tag:['w1|CPU 96%|r'],n:18},
+{k:'Alert',c:'alert: cpu > 90% for 5m',t:'An alert rule fires when CPU stays above 90%. Alertmanager messages the on-call engineer.',s:['94%','33%','FIRING','2'],on:'w1:bad w2 prom graf alm:bad you:hl',e:['~w1>prom','prom>alm|HighCPU','alm>you|Slack + email'],tag:['alm|FIRING|r'],n:20},
+{k:'Fix',c:'kubectl scale deployment web --replicas=3',t:'A third server shares the load. CPU drops, the alert resolves by itself, and the graph shows what happened.',s:['40%','32%','resolved','3'],on:'w1 w2 w3:new prom graf alm:hl you',e:['w1>prom','w2>prom','w3>prom|scrape','~prom>alm','alm>you|resolved'],tag:['alm|resolved|g'],n:24}]}
+];
+
+/* ---------- isometric drawing ---------- */
+const sv=(n,a,inner='')=>`<${n} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${inner}</${n}>`;
+const poly=(pts,cls,st='')=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" class="${cls}" style="${st}"/>`;
+const T=(x,y,s,c,a='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${c}" text-anchor="${a}">${e(s)}</text>`;
+const shade=(c,k)=>`fill:color-mix(in srgb,var(--c-${c}) ${k}%,#000)`;
+function shape(t,x,y,r,col,st,gl){
+  const oc='ol'+(st==='hl'||st==='new'?' hl':st==='bad'?' bad':''),c=st==='bad'?'r':col||'s';
+  let s='',top,bot;
+  if(t==='cube'||t==='pod'){const k=t==='pod'?.75:1,w=r*.95*k,tt=r*.55*k,h=r*.8*k;top=h/2+tt;bot=h/2+tt;
+    s+=poly([[-w,-h/2],[0,-h/2+tt],[0,h/2+tt],[-w,h/2]],oc,shade(c,78))+poly([[0,-h/2+tt],[w,-h/2],[w,h/2],[0,h/2+tt]],oc,shade(c,90))+poly([[0,-h/2-tt],[w,-h/2],[0,-h/2+tt],[-w,-h/2]],oc,`fill:var(--c-${c})`);
+    if(gl)s+=T(0,-h/2+5,gl,'gl');
+    if(t==='pod')s+=T(0,-h/2+5,'','gl');
+  }else if(t==='cyl'){const rx=r*.8,ry=r*.32,hh=r*.62;top=hh+ry;bot=hh+ry;
+    s+=`<path d="M${-rx} ${-hh}V${hh}A${rx} ${ry} 0 0 0 ${rx} ${hh}V${-hh}" class="${oc}" style="${shade(c,85)}"/>`+`<path d="M${-rx} 0A${rx} ${ry} 0 0 0 ${rx} 0" class="${oc}" style="fill:none"/>`+`<ellipse cx="0" cy="${-hh}" rx="${rx}" ry="${ry}" class="${oc}" style="fill:var(--c-${c})"/>`;
+  }else if(t==='laptop'){const w=r*1.05,a=r*.5,th=r*.16,sh=r*.85;top=a+sh;bot=a+th;
+    s+=poly([[-w,0],[0,a],[0,a+th],[-w,th]],oc,shade('s',78))+poly([[0,a],[w,0],[w,th],[0,a+th]],oc,shade('s',90))+poly([[0,-a],[w,0],[0,a],[-w,0]],oc,'fill:var(--c-s)')
+      +poly([[-w*.85,-a*.05],[-w*.05,-a*.85],[-w*.05,-a*.85-sh],[-w*.85,-a*.05-sh]],oc,shade('d',100))+poly([[-w*.75,-a*.18],[-w*.15,-a*.72],[-w*.15,-a*.72-sh*.75],[-w*.75,-a*.18-sh*.75]],'',`fill:var(--c-${st==='bad'?'r':'b'})`);
+  }else if(t==='doc'){const w=r*.85,a=r*.48,th=r*.14;top=a+th;bot=a+th;
+    s+=poly([[-w,0],[0,a],[0,a+th],[-w,th]],oc,shade(c,78))+poly([[0,a],[w,0],[w,th],[0,a+th]],oc,shade(c,90))+poly([[0,-a],[w,0],[0,a],[-w,0]],oc,`fill:var(--c-${c})`)
+      +[0,1,2].map(k=>`<path d="M${-w*.5+k*w*.22} ${-a*.05+k*a*.22-a*.25}l${w*.45} ${-a*.45}" class="ol" style="stroke-width:1.2"/>`).join('');
+  }else if(t==='stack'){const w=r*.95,tt=r*.5,h=r*.22,n=4,cols=['b','g','y','p'];top=n*h*1.15+tt;bot=tt+h;
+    for(let k=0;k<n;k++){const yy=-k*h*1.15,cc=st==='bad'?'r':cols[k];s+=`<g transform="translate(0,${yy.toFixed(1)})">`+poly([[-w,0],[0,tt],[0,tt+h],[-w,h]],oc,shade(cc,78))+poly([[0,tt],[w,0],[w,h],[0,tt+h]],oc,shade(cc,90))+poly([[0,-tt],[w,0],[0,tt],[-w,0]],oc,`fill:var(--c-${cc})`)+'</g>'}
+  }else if(t==='user'){top=r*1.0;bot=r*.7;s+=`<circle cx="0" cy="${-r*.55}" r="${r*.32}" class="${oc}" style="fill:var(--c-s)"/><path d="M${-r*.6} ${r*.6}C${-r*.6} ${-r*.05} ${r*.6} ${-r*.05} ${r*.6} ${r*.6}z" class="${oc}" style="fill:var(--c-s)"/>`;
+  }else if(t==='clock'){top=r*.9;bot=r*.9;s+=`<circle r="${r*.85}" class="${oc}" style="fill:var(--panel)"/><path d="M0 0V${-r*.55}M0 0L${r*.4} ${r*.2}" class="ol" style="stroke-width:2.4;fill:none"/><path d="M0 0L0 ${-r*.85}A${r*.85} ${r*.85} 0 0 1 ${r*.425} ${-r*.736}z" style="fill:color-mix(in srgb,var(--acc) 30%,transparent)"/>`}
+  return {s,top,bot};
+}
+
+/* ---------- app ---------- */
+const $=id=>document.getElementById(id);
+const st={m:0,i:0,timer:null,W:0};
+const parseOn=(str,mod)=>{const o={};(str||'').split(/\s+/).filter(Boolean).forEach(tk=>{if(tk==='*'){for(const k in mod.nodes)if(!(k in o))o[k]='on';return}const [id,s]=tk.split(':');o[id]=s||'on'});return o};
+function layout(mod,W){
+  const P=[];const g=(c)=>[(c[0]-c[1])*.866,(c[0]+c[1])*.5];
+  for(const k in mod.nodes){const n=mod.nodes[k];P.push(g([n[1],n[2]]))}
+  (mod.plates||[]).forEach(pl=>plateCorners(mod,pl).forEach(c=>P.push(g(c))));
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+  const aw=W,bw=Math.max(mxx-mnx,1),bh=Math.max(mxy-mny,1);
+  const U=Math.max(52,Math.min((aw-180)/bw,(620-200)/bh,118)),r=Math.max(24,Math.min(U*.33,36));
+  const H=Math.max(320,bh*U+200),ox=(aw-bw*U)/2-mnx*U,oy=112-mny*U;
+  return {U,r,H,pr:(gx,gy)=>[ox+(gx-gy)*.866*U,oy+(gx+gy)*.5*U]};
+}
+function plateCorners(mod,pl){
+  const pts=pl.pts||pl.ids.map(id=>[mod.nodes[id][1],mod.nodes[id][2]]);const p=pl.pad||.7;
+  const a0=Math.min(...pts.map(q=>q[0]))-p,a1=Math.max(...pts.map(q=>q[0]))+p,b0=Math.min(...pts.map(q=>q[1]))-p,b1=Math.max(...pts.map(q=>q[1]))+p;
+  return [[a0,b0],[a1,b0],[a1,b1],[a0,b1]];
+}
+
+function loopGeo(W){
+  const cx=W/2,cy=230,a=Math.min(W*.38,400),ky=120/.354,H=470;
+  const pt=t=>{const d=1+Math.sin(t)**2;return [cx+a*Math.cos(t)/d,cy+ky*Math.sin(t)*Math.cos(t)/d]};
+  const path=(t0,t1,n)=>{let q='';for(let k=0;k<=n;k++){const [x,y]=pt(t0+(t1-t0)*k/n);q+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return q};
+  const K={operate:0,monitor:1,plan:2,code:3,build:4,test:5,release:6,deploy:7},tk=k=>k*Math.PI/4+Math.PI/8;
+  const pos={},lab={};
+  for(const id in K){const t=tk(K[id]),[x,y]=pt(t);pos[id]=[x,y];
+    const left=K[id]>=2&&K[id]<=5,lc=left?cx-a*.5:cx+a*.5,dx=x-lc,dy=y-cy,m=Math.hypot(dx,dy)||1,inner=Math.abs(x-cx)<a*.35;
+    let lx=x+dx/m*62,ly=y+dy/m*50+(dy>0?10:0),an=Math.abs(dx/m)<.35?'middle':dx>0?'start':'end';
+    if(inner){lx=x+(x<cx?-38:38);ly=y+(dy<0?-34:50);an=x<cx?'end':'start'}
+    lab[id]=[lx,ly,an]}
+  return {H,cx,cy,a,pt,path,K,tk,pos,lab};
+}
+function loopTrack(LP,step){
+  const {path,pt,tk,K,cx,cy,a}=LP,P2=Math.PI*2,full=path(tk(2),tk(2)+P2,260);let o='',l='';
+  o+=`<path d="${full}" transform="translate(0,9)" style="fill:none;stroke:color-mix(in srgb,var(--c-s) 68%,#000);stroke-width:30;stroke-linejoin:round"/>`;
+  o+=`<path d="${full}" style="fill:none;stroke:var(--c-s);stroke-width:30;stroke-linejoin:round"/>`;
+  o+=`<path d="${full}" style="fill:none;stroke:var(--paper);stroke-width:2;stroke-dasharray:10 12"/>`;
+  for(let k=0;k<8;k++){const t=tk(k)+Math.PI/8,[x,y]=pt(t),[x2,y2]=pt(t+.02),ang=Math.atan2(y2-y,x2-x)*180/Math.PI;
+    if(Math.abs(x-cx)<a*.12)continue;
+    o+=`<path d="M-6 -7L6 0L-6 7" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)})" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/>`}
+  o+=T(cx-a*.55,cy+9,'DEV','loopt')+T(cx+a*.55,cy+9,'OPS','loopt');
+  (step.e||[]).forEach(es=>{if(es[0]==='~')return;const [pair,lab]=es.replace(/^[!=]/,'').split('|'),[x0,x1]=pair.split('>');if(!(x0 in K)||!(x1 in K))return;
+    let ta=tk(K[x0]),tb=tk(K[x1]);if(tb<=ta)tb+=P2;
+    o+=`<path d="${path(ta,tb,50)}" class="edge on" style="stroke-width:7"/>`;
+    if(lab){const [mx,my]=pt((ta+tb)/2),w=lab.length*7.9+16;l+=`<g class="ep on">${sv('rect',{x:(mx-w/2).toFixed(1),y:(my-12).toFixed(1),width:w.toFixed(1),height:24,rx:12})}${T(mx,my+4.5,lab,'')}</g>`}});
+  o+=`<circle r="9" class="pk" style="stroke:var(--paper);stroke-width:3"><animateMotion dur="10s" repeatCount="indefinite" path="${full}"/></circle>`;
+  return {o,l};
+}
+function render(){
+  const mod=M[st.m],step=mod.steps[st.i],prev=st.i?mod.steps[st.i-1]:null;
+  const sc=$('scroll'),W=Math.max(640,Math.floor(sc.clientWidth||640)),LP=mod.loop?loopGeo(W):null,L=LP?{H:LP.H,r:30,pr:null}:layout(mod,W),pr=L.pr,r=L.r;
+  const on=parseOn(step.on,mod),pon=prev?parseOn(prev.on,mod):{};
+  let o='';
+  (mod.plates||[]).forEach(pl=>{const bad=pl.badAt&&pl.badAt.includes(st.i),cs=plateCorners(mod,pl).map(c=>pr(c[0],c[1]));
+    o+=poly(cs,'plate',`fill:${bad?'color-mix(in srgb,var(--red) 10%,transparent)':'color-mix(in srgb,var(--ink) 4%,transparent)'};${bad?'stroke:var(--red)':''}`);
+    const tl=cs.reduce((a,b)=>a[1]<b[1]?a:b);o+=T(tl[0],tl[1]-10,pl.label+(bad?' · NOT READY':''),'pl halo'+(bad?'" style="fill:var(--red)':''),'middle')});
+  const rad=id=>{const t=mod.nodes[id][0];return t==='pod'?r*.85:t==='laptop'?r*1.05:r*1.0};
+  let labels='';
+  if(LP){const q=loopTrack(LP,step);o+=q.o;labels+=q.l}else (step.e||[]).forEach(es=>{
+    let mode='on',s=es;if(s[0]==='~'){mode='off';s=s.slice(1)}else if(s[0]==='!'){mode='bad';s=s.slice(1)}
+    let direct=false;if(s[0]==='='){direct=true;s=s.slice(1)}
+    const [pair,lab]=s.split('|'),[a,b]=pair.split('>');const A=mod.nodes[a],B=mod.nodes[b];if(!A||!B)return;
+    let pts=[[A[1],A[2]],[B[1],B[2]]];if(!direct&&Math.abs(A[1]-B[1])>.05&&Math.abs(A[2]-B[2])>.05)pts=[[A[1],A[2]],[B[1],A[2]],[B[1],B[2]]];
+    let sp=pts.map(q=>pr(q[0],q[1]));
+    const cut=(p,q,d)=>{const dx=q[0]-p[0],dy=q[1]-p[1],m=Math.hypot(dx,dy)||1,k=Math.min(d,m*.45)/m;return [p[0]+dx*k,p[1]+dy*k]};
+    sp[0]=cut(sp[0],sp[1],rad(a));const n=sp.length;sp[n-1]=cut(sp[n-1],sp[n-2],rad(b)+6);
+    const d='M'+sp.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+    o+=`<path d="${d}" class="edge ${mode==='on'?'on':mode==='bad'?'bad':''}" marker-end="url(#ar-${mode})"/>`;
+    if(mode==='on')o+=`<circle r="5" class="pk"><animateMotion dur="1.5s" repeatCount="indefinite" path="${d}"/></circle>`;
+    if(lab){let best=0,bi=0;for(let k=0;k<n-1;k++){const m=Math.hypot(sp[k+1][0]-sp[k][0],sp[k+1][1]-sp[k][1]);if(m>best){best=m;bi=k}}
+      const mx=(sp[bi][0]+sp[bi+1][0])/2,my=(sp[bi][1]+sp[bi+1][1])/2,w=lab.length*7.9+16;
+      labels+=`<g class="ep ${mode==='on'?'on':mode==='bad'?'bad':''}">${sv('rect',{x:(mx-w/2).toFixed(1),y:(my-12).toFixed(1),width:w.toFixed(1),height:24,rx:12})}${T(mx,my+4.5,lab,'')}</g>`}
+  });
+  const ids=Object.keys(mod.nodes).filter(k=>k in on).sort((a,b)=>(mod.nodes[a][1]+mod.nodes[a][2])-(mod.nodes[b][1]+mod.nodes[b][2]));
+  let tags='';const tagMap={};(step.tag||[]).forEach(t=>{const [id,tx,k]=t.split('|');tagMap[id]=[tx,k||'a']});
+  ids.forEach(id=>{const n=mod.nodes[id],s=on[id],[x,y]=LP?LP.pos[id]:pr(n[1],n[2]),sh=shape(n[0],0,0,r,n[5],s,n[6]);
+    const isNew=s==='new'||(prev&&!(id in pon));
+    let g='';
+    if(s==='hl'||s==='new')g+=`<ellipse cx="0" cy="${(sh.bot*.75).toFixed(1)}" rx="${(r*1.35).toFixed(1)}" ry="${(r*.6).toFixed(1)}" class="glow"/>`;
+    else if(s==='bad')g+=`<ellipse cx="0" cy="${(sh.bot*.75).toFixed(1)}" rx="${(r*1.35).toFixed(1)}" ry="${(r*.6).toFixed(1)}" class="glow bad"/>`;
+    else g+=`<ellipse cx="0" cy="${(sh.bot*.8).toFixed(1)}" rx="${(r*1.1).toFixed(1)}" ry="${(r*.42).toFixed(1)}" class="shadow"/>`;
+    g+=sh.s;
+    if(s==='bad')g+=`<circle cx="${(r*.85).toFixed(1)}" cy="${(-sh.top).toFixed(1)}" r="10" style="fill:var(--red)"/>`+T(r*.85,-sh.top+4.5,'!','gl" style="fill:#fff');
+    o+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" class="${s==='dim'?'dim':''}"><g class="${isNew?'pop':''}">${g}</g></g>`;
+    if(s!=='dim'){if(LP){const [lx,ly,an]=LP.lab[id];labels+=T(lx,ly,n[3],'nl halo',an)+T(lx,ly+17,n[4],'ns halo',an)}else labels+=T(x,y+sh.bot+18,n[3],'nl halo')+(n[4]?T(x,y+sh.bot+35,n[4],'ns halo'):'')}
+    if(tagMap[id]){const [tx,k]=tagMap[id],w=tx.length*7.9+18,tx0=x+r*.55,ty=y-sh.top-30;tags+=`<g class="tg ${k} fade">${sv('rect',{x:tx0.toFixed(1),y:ty.toFixed(1),width:w.toFixed(1),height:24,rx:6})}${T(tx0+9,ty+16.5,tx,'','start')}<path d="M${(tx0+10).toFixed(1)} ${(ty+24).toFixed(1)}L${(x+r*.3).toFixed(1)} ${(y-sh.top+2).toFixed(1)}" style="stroke:var(--ink);stroke-width:1.2"/></g>`}
+  });
+  const defs=`<defs>${['on','off','bad'].map(m=>`<marker id="ar-${m}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${m==='on'?'var(--acc)':m==='bad'?'var(--red)':'var(--soft)'}"/></marker>`).join('')}</defs>`;
+  const svg=$('scene');svg.setAttribute('viewBox',`0 0 ${W} ${L.H.toFixed(0)}`);svg.style.width=W+'px';svg.style.height=L.H.toFixed(0)+'px';
+  svg.innerHTML=defs+o+labels+tags;
+  // log
+  const lg=$('log');
+  $('cap').classList.toggle('haslog',!!mod.log);
+  if(mod.log){lg.hidden=false;
+    if(mod.log==='chart')lg.innerHTML='<h3>CPU %, one point every 15 s</h3>'+chart(step.n,Math.max(260,Math.min(560,lg.clientWidth-26)));
+    else lg.innerHTML=`<h3>${e(mod.log)}</h3>`+(step.log||[]).map(l=>{const c=l[0]==='!'?'r':l[0]==='+'?'g':l[0]==='>'?'h':'';return `<div class="${c}">${e(c?l.slice(1):l)||' '}</div>`}).join('');
+  }else lg.hidden=true;
+  // text
+  $('cmd').textContent=step.c;$('sname').textContent=`Step ${st.i+1} of ${mod.steps.length} · ${step.k}`;$('stext').textContent=step.t;
+  $('stats').innerHTML=mod.stats.map((l,k)=>`<div class="stat${prev&&prev.s[k]!==step.s[k]?' ch':''}"><span>${e(l)}</span><b>${e(step.s[k])}</b></div>`).join('');
+  [...$('stepper').children].forEach((li,k)=>{li.className=k<st.i?'done':k===st.i?'cur':'';li.querySelector('button').setAttribute('aria-current',k===st.i?'step':'false')});
+  $('prev').disabled=st.i===0&&st.m===0;$('next').textContent=st.i===mod.steps.length-1?(st.m<M.length-1?'Next module →':'Finished'):'Next →';$('next').disabled=st.i===mod.steps.length-1&&st.m===M.length-1;
+}
+function chart(n,w){
+  const D=[[35,37,34,36,38,35,37,36,39,38,40,42,45,60,78,92,95,96,95,94,70,48,42,40],[30,31,29,30,32,31,30,29,31,30,32,31,30,33,35,34,36,35,34,33,32,31,32,32],[,,,,,,,,,,,,,,,,,,,,30,36,38,38]];
+  const h=150,x=k=>8+k*(w-70)/23,y=v=>h-10-v/100*(h-24);
+  let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">`;
+  s+=`<path d="M8 ${y(90)}H${w-62}" style="stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 4"/>`+`<text x="${w-58}" y="${y(90)+4}" style="font-size:13px;fill:var(--red)">90%</text>`;
+  if(n>=17)s+=`<rect x="${x(15)}" y="8" width="${x(19)-x(15)}" height="${h-18}" style="fill:color-mix(in srgb,var(--red) 14%,transparent)"/>`;
+  const col=['var(--red)','var(--soft)','var(--acc)'];
+  D.forEach((v,j)=>{let p='',first=true,last=null;for(let k=0;k<n;k++){if(v[k]==null)continue;p+=(first?'M':'L')+x(k).toFixed(1)+' '+y(v[k]).toFixed(1);first=false;last=k}
+    if(p){s+=`<path d="${p}" style="fill:none;stroke:${col[j]};stroke-width:${j===1?1.6:2.6}"/>`;s+=`<text x="${x(last)+6}" y="${y(v[last])+(j===1?14:j===2?-4:4)}" style="font-size:13px;font-weight:700;fill:${col[j]}">w${j+1}</text>`}});
+  if(!n)s+=`<text x="${w/2}" y="${h/2}" text-anchor="middle" style="font-size:13px;fill:var(--soft)">no data yet</text>`;
+  return s+'</svg>';
+}
+function openModule(m,push){
+  stop();st.m=m;st.i=0;const mod=M[m];
+  $('crumb').textContent=`Module ${String(m+1).padStart(2,'0')} / ${mod.name}`;
+  $('title').textContent=mod.name;$('lede').textContent=mod.lede;
+  $('pills').innerHTML=`<span class="pill">⏱ ${e(mod.time)}</span><span class="pill">${mod.steps.length} steps</span><span class="pill g">Beginner</span>`;
+  $('rem').textContent=mod.rem;$('tryp').textContent=mod.tryp;$('tryc').textContent=mod.tryc;
+  $('prog').textContent=`Module ${m+1} of ${M.length}`;
+  $('stepper').innerHTML=mod.steps.map((s,k)=>`<li><button type="button" data-k="${k}"><b>${k+1}</b>${e(s.k)}</button></li>`).join('');
+  [...$('mods').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===m));
+  if(push&&location.hash!=='#'+mod.id)history.replaceState(null,'','#'+mod.id);
+  render();
+}
+function go(i){const mod=M[st.m];if(i>=mod.steps.length){if(st.m<M.length-1){openModule(st.m+1,true);window.scrollTo({top:0})}return}if(i<0){if(st.m>0){openModule(st.m-1,true);st.i=M[st.m].steps.length-1;render()}return}st.i=i;render()}
+function stop(){clearInterval(st.timer);st.timer=null;$('play').textContent='Play'}
+$('mods').innerHTML=M.map((m,k)=>`<li><button type="button" data-m="${k}"><i style="background:var(--c-${m.col})"></i><span class="num">${String(k+1).padStart(2,'0')}.</span><span>${e(m.name)}</span><small>${m.steps.length}</small></button></li>`).join('');
+$('mods').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){openModule(+b.dataset.m,true);if(innerWidth<960)$('title').scrollIntoView({block:'start'})}});
+$('stepper').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){stop();go(+b.dataset.k)}});
+$('next').addEventListener('click',()=>{stop();go(st.i+1)});
+$('prev').addEventListener('click',()=>{stop();go(st.i-1)});
+$('replay').addEventListener('click',()=>{stop();st.i=0;render()});
+$('play').addEventListener('click',()=>{if(st.timer){stop();return}const mod=M[st.m];if(st.i===mod.steps.length-1){st.i=0;render()}$('play').textContent='Pause';st.timer=setInterval(()=>{if(st.i>=M[st.m].steps.length-1)stop();else{st.i++;render()}},4000)});
+document.addEventListener('keydown',ev=>{if(ev.target.closest('input,textarea'))return;if(ev.key==='ArrowRight'){stop();go(st.i+1)}else if(ev.key==='ArrowLeft'){stop();go(st.i-1)}});
+const fromHash=()=>{const k=M.findIndex(m=>'#'+m.id===location.hash);return k<0?0:k};
+addEventListener('hashchange',()=>{const k=fromHash();if(k!==st.m)openModule(k,false)});
+const ro=new ResizeObserver(()=>{const w=$('scroll').clientWidth;if(w&&w!==st.W){st.W=w;render()}});
+openModule(fromHash(),false);
+ro.observe($('scroll'));
+}
+</script>
+</body>
+</html>
