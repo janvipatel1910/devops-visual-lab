@@ -75,6 +75,14 @@ button.b.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 @media(min-width:760px){.cap.haslog{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .cmd{background:var(--term);color:#efe8d8;border-radius:10px;padding:12px 14px;font-size:14px;min-height:48px;overflow-wrap:anywhere}
 .cmd::before{content:"$ ";color:#7fd6a3}
+.cmd.idea{background:var(--panel);color:var(--soft);border:1px dashed var(--line);font-style:italic}
+.cmd.idea::before,.cmd.file::before{content:""}
+.cmdwrap{display:grid;gap:6px}
+.cmdhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 13px "IBM Plex Mono",monospace;color:var(--soft)}
+.copy{font:600 13px "IBM Plex Mono",monospace;min-height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--acc)}
+.log .in{font-weight:700}
+.log .in::before{content:"you type ";font-weight:400;color:var(--soft)}
 .cap h3{font-size:17px;margin:0 0 2px}
 .cap p{margin:0;font-size:17px}
 .stepper{list-style:none;margin:0 0 16px;padding:12px 4px 4px;display:flex;overflow-x:auto;border-top:1px solid var(--line)}
@@ -173,7 +181,7 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 <div class="ctl"><button class="b pri" id="play">Play</button><button class="b" id="replay">Restart</button><button class="b" id="audio" aria-pressed="false">Audio: off</button><select class="b sel" id="voice" aria-label="Narrator voice" hidden></select></div></div>
 <div class="cv"><div class="scroll" id="scroll"><svg id="scene" role="img" aria-label="Isometric diagram of the current step"></svg></div>
 <div class="legend"><span><i></i>active now</span><span><i class="n"></i>connection</span><span><i class="x"></i>blocked or failed</span></div></div>
-<div class="cap" id="cap"><div class="capl"><div class="cmd" id="cmd" aria-live="polite"></div><h3 id="sname"></h3><p id="stext" aria-live="polite"></p></div><div class="log" id="log" hidden></div></div>
+<div class="cap" id="cap"><div class="capl"><div class="cmdwrap"><div class="cmdhead"><span id="cmdlab">Type this in your terminal</span><button type="button" class="copy" id="copy">Copy</button></div><div class="cmd" id="cmd" aria-live="polite"></div></div><h3 id="sname"></h3><p id="stext" aria-live="polite"></p></div><div class="log" id="log" hidden></div></div>
 <ol class="stepper" id="stepper" aria-label="In this lesson"></ol>
 <div class="nav"><button class="b" id="prev">← Back</button><button class="b pri" id="next">Next →</button></div>
 <div class="cards"><div class="card"><h3>Remember it as</h3><p id="rem"></p></div><div class="card ex"><h3>Real-life example</h3><p id="ex"></p></div><div class="card"><h3>Try it yourself</h3><p id="tryp"></p><pre><code id="tryc"></code></pre></div><div class="card wide" id="tools" hidden><h3>Tools in this loop</h3><div class="tscroll"><table class="tt"><thead><tr><th>Phase</th><th>Tools</th><th>What they do, in one line</th></tr></thead><tbody id="toolsb"></tbody></table></div></div></div>
@@ -202,7 +210,7 @@ steps:[
 {k:'Feedback',c:'(feedback → plan)',t:'What monitoring shows goes back into planning, and the loop starts again. That feedback is the heart of DevOps.',s:['Monitor → Plan','both','all of them'],on:'* monitor:hl plan:hl',e:['~plan>code','~code>build','~build>test','~test>release','~release>deploy','~deploy>operate','~operate>monitor','monitor>plan|feedback']}]},
 
 {id:'linux',name:'Linux',col:'g',time:'6 min',lede:'Almost every server runs Linux. You log in over SSH and control it with commands: files, permissions and running programs.',
-rem:'A building. Folders are rooms starting from the front door /, permissions are the keys, processes are the people working inside.',tryp:'On an EC2 instance or WSL, make a script and run it.',tryc:'mkdir app && cd app\necho \'echo "Hello from Linux"\' > run.sh\nls -l run.sh\nchmod 755 run.sh\n./run.sh\nps aux | head',
+rem:'A building. Folders are rooms starting from the front door /, permissions are the keys, processes are the people working inside.',tryp:'On your Mac, start Ubuntu in Docker (first line), then make a script and run it inside it. Type exit to leave; docker start -ai linuxlab brings you back with your files.',tryc:'docker run -it --name linuxlab ubuntu bash\nmkdir -p /home/app && cd /home/app\necho \'echo "Hello from Linux"\' > run.sh\nls -l run.sh\n./run.sh          # fails: no x permission yet\nchmod 755 run.sh\n./run.sh\nps aux',
 stats:['Folder','run.sh','Processes'],log:'terminal',
 nodes:{you:['laptop',-1.6,1,'You','ssh client'],sh:['cube',1.6,1,'bash','the shell','s','$_'],file:['doc',1.6,-1.4,'app/run.sh','a file','y'],sshd:['cube',4,-1.7,'sshd','PID 812','b'],nginx:['cube',4,0,'nginx','PID 950','b'],proc:['cube',4,1.7,'run.sh','PID 2048','g']},
 plates:[{ids:['sh','file','sshd','proc'],label:'EC2 · UBUNTU',pad:.85}],
@@ -226,7 +234,7 @@ steps:[
 {k:'Answer',c:'nslookup myapp.com   (answer)',t:'DNS replies with an A record: the IP address. It is cached for a few minutes, so the next lookup is instant.',s:['DNS','25 ms','53','found'],on:'you:hl dns rt fw srv',e:['dns>you|A 203.0.113.10','~you>rt','~rt>fw','~fw>srv'],tag:['dns|cached 5 min|a'],log:['GET https://myapp.com','+A myapp.com = 203.0.113.10']},
 {k:'Travel',c:'curl -v https://203.0.113.10',t:'The request is split into packets and passed between routers. Port 443 means HTTPS; 80 is HTTP and 22 is SSH.',s:['routers','60 ms','443','travelling'],on:'you dns rt:hl fw srv',e:['you>rt|TCP :443','rt>fw','~fw>srv'],log:['> connect 203.0.113.10:443','> TLS handshake']},
 {k:'Firewall',c:'(security group rules)',t:'The firewall only lets in ports you opened: 443 from anyone, 22 only from your IP, 3306 from nobody.',s:['firewall','62 ms','443','allowed'],on:'you dns rt fw:hl srv',e:['~you>rt','~rt>fw','fw>srv|443 allowed'],tag:['fw|22 my IP · 3306 no|a'],log:['+allow 443  0.0.0.0/0','allow 22   my IP only','!deny  3306 everyone']},
-{k:'200 OK',c:'HTTP/1.1 200 OK',t:'The server answers with a status code: 200 OK, 404 not found, 500 server error. The page appears.',s:['back home','120 ms','443','200 OK'],on:'you:hl dns rt fw srv:hl',e:['~you>dns','srv>you|HTML · 120 ms'],tag:['srv|200 OK|g'],log:['+HTTP/1.1 200 OK','content-type: text/html','total: 120 ms']}]},
+{k:'200 OK',c:'(the server replies: HTTP/1.1 200 OK)',t:'The server answers with a status code: 200 OK, 404 not found, 500 server error. The page appears.',s:['back home','120 ms','443','200 OK'],on:'you:hl dns rt fw srv:hl',e:['~you>dns','srv>you|HTML · 120 ms'],tag:['srv|200 OK|g'],log:['+HTTP/1.1 200 OK','content-type: text/html','total: 120 ms']}]},
 
 {id:'system-design',name:'System design',col:'p',time:'6 min',lede:'How an app is shaped decides how it grows: one big app or many small services, behind a load balancer that keeps it available.',
 rem:'A takeaway shop. One cook doing everything gets swamped; several cooks at separate stations, with someone at the counter sharing out orders, keep the queue moving.',tryp:'Run two copies of a demo web app with Docker and see each one answer.',tryc:'docker run -d -p 8081:80 nginxdemos/hello\ndocker run -d -p 8082:80 nginxdemos/hello\ncurl -s localhost:8081 | grep "Server name"\ncurl -s localhost:8082 | grep "Server name"\n# a load balancer would share requests between them',
@@ -246,7 +254,7 @@ stats:['Changed','Staged','Local commits','On GitHub'],log:'git log --graph',
 nodes:{wd:['doc',0,0,'Working folder','app.py','y'],st:['cube',1.8,0,'Staging area','next snapshot','s','IDX'],repo:['cyl',3.6,0,'Local repo','.git','o'],gh:['cube',3.6,-2.8,'GitHub','origin','d','GH']},
 plates:[{ids:['wd','repo'],label:'YOUR COMPUTER',pad:.8},{ids:['gh'],label:'REMOTE',pad:.8}],
 steps:[
-{k:'Edit',c:'edit app.py',t:'You change app.py in your editor. Git can see the change, but nothing is saved in history yet.',s:['1','0','0','0'],on:'wd:hl st repo gh',e:['~wd>st','~st>repo','~repo>gh'],tag:['wd|changed|a'],log:['(no commits yet)']},
+{k:'Edit',c:'(edit app.py in your editor)',t:'You change app.py in your editor. Git can see the change, but nothing is saved in history yet.',s:['1','0','0','0'],on:'wd:hl st repo gh',e:['~wd>st','~st>repo','~repo>gh'],tag:['wd|changed|a'],log:['(no commits yet)']},
 {k:'Status',c:'git status',t:'git status lists changed files in red. Check it before every add and commit so nothing surprises you.',s:['1','0','0','0'],on:'wd:hl st repo gh',e:['~wd>st','~st>repo','~repo>gh'],tag:['wd|modified|r'],log:['Changes not staged for commit:','!  modified: app.py']},
 {k:'Add',c:'git add app.py',t:'git add puts the file in the staging area. You choose exactly what goes into the next snapshot.',s:['0','1','0','0'],on:'wd st:hl repo gh',e:['wd>st|git add','~st>repo','~repo>gh'],tag:['st|app.py|g'],log:['Changes to be committed:','+  modified: app.py']},
 {k:'Commit',c:'git commit -m "Add login"',t:'A commit saves a snapshot with an ID and a message. It lives only on your computer for now.',s:['0','0','1','0'],on:'wd st repo:hl gh',e:['~wd>st','st>repo|git commit','~repo>gh'],tag:['repo|main|a'],log:['+* a1f3 (HEAD -> main) Add login']},
@@ -334,7 +342,7 @@ steps:[
 {k:'Init',c:'terraform init',t:'init downloads the AWS provider, the plugin that knows how to talk to AWS.',s:['3','—','0','0'],on:'tf cli:hl state',e:['tf>cli|init'],log:['Initializing provider plugins...','+Installed hashicorp/aws','+Terraform has been successfully initialized!']},
 {k:'Plan',c:'terraform plan',t:'plan compares your code with the state and lists the changes. + means create. Still nothing is built.',s:['3','3 to add','0','0'],on:'tf cli:hl state vpc:dim sub:dim ec2:dim',e:['tf>cli|read','state>cli|compare'],log:['+ aws_vpc.main','+ aws_subnet.pub','+ aws_instance.web','Plan: 3 to add, 0 to change, 0 to destroy.']},
 {k:'Apply',c:'terraform apply',t:'apply builds the resources in AWS and writes their IDs into the state file, so Terraform remembers what it made.',s:['3','done','3','3'],on:'tf cli state:hl vpc:new sub:new ec2:new',e:['cli>vpc','cli>sub','cli>ec2','cli>state|save IDs'],tag:['ec2|t3.micro|a'],log:['+aws_vpc.main: Created [id=vpc-0a1]','+aws_subnet.pub: Created [id=subnet-7f2]','+aws_instance.web: Created [id=i-09c]','Apply complete! Resources: 3 added.']},
-{k:'Change',c:'edit instance_type = "t3.small", then terraform plan',t:'Change one line and plan again. Terraform only touches what differs: 1 to change, nothing rebuilt.',s:['3','1 to change','3','3'],on:'tf:hl cli state vpc sub ec2:hl',e:['tf>cli','cli>ec2|~ update'],tag:['ec2|t3.small|g'],log:['~ aws_instance.web','    instance_type: "t3.micro" -> "t3.small"','Plan: 0 to add, 1 to change, 0 to destroy.']},
+{k:'Change',c:'terraform plan',t:'Change one line and plan again. Terraform only touches what differs: 1 to change, nothing rebuilt.',s:['3','1 to change','3','3'],on:'tf:hl cli state vpc sub ec2:hl',e:['tf>cli','cli>ec2|~ update'],tag:['ec2|t3.small|g'],log:['~ aws_instance.web','    instance_type: "t3.micro" -> "t3.small"','Plan: 0 to add, 1 to change, 0 to destroy.']},
 {k:'Destroy',c:'terraform destroy',t:'destroy removes everything Terraform built and empties the state. Do it after every lab so you are not billed.',s:['3','3 destroyed','0','0'],on:'tf cli:hl state vpc:bad sub:bad ec2:bad',e:['!cli>vpc','!cli>sub','!cli>ec2'],log:['!- aws_instance.web: Destroyed','!- aws_subnet.pub: Destroyed','!- aws_vpc.main: Destroyed','Destroy complete! Resources: 3 destroyed.']}]},
 
 {id:'monitoring',name:'Monitoring',col:'k',time:'5 min',lede:'Once the app is live you need to know it is healthy before users tell you it is not. Metrics are collected, graphed and turned into alerts.',
@@ -343,10 +351,10 @@ stats:['web1 CPU','web2 CPU','Alert','Servers'],log:'chart',
 nodes:{w1:['cube',0,-1.4,'web1','exporter :9100','b','W1'],w2:['cube',0,0,'web2','exporter :9100','b','W2'],w3:['cube',0,1.4,'web3','new server','b','W3'],prom:['cube',1.8,0,'Prometheus','stores metrics','o','PRM'],graf:['cube',3.4,-1.6,'Grafana','dashboards','y','GRF'],alm:['cube',3.4,1.6,'Alertmanager','sends alerts','k','ALM'],you:['laptop',5.4,1.6,'You','on call']},
 steps:[
 {k:'Exporters',c:'curl localhost:9100/metrics',t:'A small exporter on each server shows live numbers (metrics) such as CPU, memory and requests on a web page.',s:['35%','30%','none','2'],on:'w1:hl w2:hl prom graf alm you',e:[],n:0},
-{k:'Scrape',c:'scrape_interval: 15s',t:'Prometheus visits every server on a timer, called scraping, and stores each number with a timestamp.',s:['38%','31%','none','2'],on:'w1 w2 prom:hl graf alm you',e:['w1>prom|scrape','w2>prom|scrape'],n:9},
+{k:'Scrape',c:'(Prometheus setting: scrape_interval: 15s)',t:'Prometheus visits every server on a timer, called scraping, and stores each number with a timestamp.',s:['38%','31%','none','2'],on:'w1 w2 prom:hl graf alm you',e:['w1>prom|scrape','w2>prom|scrape'],n:9},
 {k:'Dashboard',c:'(open Grafana)',t:'Grafana reads from Prometheus and draws the numbers as graphs, so trends are easy to see.',s:['42%','31%','none','2'],on:'w1 w2 prom graf:hl alm you',e:['~w1>prom','~w2>prom','prom>graf|query'],n:13},
 {k:'Spike',c:'(traffic spike on web1)',t:'Traffic jumps and web1 goes over the limit. The graph shows it within one scrape.',s:['96%','35%','pending','2'],on:'w1:bad w2 prom graf:hl alm you',e:['!w1>prom|96%','~w2>prom','prom>graf'],tag:['w1|CPU 96%|r'],n:18},
-{k:'Alert',c:'alert: cpu > 90% for 5m',t:'An alert rule fires when CPU stays above 90%. Alertmanager messages the on-call engineer.',s:['94%','33%','FIRING','2'],on:'w1:bad w2 prom graf alm:bad you:hl',e:['~w1>prom','prom>alm|HighCPU','alm>you|Slack + email'],tag:['alm|FIRING|r'],n:20},
+{k:'Alert',c:'(alert rule: cpu > 90% for 5m)',t:'An alert rule fires when CPU stays above 90%. Alertmanager messages the on-call engineer.',s:['94%','33%','FIRING','2'],on:'w1:bad w2 prom graf alm:bad you:hl',e:['~w1>prom','prom>alm|HighCPU','alm>you|Slack + email'],tag:['alm|FIRING|r'],n:20},
 {k:'Fix',c:'kubectl scale deployment web --replicas=3',t:'A third server shares the load. CPU drops, the alert resolves by itself, and the graph shows what happened.',s:['40%','32%','resolved','3'],on:'w1 w2 w3:new prom graf alm:hl you',e:['w1>prom','w2>prom','w3>prom|scrape','~prom>alm','alm>you|resolved'],tag:['alm|resolved|g'],n:24}]}
 ];
 
@@ -570,10 +578,10 @@ function render(){
   $('cap').classList.toggle('haslog',!!mod.log);
   if(mod.log){lg.hidden=false;
     if(mod.log==='chart')lg.innerHTML='<h3>CPU %, one point every 15 s</h3>'+chart(step.n,Math.max(260,Math.min(560,lg.clientWidth-26)));
-    else lg.innerHTML=`<h3>${e(mod.log)}</h3>`+(step.log||[]).map(l=>{const c=l[0]==='!'?'r':l[0]==='+'?'g':l[0]==='>'?'h':'';return `<div class="${c}">${e(c?l.slice(1):l)||' '}</div>`}).join('');
+    else lg.innerHTML=`<h3>What you'll see · ${e(mod.log)}</h3>`+(step.log||[]).map(l=>{let c=l[0]==='!'?'r':l[0]==='+'?'g':l[0]==='>'?'h':'',t=c?l.slice(1):l;if(/^\$ /.test(t)){c+=' in';t=t.slice(2)}return `<div class="${c}">${e(t)||' '}</div>`}).join('');
   }else lg.hidden=true;
   // text
-  $('cmd').textContent=step.c;$('sname').textContent=`Step ${st.i+1} of ${mod.steps.length} · ${step.k}`;$('stext').textContent=step.t;
+  {const c=step.c,idea=/^\(/.test(c),file=/^stage\(/.test(c),box=$('cmd');box.textContent=c;box.className='cmd'+(idea?' idea':file?' file':'');$('cmdlab').textContent=idea?'No command in this step: it shows what happens':file?'Write this in your Jenkinsfile':'Type this in your terminal';$('copy').hidden=idea;$('copy').textContent='Copy'}$('sname').textContent=`Step ${st.i+1} of ${mod.steps.length} · ${step.k}`;$('stext').textContent=step.t;
   $('stats').innerHTML=mod.stats.map((l,k)=>`<div class="stat${prev&&prev.s[k]!==step.s[k]?' ch':''}"><span>${e(l)}</span><b>${e(step.s[k])}</b></div>`).join('');
   [...$('stepper').children].forEach((li,k)=>{li.className=k<st.i?'done':k===st.i?'cur':'';li.querySelector('button').setAttribute('aria-current',k===st.i?'step':'false')});
   const last=st.i===mod.steps.length-1,okq=passed.has(mod.id);$('prev').disabled=st.i===0&&st.m===0;$('next').textContent=last?(okq?(st.m<M.length-1?'Next module →':'Course complete'):'Take the quiz ↓'):'Next →';$('next').disabled=last&&okq&&st.m===M.length-1;
@@ -658,6 +666,7 @@ $('qform').addEventListener('submit',ev=>{ev.preventDefault();const mod=M[st.m],
 });
 $('qres').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='qnext'){openModule(st.m+1,true);window.scrollTo({top:0});narrate()}else if(b.id==='qretry'){renderQuiz();$('quiz').scrollIntoView({block:'start'})}});
 /* controls */
+$('copy').addEventListener('click',async()=>{const t=M[st.m].steps[st.i].c.replace(/\s{2,}\(.*\)\s*$/,'').trim();try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(err){$('copy').textContent='Select and copy';const r=document.createRange();r.selectNodeContents($('cmd'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}setTimeout(()=>{$('copy').textContent='Copy'},1800)});
 $('mods').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){openModule(+b.dataset.m,true);narrate();if(innerWidth<960)$('title').scrollIntoView({block:'start'})}});
 $('stepper').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){stop();go(+b.dataset.k)}});
 $('next').addEventListener('click',()=>{stop();go(st.i+1)});
