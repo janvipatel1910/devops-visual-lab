@@ -6,7 +6,7 @@
 <title>DevOps Visual Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, calm and exact, like a good course app
    IDEA an engineer's notebook on grid paper: each DevOps tool drawn as an isometric model you can step through
@@ -141,6 +141,41 @@ button.b[aria-pressed=true]{border-color:var(--acc);color:var(--acc);box-shadow:
 .res.fail{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
 .res p{margin:6px 0 12px}
 .res .b{margin-right:8px}
+.pbtn{all:unset;box-sizing:border-box;display:grid;gap:2px;width:100%;padding:10px 12px;margin-bottom:14px;border-radius:10px;background:var(--ink);color:var(--paper);cursor:pointer;font-family:"IBM Plex Mono",monospace}
+.pbtn b{font-size:15px}.pbtn small{font-size:13px;opacity:.8}
+.pbtn[aria-current=true],.pbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:959px){.pbtn{margin-bottom:8px}}
+.pdays{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.pdays button{flex:none;font:600 14px "IBM Plex Mono",monospace;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.pdays button[aria-current=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pdays button.ok{border-color:var(--acc)}
+.pdays button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.pgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.phead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.phead h2{font-size:20px;margin:0}
+.ptasks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.ptasks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.ptasks .tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 13px "IBM Plex Mono",monospace;color:var(--soft)}
+.ptasks li.done .tick{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.ptasks li.done>div>p{color:var(--soft)}
+.ptasks p{margin:2px 0}
+.ptasks details summary{cursor:pointer;font:500 13px "IBM Plex Mono",monospace;color:var(--soft);min-height:28px}
+.ptasks details p{font-size:15px;background:color-mix(in srgb,var(--c-y) 30%,transparent);padding:6px 10px;border-radius:6px;margin:4px 0}
+[lang=gu]{font-family:"Noto Sans Gujarati","IBM Plex Sans",system-ui,sans-serif}
+.pdone{margin-top:14px;padding:12px;border-radius:10px;border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.pdone .b{margin-left:8px}
+.pterm{background:#16140f;color:#ece6d8;border-radius:14px;overflow:hidden;border:1px solid #000;display:flex;flex-direction:column}
+.tout{height:min(56vh,480px);overflow-y:auto;padding:12px 14px;font:14px/1.5 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.tl.tcmd{color:#fff;margin-top:6px}.tl.err{color:#ff8a80}.tl.win{color:#7fd6a3;font-weight:700}.tl.in{color:#aaa}
+.tl.tip{color:#f6d97f;font:14px/1.45 "IBM Plex Sans",sans-serif;border-left:3px solid #f6d97f;padding-left:8px;margin:4px 0}
+.tform{display:flex;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid #333;font:15px "IBM Plex Mono",monospace}
+#tprompt{color:#7fd6a3;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
+#tin{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:16px "IBM Plex Mono",monospace;outline:none;min-height:40px;caret-color:#7fd6a3}
+.tkeys{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 12px;border-top:1px solid #333}
+.tkeys .b{background:#2a2720;color:#ece6d8;border-color:#444;min-height:40px;font-size:14px}
+.pnote{font-size:14px;color:var(--soft);margin-top:12px}
 foot,footer{display:block;font-size:14px;color:var(--soft);margin-top:24px}
 svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 .nl{font-size:14px;font-weight:700}.loopt{font-size:30px;font-weight:700;fill:color-mix(in srgb,var(--ink) 30%,transparent)}.ns{font-size:13px;fill:var(--soft)}.gl{font-size:13px;font-weight:700;fill:#24211c}
@@ -171,8 +206,9 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 <body>
 <header class="top"><b>DevOps Visual Lab</b><span class="pill">12 modules · step by step</span><span class="pill g" id="prog">Module 1 of 12</span></header>
 <div class="app">
-<aside class="side" aria-label="Modules"><h2>Course</h2><ul class="mods" id="mods"></ul><div class="foot"><span id="done"></span><button type="button" class="reset" id="reset">Reset progress</button></div></aside>
+<aside class="side" aria-label="Modules"><button type="button" class="pbtn" id="practiceBtn" aria-current="false"><b>Daily Linux practice</b><small>8 days · works on a phone</small></button><h2>Course</h2><ul class="mods" id="mods"></ul><div class="foot"><span id="done"></span><button type="button" class="reset" id="reset">Reset progress</button></div></aside>
 <main class="main">
+<div id="lessonView">
 <div class="crumb" id="crumb"></div>
 <h1 id="title">DevOps Visual Lab</h1>
 <p class="lede" id="lede">Loading the lesson…</p>
@@ -186,6 +222,18 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 <div class="nav"><button class="b" id="prev">← Back</button><button class="b pri" id="next">Next →</button></div>
 <div class="cards"><div class="card"><h3>Remember it as</h3><p id="rem"></p></div><div class="card ex"><h3>Real-life example</h3><p id="ex"></p></div><div class="card"><h3>Try it yourself</h3><p id="tryp"></p><pre><code id="tryc"></code></pre></div><div class="card wide" id="tools" hidden><h3>Tools in this loop</h3><div class="tscroll"><table class="tt"><thead><tr><th>Phase</th><th>Tools</th><th>What they do, in one line</th></tr></thead><tbody id="toolsb"></tbody></table></div></div></div>
 <section class="quiz" id="quiz" aria-labelledby="qh"><h2 id="qh">Module quiz</h2><p id="qinfo"></p><form id="qform"></form><div id="qres" aria-live="polite"></div></section>
+</div>
+<section id="practiceView" hidden>
+<div class="crumb">Daily practice / Linux</div>
+<h1>Daily Linux practice</h1>
+<p class="lede">A safe Linux terminal in your browser, on a laptop or a phone. Type real commands and each task ticks itself when you get it right. Nothing can break: press Reset day to start again.</p>
+<div class="pdays" id="pdays"></div>
+<div class="pgrid">
+<div class="pcard"><div class="phead"><h2 id="ptitle"></h2><span class="pill g" id="pcount"></span></div><p id="pgoal" class="lede"></p><ol class="ptasks" id="ptasks"></ol><div class="pdone" id="pdone" hidden></div></div>
+<div class="pterm"><div class="tout" id="tout" aria-live="polite"></div><form id="tform" class="tform"><label for="tin" id="tprompt"></label><input id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form><div class="tkeys"><button type="button" class="b" id="ptab">Tab</button><button type="button" class="b" id="pup">↑ Last</button><button type="button" class="b" id="pctrlc">Ctrl+C</button><button type="button" class="b" id="pclear">Clear</button><button type="button" class="b" id="preset">Reset day</button></div></div>
+</div>
+<p class="pnote">This is a practice simulator of an Ubuntu terminal. It knows the commands from this course and gives real Linux error messages. For the real thing, run <code>docker run -it ubuntu bash</code> on your computer.</p>
+</section>
 <footer><b>DevOps Visual Lab</b> · created by Janvi Patel</footer>
 </main>
 </div>
@@ -627,6 +675,7 @@ function stop(){st.playing=false;clearTimeout(st.timer);sp++;if(SS)try{SS.cancel
 function playStep(){if(!st.playing)return;narrate(()=>{if(!st.playing)return;st.timer=setTimeout(()=>{if(!st.playing)return;if(st.i>=M[st.m].steps.length-1){stop();if(!passed.has(M[st.m].id))toast('Lesson finished. Take the quiz below to unlock the next module.');return}st.i++;render();playStep()},audioOn?700:3800)})}
 /* modules */
 function openModule(m,push){
+  $('lessonView').hidden=false;$('practiceView').hidden=true;$('practiceBtn').setAttribute('aria-current','false');
   if(!unlocked(m)){const want=m;while(m>0&&!unlocked(m))m--;toast(`${M[want].name} is locked. Pass the ${M[m].name} quiz to move on.`)}
   stop();st.m=m;st.i=0;const mod=M[m];
   $('crumb').textContent=`Module ${String(m+1).padStart(2,'0')} / ${mod.name}`;
@@ -676,10 +725,382 @@ $('play').addEventListener('click',()=>{if(st.playing){stop();return}if(st.i===M
 $('audio').addEventListener('click',()=>{audioOn=!audioOn;$('audio').setAttribute('aria-pressed',String(audioOn));$('audio').textContent=audioOn?'Audio: on':'Audio: off';if(audioOn){if(!st.playing)narrate()}else{sp++;if(SS)try{SS.cancel()}catch(err){}}});
 $('reset').addEventListener('click',ev=>{const b=ev.currentTarget;if(b.dataset.arm){passed.clear();saveP();delete b.dataset.arm;b.textContent='Reset progress';openModule(0,true);toast('Progress reset. All modules after Lifecycle are locked again.')}else{b.dataset.arm='1';b.textContent='Click again to reset';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset progress'},3000)}});
 document.addEventListener('keydown',ev=>{if(ev.target.closest('input,textarea,select'))return;if(ev.key==='ArrowRight'){stop();go(st.i+1)}else if(ev.key==='ArrowLeft'){stop();go(st.i-1)}});
+/* ===== Daily Linux practice: browser simulator ===== */
+const PRX=(()=>{
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const stamp=()=>{const d=new Date();return `${MON[d.getMonth()]} ${String(d.getDate()).padStart(2,' ')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+let S;
+function fresh(){
+  S={fs:{},cwd:'/root',users:{root:{home:'/root'}},stack:[],user:'root',envx:{},procs:[{pid:1,cmd:'bash',u:'root',st:'Ss'}],pid:20,job:0,notes:[],ev:[],hist:[],waiting:null,killed:[]};
+  ['/','/bin','/etc','/home','/tmp','/usr','/usr/bin','/var','/var/log','/opt'].forEach(p=>D(p));
+  D('/root','root',0o700);S.fs['/tmp'].m=0o777;
+  F('/etc/hostname','linuxlab\n');F('/etc/os-release','NAME="Ubuntu"\nVERSION="24.04 LTS"\n');
+  setEnv();
+}
+function D(p,o='root',m=0o755){S.fs[p]={t:'d',o,m,ts:stamp()}}
+function F(p,x='',o='root',m=0o644){S.fs[p]={t:'f',o,m,x,ts:stamp()}}
+function setEnv(){S.env={HOME:S.users[S.user].home,USER:S.user,PATH:'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',SHELL:'/bin/bash',PWD:S.cwd,...S.envx}}
+function norm(p){
+  if(p==null||p==='')p='.';
+  if(p==='~'||p.startsWith('~/'))p=S.users[S.user].home+p.slice(1);
+  const parts=(p.startsWith('/')?p:S.cwd+'/'+p).split('/'),out=[];
+  for(const x of parts){if(!x||x==='.')continue;if(x==='..')out.pop();else out.push(x)}
+  return '/'+out.join('/');
+}
+const par=p=>p==='/'?'/':(p.slice(0,p.lastIndexOf('/'))||'/');
+const base=p=>p==='/'?'/':p.slice(p.lastIndexOf('/')+1);
+const join=(d,n)=>d==='/'?'/'+n:d+'/'+n;
+const kids=p=>Object.keys(S.fs).filter(k=>k!=='/'&&par(k)===p).map(base).sort();
+function can(n,b){if(S.user==='root')return b===1&&n.t==='f'?!!(n.m&0o111):true;const t=n.o===S.user?(n.m>>6)&7:n.m&7;return !!(t&b)}
+const mstr=n=>(n.t==='d'?'d':'-')+[6,3,0].map(s=>{const v=(n.m>>s)&7;return (v&4?'r':'-')+(v&2?'w':'-')+(v&1?'x':'-')}).join('');
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const closest=(w,list)=>{let best=null,bd=3;for(const x of list){const d=lev(w,x);if(d<bd&&d>0){bd=d;best=x}}return w.length>=2?best:null};
+function suggest(files){for(const f of files){const p=norm(f);if(S.fs[p])continue;const s=closest(base(p),kids(par(p)));if(s)return `Did you mean ${s}? Press Tab to complete file names, so typos can't happen.`}return ''}
+function writeFile(path,text,append){
+  const p=norm(path),n=S.fs[p];
+  if(n&&n.t==='d')return 'Is a directory';
+  if(n){if(!can(n,2))return 'Permission denied';n.x=append?n.x+text:text;n.ts=stamp();return ''}
+  const d=S.fs[par(p)];if(!d||d.t!=='d')return 'No such file or directory';
+  if(!can(d,2))return 'Permission denied';
+  S.fs[p]={t:'f',o:S.user,m:0o644,x:text,ts:stamp()};return ''}
+function lex(line){
+  const out=[];let cur='',has=false,i=0;
+  const push=()=>{if(has){out.push(cur);cur='';has=false}};
+  while(i<line.length){const ch=line[i];
+    if(ch==="'"){const j=line.indexOf("'",i+1);if(j<0)throw "unexpected EOF while looking for matching `''";cur+=line.slice(i+1,j);has=true;i=j+1;continue}
+    if(ch==='"'){const j=line.indexOf('"',i+1);if(j<0)throw 'unexpected EOF while looking for matching `"\'';cur+=line.slice(i+1,j).replace(/\$(\w+)/g,(m,v)=>S.env[v]??'');has=true;i=j+1;continue}
+    if(/\s/.test(ch)){push();i++;continue}
+    if(ch==='&'&&line[i+1]==='>'){push();out.push({op:'&>'});i+=2;continue}
+    if(ch==='|'||ch==='&'||ch===';'){push();out.push({op:ch});i++;continue}
+    if(ch==='>'){if(has&&cur==='2'){cur='';has=false;out.push({op:line[i+1]==='>'?'2>>':'2>'});i+=line[i+1]==='>'?2:1;continue}push();out.push({op:line[i+1]==='>'?'>>':'>'});i+=line[i+1]==='>'?2:1;continue}
+    if(ch==='$'){const m=line.slice(i).match(/^\$(\w+)/);if(m){cur+=S.env[m[1]]??'';has=true;i+=m[0].length;continue}}
+    if(ch==='~'&&!has&&(i+1>=line.length||/[\/\s]/.test(line[i+1]))){cur+=S.users[S.user].home;has=true;i++;continue}
+    cur+=ch;has=true;i++}
+  push();return out}
+function parse(line){
+  const toks=lex(line);let bg=false;
+  if(toks.some(t=>t&&t.op===';'))throw "the simulator runs one command at a time. Type them on separate lines (; and && are not simulated)";
+  if(toks.length&&toks[toks.length-1].op==='&'){bg=true;toks.pop()}
+  const segs=[[]];for(const t of toks){if(t&&t.op==='|')segs.push([]);else segs[segs.length-1].push(t)}
+  return {bg,segs:segs.map(s=>{const a=[],r={};for(let i=0;i<s.length;i++){const t=s[i];if(t&&t.op){if(t.op==='&')throw 'syntax error near unexpected token `&\'';const f=s[i+1];i++;if(typeof f!=='string')throw "syntax error near unexpected token `newline'";if(t.op==='>'||t.op==='>>')r.out={f,app:t.op==='>>'};else if(t.op==='&>'){r.out={f,app:false};r.err=f}else r.err=f}else a.push(t)}if(!a.length&&segs.length>1)throw "syntax error near unexpected token `|'";return {a,r}})}}
+const ok=o=>({o:o==null?'':o,e:''}),er=e=>({o:'',e});
+const flags=a=>{const f=new Set(),r=[];for(const x of a){if(/^-[a-zA-Z]+$/.test(x))for(const c of x.slice(1))f.add(c);else r.push(x)}return [f,r]};
+function reap(){const now=Date.now();S.procs=S.procs.filter(p=>{if(p.end&&p.end<now){S.notes.push(`[${p.job}]+  Done                    ${p.cmd}`);return false}return true})}
+const lline=(n,name)=>`${mstr(n)} 1 ${n.o.padEnd(5)} ${n.o.padEnd(5)} ${String(n.t==='d'?4096:n.x.length).padStart(5)} ${n.ts} ${name}`;
+function ht(a,stdin,tail){
+  const args=a.slice(1);let n=10,follow=false;const files=[];
+  for(let i=0;i<args.length;i++){const x=args[i];if(x==='-n'){n=+args[++i];continue}if(/^-n\d+$/.test(x)){n=+x.slice(2);continue}if(/^-\d+$/.test(x)){n=+x.slice(1);continue}if(x==='-f'){follow=true;continue}files.push(x)}
+  const name=tail?'tail':'head';const take=t=>{const L=t.split('\n');if(L[L.length-1]==='')L.pop();const s=tail?L.slice(-n):L.slice(0,n);return s.length?s.join('\n')+'\n':''};
+  if(!files.length){if(stdin==null)return {wait:`${name} is waiting for text, because you didn't give it a file. In real Linux it sits here until you press Ctrl+C.`};return ok(take(stdin))}
+  const out=[],err=[];files.forEach(t=>{const nd=S.fs[norm(t)];if(!nd){err.push(`${name}: cannot open '${t}' for reading: No such file or directory`);return}if(nd.t==='d'){err.push(`${name}: error reading '${t}': Is a directory`);return}if(!can(nd,4)){err.push(`${name}: cannot open '${t}' for reading: Permission denied`);return}out.push(take(nd.x))});
+  const r={o:out.join(''),e:err.join('\n'),tip:err.length?suggest(files):''};
+  if(follow&&!err.length)r.wait=`tail -f is now watching ${files[0]}. New lines would appear here live (in a second terminal you could add them with >>). Press Ctrl+C to stop.`;
+  return r}
+const HELP={
+pwd:'Usage: pwd\nPrint the full path of the folder you are in.',
+cd:'Usage: cd [DIR]\nChange folder. cd on its own (or cd ~) goes home; cd .. goes up one level; cd - goes back.',
+ls:'Usage: ls [OPTION]... [FILE]...\n  -l   long list: permissions, owner, size, date\n  -a   also show hidden files (names starting with .)',
+mkdir:'Usage: mkdir [OPTION]... DIRECTORY...\n  -p, --parents   make parent directories as needed',
+touch:'Usage: touch FILE...\nCreate an empty file, or update the time on an existing one.',
+echo:'Usage: echo [-n] [TEXT]...\nPrint text. Use > to write it into a file (wipes it) or >> to add to the end.',
+cat:'Usage: cat [FILE]...\nPrint whole files.',
+rm:'Usage: rm [OPTION]... FILE...\n  -r   remove folders and everything inside\n  -f   no error if the file does not exist\nWarning: there is no bin. Removed means gone.',
+cp:'Usage: cp SOURCE DEST\nCopy a file. If DEST is a folder, the copy goes inside it.',
+mv:'Usage: mv SOURCE DEST\nMove or rename a file.',
+chmod:'Usage: chmod MODE FILE...\nMODE as numbers (755, 644, 600) or letters (+x, u+x, go-w).\nr = 4, w = 2, x = 1; three digits = owner, group, others.',
+chown:'Usage: chown USER FILE...\nChange the owner of a file. Only root can do this.',
+ps:'Usage: ps [aux]\n  ps       your processes\n  ps aux   every process, with user, PID, state and command',
+kill:'Usage: kill PID...\nAsk a process to stop. Find the PID with ps.',
+jobs:'Usage: jobs\nList background jobs started in this terminal with &.',
+sleep:'Usage: sleep SECONDS\nWait. Add & at the end to run it in the background: sleep 300 &',
+grep:'Usage: grep [OPTION]... PATTERN [FILE]...\n  -i   ignore upper/lower case\n  -v   show lines that do NOT match\n  -c   count matching lines\n  -n   show line numbers',
+wc:'Usage: wc [OPTION]... [FILE]...\n  -l   count lines\n  -w   count words\n  -c   count characters',
+head:'Usage: head [-n N] [FILE]...\nShow the first N lines (default 10).',
+tail:'Usage: tail [-n N] [-f] [FILE]...\nShow the last N lines (default 10).\n  -f   keep watching the file for new lines (Ctrl+C to stop)',
+find:'Usage: find [PATH] [-name PATTERN] [-type f|d]\nSearch for files by name. * means anything: -name "*.log"\nAdd 2>/dev/null at the end to hide Permission denied errors.',
+whoami:'Usage: whoami\nPrint which user you are.',
+useradd:'Usage: useradd [-m] LOGIN\n  -m   also create the home folder /home/LOGIN',
+su:'Usage: su [-] [USER]\nSwitch user. su - USER also moves you to their home folder.',
+exit:'Usage: exit\nLeave the current user (back to the previous one).',
+export:'Usage: export NAME=value\nSet an environment variable. Read it with echo $NAME. No spaces around =',
+env:'Usage: env\nList all environment variables.',
+history:'Usage: history\nList the commands you have typed.',
+clear:'Usage: clear\nClear the screen.',
+};
+const C={
+pwd:()=>ok(S.cwd+'\n'),
+cd(a){let t=a[1];if(t===undefined||t==='~')t=S.users[S.user].home;if(t==='-')t=S.oldpwd||S.cwd;const p=norm(t),n=S.fs[p];if(!n)return {o:'',e:`bash: cd: ${a[1]}: No such file or directory`,tip:suggest([a[1]])};if(n.t!=='d')return {o:'',e:`bash: cd: ${a[1]}: Not a directory`,tip:`${a[1]} is a file. cd only goes into folders. To read a file, use cat.`};if(!can(n,1))return er(`bash: cd: ${a[1]}: Permission denied`);S.oldpwd=S.cwd;S.cwd=p;S.env.PWD=p;return ok('')},
+ls(a){const [f,r]=flags(a.slice(1));const ts=r.length?r:['.'];const out=[],err=[];const many=ts.length>1;
+  ts.forEach((t,ti)=>{const p=norm(t),n=S.fs[p];if(!n){err.push(`ls: cannot access '${t}': No such file or directory`);return}
+    if(n.t==='f'){out.push(f.has('l')?lline(n,t):t);return}
+    if(!can(n,4)){err.push(`ls: cannot open directory '${t}': Permission denied`);return}
+    let k=kids(p);if(!f.has('a'))k=k.filter(x=>!x.startsWith('.'));
+    if(many)out.push((ti?'\n':'')+t+':');
+    if(f.has('l')){out.push('total '+k.length*4);k.forEach(x=>out.push(lline(S.fs[join(p,x)],x)))}else if(k.length)out.push(k.join('  '))});
+  return {o:out.length?out.join('\n')+'\n':'',e:err.join('\n'),tip:err.length?suggest(r):''}},
+mkdir(a){const [f,r]=flags(a.slice(1));if(!r.length)return er("mkdir: missing operand\nTry 'mkdir --help' for more information.");const err=[];
+  for(const t of r){const p=norm(t);if(S.fs[p]){if(!f.has('p'))err.push(`mkdir: cannot create directory '${t}': File exists`);continue}
+    if(f.has('p')){let cur='';for(const seg of p.split('/').filter(Boolean)){cur+='/'+seg;if(!S.fs[cur]){if(!can(S.fs[par(cur)],2)){err.push(`mkdir: cannot create directory '${t}': Permission denied`);break}D(cur,S.user)}else if(S.fs[cur].t!=='d'){err.push(`mkdir: cannot create directory '${t}': Not a directory`);break}}continue}
+    const d=S.fs[par(p)];if(!d){err.push(`mkdir: cannot create directory '${t}': No such file or directory`);continue}if(d.t!=='d'){err.push(`mkdir: cannot create directory '${t}': Not a directory`);continue}if(!can(d,2)){err.push(`mkdir: cannot create directory '${t}': Permission denied`);continue}D(p,S.user)}
+  return {o:'',e:err.join('\n'),tip:err.some(x=>/No such file/.test(x))?'The folder above it does not exist yet. mkdir -p creates every missing folder at once.':''}},
+touch(a){const r=a.slice(1).filter(x=>!x.startsWith('-'));if(!r.length)return er("touch: missing file operand\nTry 'touch --help' for more information.");const err=[];for(const t of r){const n=S.fs[norm(t)];if(n){n.ts=stamp();continue}const m=writeFile(t,'',false);if(m)err.push(`touch: cannot touch '${t}': ${m}`)}return {o:'',e:err.join('\n')}},
+echo(a){let r=a.slice(1),nl=true;if(r[0]==='-n'){nl=false;r=r.slice(1)}return ok(r.join(' ')+(nl?'\n':''))},
+cat(a,stdin){const r=a.slice(1).filter(x=>x!=='-');if(!r.length){if(stdin==null)return {wait:'cat is waiting for you to type text, because you didn\'t give it a file. In real Linux it sits here until you press Ctrl+C.'};return ok(stdin)}let o='';const err=[];for(const t of r){const n=S.fs[norm(t)];if(!n){err.push(`cat: ${t}: No such file or directory`);continue}if(n.t==='d'){err.push(`cat: ${t}: Is a directory`);continue}if(!can(n,4)){err.push(`cat: ${t}: Permission denied`);continue}o+=n.x}return {o,e:err.join('\n'),tip:err.length?suggest(r):''}},
+rm(a){const [f,r]=flags(a.slice(1));if(!r.length)return er("rm: missing operand\nTry 'rm --help' for more information.");const err=[];for(const t of r){const p=norm(t),n=S.fs[p];if(!n){if(!f.has('f'))err.push(`rm: cannot remove '${t}': No such file or directory`);continue}if(p==='/'){err.push("rm: it is dangerous to operate recursively on '/'");continue}if(n.t==='d'&&!f.has('r')&&!f.has('R')){err.push(`rm: cannot remove '${t}': Is a directory`);continue}if(!can(S.fs[par(p)],2)){err.push(`rm: cannot remove '${t}': Permission denied`);continue}Object.keys(S.fs).forEach(k=>{if(k===p||k.startsWith(p+'/'))delete S.fs[k]});if(S.cwd===p||S.cwd.startsWith(p+'/'))S.cwd=par(p)}return {o:'',e:err.join('\n')}},
+cp(a){const r=a.slice(1).filter(x=>!x.startsWith('-'));if(r.length<2)return er(`cp: missing destination file operand after '${r[0]||''}'\nTry 'cp --help' for more information.`);const dst=r[r.length-1],srcs=r.slice(0,-1),dp=norm(dst),dn=S.fs[dp];if(srcs.length>1&&(!dn||dn.t!=='d'))return {o:'',e:`cp: target '${dst}': Not a directory`,tip:'cp copies files: cp SOURCE DEST. To write text into a file, use echo \'text\' > file.'};const err=[];for(const s of srcs){const n=S.fs[norm(s)];if(!n){err.push(`cp: cannot stat '${s}': No such file or directory`);continue}if(n.t==='d'){err.push(`cp: -r not specified; omitting directory '${s}'`);continue}if(!can(n,4)){err.push(`cp: cannot open '${s}' for reading: Permission denied`);continue}const target=dn&&dn.t==='d'?join(dp,base(norm(s))):dst;const m=writeFile(target,n.x,false);if(m)err.push(`cp: cannot create regular file '${target}': ${m}`)}return {o:'',e:err.join('\n')}},
+mv(a){const r=a.slice(1).filter(x=>!x.startsWith('-'));if(r.length!==2)return er("mv: missing destination file operand\nTry 'mv --help' for more information.");const sp=norm(r[0]),n=S.fs[sp];if(!n)return er(`mv: cannot stat '${r[0]}': No such file or directory`);let dp=norm(r[1]);if(S.fs[dp]&&S.fs[dp].t==='d')dp=join(dp,base(sp));const pd=S.fs[par(dp)];if(!pd)return er(`mv: cannot move '${r[0]}' to '${r[1]}': No such file or directory`);if(!can(pd,2)||!can(S.fs[par(sp)],2))return er(`mv: cannot move '${r[0]}' to '${r[1]}': Permission denied`);Object.keys(S.fs).forEach(k=>{if(k===sp||k.startsWith(sp+'/')){S.fs[dp+k.slice(sp.length)]=S.fs[k];delete S.fs[k]}});return ok('')},
+chmod(a){const r=a.slice(1);if(r.length<2)return er("chmod: missing operand\nTry 'chmod --help' for more information.");const mode=r[0],err=[];for(const t of r.slice(1)){const n=S.fs[norm(t)];if(!n){err.push(`chmod: cannot access '${t}': No such file or directory`);continue}if(S.user!=='root'&&n.o!==S.user){err.push(`chmod: changing permissions of '${t}': Operation not permitted`);continue}
+    if(/^[0-7]{3,4}$/.test(mode))n.m=parseInt(mode.slice(-3),8);
+    else{const m=mode.match(/^([ugoa]*)([+\-=])([rwx]+)$/);if(!m)return er(`chmod: invalid mode: '${mode}'`);const who=m[1]||'a',bits=[...m[3]].reduce((s,c)=>s|({r:4,w:2,x:1})[c],0);let mask=0;if(/[ua]/.test(who))mask|=bits<<6;if(/[ga]/.test(who))mask|=bits<<3;if(/[oa]/.test(who))mask|=bits;if(m[2]==='+')n.m|=mask;else if(m[2]==='-')n.m&=~mask;else n.m=mask}}
+  return {o:'',e:err.join('\n'),tip:err.length?suggest(r.slice(1)):''}},
+chown(a){const r=a.slice(1);if(r.length<2)return er("chown: missing operand\nTry 'chown --help' for more information.");const u=r[0].split(':')[0];if(!S.users[u])return er(`chown: invalid user: '${r[0]}'`);if(S.user!=='root')return er(`chown: changing ownership of '${r[1]}': Operation not permitted`);const err=[];for(const t of r.slice(1)){const n=S.fs[norm(t)];if(!n){err.push(`chown: cannot access '${t}': No such file or directory`);continue}n.o=u}return {o:'',e:err.join('\n')}},
+ps(a){reap();const opt=a.slice(1).join('');const all=/a|e/.test(opt);const L=S.procs.filter(p=>all||p.u===S.user||p.tmp);const t=new Date().toTimeString().slice(0,5);
+  if(!all)return ok('    PID TTY          TIME CMD\n'+L.map(p=>`${String(p.pid).padStart(7)} pts/0    00:00:00 ${p.cmd.split(' ')[0]}`).join('\n')+'\n');
+  return ok('USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\n'+L.map(p=>`${p.u.padEnd(8)} ${String(p.pid).padStart(7)}  0.0  0.0   4492  1532 pts/0    ${p.st.padEnd(4)} ${t}   0:00 ${p.cmd}`).join('\n')+'\n')},
+kill(a){reap();const r=a.slice(1).filter(x=>!/^-\w+$/.test(x));if(!r.length)return er('kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ...');const err=[];for(const t of r){const pid=+t.replace('%','');const p=t.startsWith('%')?S.procs.find(x=>x.job===pid):S.procs.find(x=>x.pid===pid&&!x.tmp);if(!p||!(pid>0)){err.push(`bash: kill: (${t}) - No such process`);continue}if(p.pid===1)return {o:'',e:'',tip:'PID 1 is the main process. In a real container, killing it would stop the whole container, so the simulator will not do it.'};if(S.user!=='root'&&p.u!==S.user){err.push(`bash: kill: (${t}) - Operation not permitted`);continue}S.procs=S.procs.filter(x=>x!==p);S.notes.push(`[${p.job}]+  Terminated              ${p.cmd}`);S.killed.push(p.cmd)}return {o:'',e:err.join('\n')}},
+jobs(){reap();const L=S.procs.filter(p=>p.job);return ok(L.map(p=>`[${p.job}]+  Running                 ${p.cmd} &`).join('\n')+(L.length?'\n':''))},
+sleep(a){if(!(+a[1]>0))return er("sleep: missing operand\nTry 'sleep --help' for more information.");return {wait:`sleep is now waiting ${a[1]} seconds and you can't type. Press Ctrl+C to stop it, or next time add & at the end to run it in the background.`}},
+grep(a,stdin){const [f,r]=flags(a.slice(1));if(!r.length)return er("Usage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.");const pat=r[0],files=r.slice(1);let re=null;try{re=new RegExp(pat,f.has('i')?'i':'')}catch(e){}
+  const test=l=>{const m=re?re.test(l):(f.has('i')?l.toLowerCase().includes(pat.toLowerCase()):l.includes(pat));return f.has('v')?!m:m};const srcs=[],err=[];
+  if(!files.length){if(stdin==null)return {wait:`grep is waiting for text to search in, because you gave it a word (${pat}) but no file. In real Linux it sits here until you press Ctrl+C. The shape is: grep WORD FILE.`};srcs.push(['',stdin])}
+  else files.forEach(t=>{const n=S.fs[norm(t)];if(!n){err.push(`grep: ${t}: No such file or directory`);return}if(n.t==='d'){err.push(`grep: ${t}: Is a directory`);return}if(!can(n,4)){err.push(`grep: ${t}: Permission denied`);return}srcs.push([t,n.x])});
+  const out=[];srcs.forEach(([nm,txt])=>{const L=txt.split('\n');if(L[L.length-1]==='')L.pop();const hit=L.map((l,i)=>[l,i]).filter(([l])=>test(l));const pre=srcs.length>1?nm+':':'';if(f.has('c'))out.push(pre+hit.length);else hit.forEach(([l,i])=>out.push(pre+(f.has('n')?(i+1)+':':'')+l))});
+  return {o:out.length?out.join('\n')+'\n':'',e:err.join('\n'),tip:err.length?suggest(files):''}},
+wc(a,stdin){const [f,r]=flags(a.slice(1));const cnt=t=>{const l=(t.match(/\n/g)||[]).length,w=(t.trim().match(/\S+/g)||[]).length,c=t.length;const pick=[];if(f.has('l'))pick.push(l);if(f.has('w'))pick.push(w);if(f.has('c'))pick.push(c);return pick.length?pick:[l,w,c]};
+  if(!r.length){if(stdin==null)return {wait:'wc is waiting for text to count, because you didn\'t give it a file or a pipe. Press Ctrl+C. Try: wc -l FILE, or something | wc -l'};return ok(cnt(stdin).join(' ')+'\n')}
+  const out=[],err=[];r.forEach(t=>{const n=S.fs[norm(t)];if(!n){err.push(`wc: ${t}: No such file or directory`);return}if(n.t==='d'){err.push(`wc: ${t}: Is a directory`);return}out.push(cnt(n.x).join(' ')+' '+t)});return {o:out.length?out.join('\n')+'\n':'',e:err.join('\n'),tip:err.length?suggest(r):''}},
+head:(a,s)=>ht(a,s,false),tail:(a,s)=>ht(a,s,true),
+find(a){const args=a.slice(1);let start='.',i=0;if(args[0]&&!args[0].startsWith('-')){start=args[0];i=1}let name=null,type=null,ci=false;
+  for(;i<args.length;i++){if(args[i]==='-name')name=args[++i];else if(args[i]==='-iname'){name=args[++i];ci=true}else if(args[i]==='-type')type=args[++i];else if(args[0]!==args[i]&&!args[i].startsWith('-'))return er(`find: paths must precede expression: '${args[i]}'`);else return er(`find: unknown predicate '${args[i]}'`)}
+  if(name==null&&args.includes('-name'))return er("find: missing argument to `-name'");
+  const sp=norm(start);if(!S.fs[sp])return er(`find: '${start}': No such file or directory`);
+  const rx=name?new RegExp('^'+name.replace(/[.+^${}()|\\[\]]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$',ci?'i':''):null;
+  const out=[],err=[];const disp=p=>{const rel=p===sp?'':p.slice(sp==='/'?1:sp.length+1);if(start==='.')return rel?'./'+rel:'.';return rel?(start.replace(/\/$/,'')+'/'+rel):start};
+  const walk=p=>{const n=S.fs[p];if((!rx||rx.test(base(p)))&&(!type||(type==='d')===(n.t==='d')))out.push(disp(p));if(n.t==='d'){if(!can(n,4)||!can(n,1)){err.push(`find: '${disp(p)}': Permission denied`);return}kids(p).forEach(k=>walk(join(p,k)))}};walk(sp);
+  return {o:out.length?out.join('\n')+'\n':'',e:err.join('\n')}},
+whoami:()=>ok(S.user+'\n'),
+id:()=>ok(S.user==='root'?'uid=0(root) gid=0(root) groups=0(root)\n':`uid=1001(${S.user}) gid=1001(${S.user}) groups=1001(${S.user})\n`),
+useradd(a){const [f,r]=flags(a.slice(1));const u=r[0];if(!u)return er('Usage: useradd [options] LOGIN');if(S.user!=='root')return er('useradd: Permission denied.\nuseradd: cannot lock /etc/passwd; try again later.');if(S.users[u])return er(`useradd: user '${u}' already exists`);S.users[u]={home:'/home/'+u};if(f.has('m'))D('/home/'+u,u,0o750);return ok('')},
+su(a){const bad=a.slice(1).find(x=>/^-[a-z]/i.test(x)&&x!=='-l');if(bad)return er(`su: invalid option -- '${bad[1]}'\nTry 'su --help' for more information.`);const dash=a.includes('-')||a.includes('-l');const r=a.slice(1).filter(x=>x!=='-'&&x!=='-l');const u=r[0]||'root';
+  if(!S.users[u])return er(`su: user ${u} does not exist or the user entry does not contain all the required fields`);
+  if(S.user!=='root')return {o:'Password: \n',e:'su: Authentication failure',tip:"A normal user needs the other user's password for su. The simulator has no passwords, so type exit to go back to root first."};
+  S.stack.push({u:S.user,cwd:S.cwd});S.user=u;if(dash){S.cwd=S.users[u].home;if(!S.fs[S.cwd])S.cwd='/'}setEnv();return ok('')},
+exit(){if(!S.stack.length)return {o:'logout\n',e:'',tip:'This is the first shell, so exit would close the terminal (or stop a container). In the simulator you stay here; press Reset to start the day again.'};const t=S.stack.pop();S.user=t.u;S.cwd=t.cwd;setEnv();return ok('logout\n')},
+export(a){if(a.length===1)return ok(Object.entries(S.env).map(([k,v])=>`declare -x ${k}="${v}"`).join('\n')+'\n');for(const x of a.slice(1)){const m=x.match(/^(\w+)=(.*)$/);if(!m)return {o:'',e:`bash: export: \`${x}': not a valid identifier`,tip:'No spaces around =. Write export NAME=Janvi'};S.envx[m[1]]=m[2]}setEnv();return ok('')},
+env:()=>ok(Object.entries(S.env).map(([k,v])=>`${k}=${v}`).join('\n')+'\n'),
+printenv:a=>a[1]?ok((S.env[a[1]]??'')+'\n'):ok(Object.entries(S.env).map(([k,v])=>`${k}=${v}`).join('\n')+'\n'),
+history:()=>ok(S.hist.map((h,i)=>`${String(i+1).padStart(5)}  ${h}`).join('\n')+'\n'),
+clear:()=>({o:'',e:'',clear:true}),
+help:()=>ok('Commands this simulator understands:\n  '+Object.keys(HELP).join('  ')+'\nAdd --help after any of them, for example: mkdir --help\n'),
+man:a=>({o:'',e:`bash: man: command not found`,tip:`man is not installed in small containers either. Use ${a[1]||'COMMAND'} --help instead.`}),
+apt:()=>({o:'Reading package lists... Done\n',e:'',tip:'Installing software is not simulated. In your Docker Ubuntu, apt update then apt install -y NAME works for real.'}),
+};
+C['apt-get']=C.apt;
+function script(a,stdin,depth){
+  const t=a[0];let path=t,viaBash=false;if(t==='bash'||t==='sh'){path=a[1];viaBash=true;if(!path)return {o:'',e:'',tip:'Starting a new interactive bash is not simulated. Give it a script: bash check.sh'}}
+  const p=norm(path),n=S.fs[p],nm=viaBash?`${t}: ${path}`:`bash: ${path}`;
+  if(!n)return {o:'',e:`${nm}: No such file or directory`,tip:suggest([path])};if(n.t==='d')return er(`${nm}: Is a directory`);
+  if(!can(n,4)||(!viaBash&&!can(n,1)))return {o:'',e:`${nm}: Permission denied`,tip:viaBash?'':`The file has no x (run) permission yet. Look at it with ls -l ${path}.`};
+  if(depth>3)return er('bash: too many nested scripts');
+  let o='',e='',ln=0;for(const l of n.x.split('\n')){ln++;if(!l.trim()||l.trim().startsWith('#'))continue;const r=runLine(l,depth+1);o+=r.o||'';if(r.e)e+=r.e.replace(/^bash: /gm,`${path}: line ${ln}: `)+'\n';if(r.wait)e+=`${path}: line ${ln}: (this command waited for input, so it was skipped)\n`}
+  return {o,e:e.replace(/\n$/,''),tip:/command not found/.test(e)?'A script is a list of commands, not the answer. Each line must be a command Linux can run, like: grep ERROR /support/logs/server.log':''}}
+function exec(a,stdin,depth){
+  const c=a[0];
+  if(c.startsWith('-'))return {o:'',e:`bash: ${c}: command not found`,tip:`${c} goes after a command, for example: mkdir ${c}`};
+  if(a.includes('--help')&&HELP[c])return ok(HELP[c]+'\n');
+  if(c.includes('/')||c==='bash'||c==='sh')return script(a,stdin,depth);
+  const f=C[c];
+  if(!f){const s=closest(c,Object.keys(C));const mac={open:'open is a Mac command. On Linux, view a file with cat.',ll:'ll is a shortcut some systems add. Use ls -l.',dir:'On Linux, list files with ls.',cls:'On Linux, clear the screen with clear.'}[c];return {o:'',e:`bash: ${c}: command not found`,tip:mac||(s?`Did you mean ${s}? Check the spelling.`:/^[A-Z]{3,}$/.test(c)?`${c} looks like text, not a command. To put text in a file use echo "${c} ..." >> file.`:'')}}
+  return f(a,stdin,depth)}
+function runLine(line,depth=0){
+  line=line.trim();if(!line||line.startsWith('#'))return {o:'',e:''};
+  let P;try{P=parse(line)}catch(err){return {o:'',e:'bash: '+err}}
+  if(!P.segs[0].a.length)return {o:'',e:''};
+  if(P.bg){const a=P.segs[0].a;if(a[0]==='sleep'&&P.segs.length===1){const n=+a[1];if(!(n>0))return er('sleep: missing operand');S.job++;const pid=++S.pid;S.procs.push({pid,cmd:'sleep '+a[1],u:S.user,st:'S',job:S.job,end:Date.now()+n*1000});return ok(`[${S.job}] ${pid}\n`)}return {o:'',e:'',tip:'In this simulator only sleep can run in the background with &.'}}
+  const tmp=P.segs.map(s=>{const pid=++S.pid;const cmd=s.a[0]==='grep'?['grep','--color=auto',...s.a.slice(1)].join(' '):s.a.join(' ');S.procs.push({pid,cmd,u:S.user,st:'S+',tmp:1});return pid});
+  let stdin=null,out='',err='';const tips=[];let res={};
+  for(let i=0;i<P.segs.length;i++){const s=P.segs[i];const pp=S.procs.find(x=>x.pid===tmp[i]);if(pp)pp.st='R+';
+    const r=exec(s.a,stdin,depth);res=r;
+    if(r.clear){S.procs=S.procs.filter(x=>!x.tmp);return {clear:true}}
+    let e=r.e||'';if(s.r.err==='/dev/null')e='';else if(s.r.err&&e){writeFile(s.r.err,e+'\n',false);e=''}
+    if(e)err+=e+'\n';if(r.tip&&!(s.r.err==='/dev/null'&&!r.o))tips.push(r.tip);
+    let o=r.o||'';
+    if(s.r.out){const m=writeFile(s.r.out.f,o,s.r.out.app);if(m)err+=`bash: ${s.r.out.f}: ${m}\n`;o=''}
+    if(r.wait){S.procs=S.procs.filter(x=>!x.tmp);return {o:out+o,e:err.replace(/\n$/,''),wait:r.wait,tip:tips.join(' ')}}
+    stdin=o;out=o}
+  S.procs=S.procs.filter(x=>!x.tmp);
+  return {o:out,e:err.replace(/\n$/,''),tip:tips.filter(Boolean).join(' ')}}
+function complete(text){
+  const m=text.match(/^(.*?)(\S*)$/),before=m[1],word=m[2];
+  if(!before.trim()){const c=Object.keys(C).filter(k=>k.startsWith(word));return c.length===1?before+c[0]+' ':(c.length?[text,c]:text)}
+  const dirPart=word.includes('/')?word.slice(0,word.lastIndexOf('/')+1):'',frag=word.slice(dirPart.length);
+  const dir=norm(dirPart||'.');if(!S.fs[dir]||S.fs[dir].t!=='d')return text;
+  const opts=kids(dir).filter(k=>k.startsWith(frag));
+  if(opts.length===1){const full=join(dir,opts[0]);return before+dirPart+opts[0]+(S.fs[full].t==='d'?'/':' ')}
+  if(opts.length>1){let pre=opts[0];for(const o of opts)while(!o.startsWith(pre))pre=pre.slice(0,-1);return pre.length>frag.length?before+dirPart+pre:[text,opts]}
+  return text}
+const prompt=()=>{const home=S.users[S.user].home;const where=S.cwd===home?'~':S.cwd.startsWith(home+'/')?'~'+S.cwd.slice(home.length):S.cwd;return `${S.user}@linuxlab:${where}${S.user==='root'?'#':'$'}`};
+
+/* ---------- missions ---------- */
+const LOG5=['2026-12-17 09:00:01 INFO  server started','2026-12-17 09:00:04 INFO  connected to database','2026-12-17 09:02:10 INFO  user login: amira','2026-12-17 09:05:33 WARN  response time 2.1s','2026-12-17 09:07:12 ERROR payment service timeout','2026-12-17 09:07:13 INFO  retrying payment','2026-12-17 09:09:40 ERROR database connection lost','2026-12-17 09:09:45 INFO  reconnected to database','2026-12-17 09:15:02 warning: cache almost full','2026-12-17 09:20:18 INFO  user logout: amira','2026-12-17 09:31:50 ERROR disk /var 91% full','2026-12-17 09:40:07 WARN  slow query on orders table','2026-12-17 09:45:30 ERROR email service unreachable','2026-12-17 09:50:00 INFO  health check ok'];
+const M=[
+{id:'d1',title:'Day 1 · Find your way around',goal:'Move around the file tree with confidence and always know where you are.',
+ setup(){},
+ tasks:[
+ ['Show which folder you are in.',H=>H.did(/^pwd\b/),'pwd means "print working directory".','તમે કયા folder માં છો? pwd લખો.'],
+ ['Go to the very top of the disk and list what is there.',H=>H.after(/^cd\s+\/\s*$/,/^ls\b/)||H.did(/^ls(\s+-\w+)*\s+\/\s*$/),'The top of the disk is /. Type cd / then ls (or just ls /).','Disk ની ટોચ / છે. cd / લખો, પછી ls.'],
+ ['Come back to your home folder with the shortcut, then check with pwd.',H=>H.did(/^cd(\s+~)?\s*$/)&&H.ev.some(x=>/^pwd/.test(x.c)&&x.o.trim()==='/root'),'cd on its own (or cd ~) takes you home. ~ means "my home folder".','એકલું cd કે cd ~ તમને home folder માં લઈ જાય. ~ એટલે "મારું home".'],
+ ['Create the folder /lab/day1 with ONE command (/lab does not exist yet).',H=>H.isDir('/lab/day1')&&H.did(/^mkdir\s+(-\w*p\w*\s+)/),'Plain mkdir cannot make a folder inside a missing folder. Look in mkdir --help for "parents".','/lab હજુ નથી. ખૂટતાં બધાં folders બનાવવા mkdir નો કયો option? mkdir --help માં "parents" શોધો.'],
+ ['Move into /lab/day1 and prove where you are.',H=>H.ev.some(x=>/^pwd/.test(x.c)&&x.o.trim()==='/lab/day1'),'cd /lab/day1, then pwd.','cd /lab/day1 લખો, પછી pwd થી ખાતરી કરો.'],
+ ['From /lab/day1, go up one level with .. and list what is there.',H=>H.ev.some(x=>/^cd\s+\.\.\/?\s*$/.test(x.c)&&x.cwd==='/lab/day1')&&H.after(/^cd\s+\.\./,/^ls\b/),'.. means "the folder above me". cd .. then ls.','.. એટલે "ઉપરનું folder". cd .. પછી ls.'],
+ ]},
+{id:'d2',title:'Day 2 · Files, > and >>',goal:'Write, add to, copy and wipe files without losing what you need.',
+ setup(){D('/lab');D('/lab/day2');S.cwd='/lab/day2'},
+ tasks:[
+ ['Create notes.txt containing the line: first line (use >).',H=>(H.lines('/lab/day2/notes.txt')[0]||'').trim()==='first line','echo "first line" > notes.txt','echo "first line" > notes.txt. એક > નવી file બનાવે.'],
+ ['Add second line and third line to the end, keeping the first.',H=>H.lines('/lab/day2/notes.txt').map(s=>s.trim()).join('|')==='first line|second line|third line','Use >> (two arrows) for each line: echo "second line" >> notes.txt','દરેક લાઇન માટે >> (બે તીર) વાપરો, જેથી જૂની લાઇન રહે.'],
+ ['Show the whole file.',H=>H.ev.some(x=>/^cat\s+\S*notes\.txt/.test(x.c)&&/third line/.test(x.o)),'cat notes.txt','આખી file જોવા cat notes.txt.'],
+ ['Count the lines with one command.',H=>H.ev.some(x=>/\bwc\s+-l/.test(x.c)&&/\b3\b/.test(x.o)),'wc -l notes.txt counts lines.','લાઇન ગણવા wc -l notes.txt.'],
+ ['Make a copy called backup.txt.',H=>H.lines('/lab/day2/backup.txt').length>=3,'cp notes.txt backup.txt','copy માટે cp જૂની-file નવી-file.'],
+ ['Wipe notes.txt so it contains only: fresh start. Check backup.txt is still safe.',H=>H.lines('/lab/day2/notes.txt').map(s=>s.trim()).join('|')==='fresh start'&&H.lines('/lab/day2/backup.txt').length>=3&&H.after(/notes\.txt/,/^cat\s+\S*backup\.txt/),'One > wipes the file first: echo "fresh start" > notes.txt. Then cat backup.txt.','એક > પહેલાં બધું ભૂંસે. પછી cat backup.txt થી copy તપાસો.'],
+ ]},
+{id:'d3',title:'Day 3 · Permissions',goal:'Read rwx, fix "Permission denied" and choose safe numbers.',
+ setup(){D('/lab');D('/lab/day3');S.cwd='/lab/day3'},
+ tasks:[
+ ['Create hello.sh containing a command that prints: Hello from Linux.',H=>/echo/.test(H.txt('/lab/day3/hello.sh'))&&/hello/i.test(H.txt('/lab/day3/hello.sh')),'A script holds commands. Put the command inside with single quotes outside: echo \'echo "Hello from Linux"\' > hello.sh','Script માં command હોય, જવાબ નહીં. બહાર single quotes, અંદર command.'],
+ ['Try to run it with ./hello.sh and read the error.',H=>H.ev.some(x=>/^\.\/hello\.sh/.test(x.c)&&/Permission denied/.test(x.e)),'./hello.sh. It should be refused. That is the point.','./hello.sh લખો. ના પાડશે, એ જ જોવાનું છે.'],
+ ['Look at its permissions.',H=>H.did(/^ls\s+-\w*l/),'ls -l hello.sh. No x anywhere means nobody can run it.','ls -l hello.sh. ક્યાંય x નથી એટલે કોઈ ચલાવી ન શકે.'],
+ ['Make it runnable by everyone but editable only by you.',H=>H.mode('/lab/day3/hello.sh')===0o755,'Owner rwx = 7, others r-x = 5. Which three digits?','Owner rwx = 7, બાકીના r-x = 5. કયા ત્રણ અંક?'],
+ ['Run it successfully.',H=>H.ev.some(x=>/^\.\/hello\.sh/.test(x.c)&&/hello/i.test(x.o)),'./hello.sh again.','ફરી ./hello.sh.'],
+ ['Create secret.txt that only you can read and write, nobody else anything.',H=>H.isFile('/lab/day3/secret.txt')&&H.mode('/lab/day3/secret.txt')===0o600,'touch secret.txt, then chmod. rw- = 6, --- = 0.','touch secret.txt, પછી chmod. rw- = 6, કંઈ નહીં = 0.'],
+ ]},
+{id:'d4',title:'Day 4 · Processes',goal:'Start, find and stop programs by their PID.',
+ setup(){},
+ tasks:[
+ ['Start sleep 300 in the background.',H=>H.did(/^sleep\s+300\s*&\s*$/),'Add & at the end: sleep 300 &','પાછળ & ઉમેરો: sleep 300 &'],
+ ['List every running process.',H=>H.did(/^ps\s+-?aux\b/),'ps aux','બધા process જોવા ps aux.'],
+ ['Show only the sleep line, using a pipe.',H=>H.did(/^ps\s+-?aux\s*\|\s*grep\s+\S*sleep/),'ps aux | grep sleep. Ignore the line that is grep itself.','ps aux | grep sleep. grep વાળી લાઇન અવગણો.'],
+ ['Stop the sleep process using its PID.',H=>H.killed(/sleep 300/)&&H.did(/^kill\s+\d+/),'kill followed by the number in the PID column of the sleep line.','kill પછી sleep લાઇનનો PID નંબર.'],
+ ['Prove it has gone.',H=>H.killed(/sleep 300/)&&H.after(/^kill\s+\d+/,/^ps\b/),'Run ps aux (or ps aux | grep sleep) again after the kill.','kill પછી ફરી ps aux.'],
+ ['Try to stop a PID that does not exist and read the error.',H=>H.ev.some(x=>/^kill\b/.test(x.c)&&/No such process/.test(x.e)),'kill 99999','kill 99999. ભૂલ વાંચો.'],
+ ]},
+{id:'d5',title:'Day 5 · Reading logs',goal:'Find problems in a real-looking log with grep, pipes and tail.',
+ setup(){F('/var/log/app.log',LOG5.join('\n')+'\n');S.cwd='/var/log'},
+ tasks:[
+ ['Show the whole log /var/log/app.log.',H=>H.ev.some(x=>/^cat\s+\S*app\.log/.test(x.c)&&x.o.length>50),'You are already in /var/log: cat app.log','તમે /var/log માં છો: cat app.log'],
+ ['Show only the ERROR lines.',H=>H.ev.some(x=>/grep\s+ERROR\s+\S*app\.log/.test(x.c)&&x.o.split('\n').filter(Boolean).length===4),'grep WORD FILE: grep ERROR app.log','grep શબ્દ file: grep ERROR app.log'],
+ ['Count the ERROR lines with one command.',H=>H.ev.some(x=>/grep/.test(x.c)&&/ERROR/.test(x.c)&&x.o.trim()==='4'),'Pipe it into wc -l, or use grep -c.','| wc -l ઉમેરો, કે grep -c.'],
+ ['Show only the last 3 lines.',H=>H.ev.some(x=>/^tail\s+(-n\s*3|-3)\b/.test(x.c)&&x.o.split('\n').filter(Boolean).length===3),'tail -n 3 app.log','tail -n 3 app.log'],
+ ['Find every warning, whatever the upper or lower case (there are 3).',H=>H.ev.some(x=>/^grep\s+-\w*i/.test(x.c)&&/warn/i.test(x.c)&&x.o.split('\n').filter(Boolean).length===3),'-i ignores case: grep -i warn app.log','-i મોટા-નાના અક્ષરનો ફરક અવગણે.'],
+ ['Show every line that is NOT an INFO line.',H=>H.ev.some(x=>/^grep\s+-\w*v/.test(x.c)&&/INFO/.test(x.c)),'-v shows lines that do NOT match: grep -v INFO app.log','-v એટલે "આ નથી એવી લાઇન".'],
+ ]},
+{id:'d6',title:'Day 6 · Finding files',goal:'Locate files anywhere on the disk, and handle Permission denied.',
+ setup(){F('/etc/app.conf','port=8000\n');F('/etc/db.conf','host=db\n');D('/opt/shop');D('/opt/shop/config');D('/opt/shop/logs');F('/opt/shop/config/shop.conf','theme=dark\n');F('/opt/shop/logs/shop.log','INFO shop opened\n');F('/var/log/app.log','INFO started\n');F('/root/private.log','root only\n','root',0o600)},
+ tasks:[
+ ['Find every .conf file on the whole disk.',H=>H.ev.some(x=>/^find\s+\/\s/.test(x.c)&&/shop\.conf/.test(x.o)&&/app\.conf/.test(x.o)),'Start at /: find / -name "*.conf"','આખી disk માટે / થી: find / -name "*.conf"'],
+ ['Find shop.log without knowing where it is.',H=>H.ev.some(x=>/^find\b/.test(x.c)&&/\/opt\/shop\/logs\/shop\.log/.test(x.o)),'find / -name "shop.log"','find / -name "shop.log"'],
+ ['Find only FOLDERS called logs.',H=>H.ev.some(x=>/-type\s+d/.test(x.c)&&/\/opt\/shop\/logs/.test(x.o)),'-type d means folders only: find / -type d -name logs','-type d એટલે ફક્ત folders.'],
+ ['Create a user called tester and switch to it.',H=>H.ev.some(x=>x.u==='tester'),'useradd -m tester, then su - tester','useradd -m tester, પછી su - tester'],
+ ['As tester, search the whole disk for .log files and spot the Permission denied error.',H=>H.ev.some(x=>x.u==='tester'&&/^find\s+\//.test(x.c)&&/Permission denied/.test(x.e)),'find / -name "*.log". Normal users cannot look inside /root.','સામાન્ય user /root ની અંદર જોઈ ન શકે.'],
+ ['Run the same search with the error messages hidden.',H=>H.ev.some(x=>x.u==='tester'&&/^find\s+\//.test(x.c)&&/2>\s*\/dev\/null/.test(x.c)&&!x.e),'Add 2>/dev/null at the end.','પાછળ 2>/dev/null ઉમેરો. ભૂલો કચરાપેટીમાં.'],
+ ]},
+{id:'d7',title:'Day 7 · Users and ownership',goal:'Understand who may change a file, and fix it with chown.',
+ setup(){D('/lab');D('/lab/day7');S.cwd='/lab/day7'},
+ tasks:[
+ ['Check which user you are.',H=>H.did(/^whoami\b/),'whoami','whoami'],
+ ['Create a user called dev with a home folder.',H=>!!H.S.users.dev&&H.isDir('/home/dev'),'useradd -m dev (-m makes /home/dev)','useradd -m dev (-m home folder બનાવે)'],
+ ['As root, create /lab/day7/report.txt with one line in it.',H=>H.isFile('/lab/day7/report.txt')&&H.owner('/lab/day7/report.txt')==='root'&&H.lines('/lab/day7/report.txt').length>=1,'echo "daily report" > /lab/day7/report.txt','echo "daily report" > /lab/day7/report.txt'],
+ ['Switch to dev and try to add a line. It should be refused.',H=>H.ev.some(x=>x.u==='dev'&&/>>?\s*\S*report\.txt/.test(x.c)&&/Permission denied/.test(x.e)),'su - dev, then echo "hi" >> /lab/day7/report.txt','su - dev, પછી >> થી લખવાનો પ્રયત્ન કરો.'],
+ ['Go back to root and make dev the owner of report.txt.',H=>H.owner('/lab/day7/report.txt')==='dev','exit, then chown dev /lab/day7/report.txt','exit, પછી chown dev /lab/day7/report.txt'],
+ ['As dev, add the line: checked by dev.',H=>H.ev.some(x=>x.u==='dev'&&/checked by dev/.test(x.c))&&/checked by dev/.test(H.txt('/lab/day7/report.txt')),'su - dev, then echo "checked by dev" >> /lab/day7/report.txt','su - dev, પછી >> થી ઉમેરો. હવે dev માલિક છે.'],
+ ]},
+{id:'d8',title:'Day 8 · Review: server log check',goal:'The assignment from class, start to finish. Try it without hints.',
+ setup(){},
+ tasks:[
+ ['Create /support/logs and move into it.',H=>H.isDir('/support/logs')&&H.ev.some(x=>x.cwd==='/support/logs'),'mkdir -p, then cd.','mkdir -p, પછી cd.'],
+ ['Create server.log with 6 lines: INFO app started, WARN memory 70%, ERROR database timeout, INFO user login, ERROR disk full, INFO user logout.',H=>{const L=H.lines('/support/logs/server.log').map(s=>s.trim());return L.length===6&&L[0]==='INFO app started'&&L[5]==='INFO user logout'&&L.filter(x=>x.startsWith('ERROR')).length===2},'One echo per line: > for the first, >> for the rest.','દરેક લાઇન માટે એક echo: પહેલી > થી, બાકી >> થી.'],
+ ['Count the ERROR lines with one command that uses a pipe.',H=>H.ev.some(x=>/grep\s+ERROR.*\|\s*wc\s+-l/.test(x.c)&&x.o.trim()==='2'),'grep ERROR server.log | wc -l','grep ERROR server.log | wc -l'],
+ ['Show only the last 2 lines.',H=>H.ev.some(x=>/^tail\s+(-n\s*2|-2)\b/.test(x.c)&&x.o.split('\n').filter(Boolean).length===2),'tail -n 2 server.log','tail -n 2 server.log'],
+ ['Create check.sh that prints the ERROR lines, make it runnable and run it.',H=>H.ev.some(x=>/^\.\/check\.sh/.test(x.c)&&/ERROR/.test(x.o)&&!x.e),'echo \'grep ERROR /support/logs/server.log\' > check.sh, chmod 755 check.sh, ./check.sh','Script માં command: grep ERROR /support/logs/server.log. પછી chmod 755 અને ./check.sh'],
+ ['Start sleep 600 in the background, find its PID with a pipe, stop it and prove it.',H=>H.killed(/sleep 600/)&&H.did(/ps\s+-?aux\s*\|\s*grep/)&&H.after(/^kill\s+\d+/,/^ps\b/),'sleep 600 &, ps aux | grep sleep, kill PID, ps aux','sleep 600 &, ps aux | grep sleep, kill PID, ps aux'],
+ ['Find every .log file under /support.',H=>H.ev.some(x=>/^find\s+\/support/.test(x.c)&&/server\.log/.test(x.o)),'find /support -name "*.log"','find /support -name "*.log"'],
+ ['Create user support1, make it the owner of server.log, and as support1 add: INFO checked by support1.',H=>H.owner('/support/logs/server.log')==='support1'&&H.ev.some(x=>x.u==='support1'&&/checked by support1/.test(x.c))&&/checked by support1/.test(H.txt('/support/logs/server.log')),'useradd -m support1, chown support1 server.log, su - support1, echo "INFO checked by support1" >> /support/logs/server.log','useradd, chown, su -, પછી >> (absolute path સાથે).'],
+ ]},
+];
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+const PK='dvl-practice';let saved={};try{saved=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+const saveP=()=>{try{localStorage.setItem(PK,JSON.stringify(saved))}catch(e){}};
+let cur=0,done=[],hpos=-1,built=false;
+const H=()=>({S,ev:S.ev,did:re=>S.ev.some(x=>re.test(x.c)),after:(a,b)=>{const i=S.ev.findIndex(x=>a.test(x.c));return i>=0&&S.ev.slice(i+1).some(x=>b.test(x.c))},
+  isDir:p=>!!S.fs[p]&&S.fs[p].t==='d',isFile:p=>!!S.fs[p]&&S.fs[p].t==='f',txt:p=>(S.fs[p]&&S.fs[p].x)||'',lines:p=>((S.fs[p]&&S.fs[p].x)||'').split('\n').filter(l=>l!==''),
+  mode:p=>S.fs[p]&&S.fs[p].m,owner:p=>S.fs[p]&&S.fs[p].o,killed:re=>S.killed.some(c=>re.test(c))});
+function line(text,cls){const d=document.createElement('div');d.className='tl '+(cls||'');d.textContent=text;$('tout').appendChild(d);return d}
+function scroll(){const t=$('tout');t.scrollTop=t.scrollHeight}
+function setPrompt(){$('tprompt').textContent=prompt();$('tin').placeholder=S.waiting?'waiting… press Ctrl+C':'type a command and press Enter'}
+function start(i){
+  cur=i;fresh();M[i].setup();setEnv();done=M[i].tasks.map(()=>false);$('tout').innerHTML='';
+  line(`${M[i].title}. A fresh, safe Linux terminal: you are root in a container called linuxlab. Type help to see the commands it knows.`,'tip');
+  renderMission();setPrompt();
+}
+function renderMission(){
+  const m=M[cur];
+  $('pdays').innerHTML=M.map((x,k)=>`<button type="button" data-d="${k}" aria-current="${k===cur}" class="${saved[x.id]?'ok':''}">Day ${k+1}${saved[x.id]?' ✓':''}</button>`).join('');
+  $('ptitle').textContent=m.title;$('pgoal').textContent=m.goal;
+  const n=done.filter(Boolean).length;$('pcount').textContent=`${n} of ${m.tasks.length} done`;
+  $('ptasks').innerHTML=m.tasks.map((t,k)=>`<li class="${done[k]?'done':''}"><span class="tick" aria-hidden="true">${done[k]?'✓':k+1}</span><div><p>${esc(t[0])}</p><details><summary>Hint</summary><p>${esc(t[2])}</p><p lang="gu">${esc(t[3])}</p></details></div></li>`).join('');
+  $('pdone').hidden=n<m.tasks.length;
+  if(n===m.tasks.length)$('pdone').innerHTML=`<b>${esc(m.title)} complete!</b> ${cur<M.length-1?`<button type="button" class="b pri" id="pnext">Start Day ${cur+2} →</button>`:'You have finished every day. Repeat any day for speed.'}`;
+}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function submit(raw){
+  if(S.waiting){line(raw,'in');line('(the program is still waiting: press Ctrl+C first)','tip');scroll();return}
+  line(prompt()+' '+raw,'tcmd');
+  const c=raw.trim();if(!c){setPrompt();scroll();return}
+  S.hist.push(c);hpos=-1;
+  const before={cwd:S.cwd,u:S.user};
+  const r=runLine(c);
+  if(r.clear){$('tout').innerHTML=''}
+  if(r.o)line(r.o.replace(/\n$/,''),'out');
+  if(r.e)line(r.e,'err');
+  reap();S.notes.splice(0).forEach(n=>line(n,'out'));
+  if(r.tip)line('Lab tip: '+r.tip,'tip');
+  if(r.wait){S.waiting=r.wait;line(r.wait,'tip')}
+  S.ev.push({c,o:r.o||'',e:r.e||'',u:before.u,cwd:before.cwd});
+  check();setPrompt();scroll();
+}
+function check(){const h=H();let changed=false;M[cur].tasks.forEach((t,k)=>{if(!done[k]){let v=false;try{v=t[1](h)}catch(e){}if(v){done[k]=true;changed=true}}});
+  if(changed){if(done.every(Boolean)){saved[M[cur].id]=1;saveP();line(`✓ All tasks done. ${M[cur].title} complete!`,'win')}renderMission()}}
+function interrupt(){line('^C','out');if(S.waiting){S.waiting=null}setPrompt();scroll()}
+function build(){
+  if(built)return;built=true;
+  $('pdays').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)start(+b.dataset.d)});
+  $('pdone').addEventListener('click',ev=>{if(ev.target.id==='pnext'){start(cur+1);$('practiceView').scrollIntoView({block:'start'})}});
+  $('tform').addEventListener('submit',ev=>{ev.preventDefault();const v=$('tin').value;$('tin').value='';submit(v)});
+  $('tin').addEventListener('keydown',ev=>{
+    if(ev.ctrlKey&&(ev.key==='c'||ev.key==='C')){ev.preventDefault();line(prompt()+' '+$('tin').value,'tcmd');$('tin').value='';interrupt()}
+    else if(ev.key==='Tab'){ev.preventDefault();doTab()}
+    else if(ev.key==='ArrowUp'){ev.preventDefault();hist(-1)}
+    else if(ev.key==='ArrowDown'){ev.preventDefault();hist(1)}});
+  $('ptab').addEventListener('click',()=>{doTab();$('tin').focus()});
+  $('pup').addEventListener('click',()=>{hist(-1);$('tin').focus()});
+  $('pctrlc').addEventListener('click',()=>{line(prompt()+' '+$('tin').value,'tcmd');$('tin').value='';interrupt();$('tin').focus()});
+  $('pclear').addEventListener('click',()=>{$('tout').innerHTML='';$('tin').focus()});
+  $('preset').addEventListener('click',()=>start(cur));
+  $('tout').addEventListener('click',()=>{if(!getSelection().toString())$('tin').focus()});
+}
+function doTab(){const r=complete($('tin').value);if(Array.isArray(r)){line(prompt()+' '+r[0],'tcmd');line(r[1].join('  '),'out');scroll()}else $('tin').value=r}
+function hist(d){if(!S.hist.length)return;if(hpos<0)hpos=S.hist.length;hpos=Math.max(0,Math.min(S.hist.length,hpos+d));$('tin').value=S.hist[hpos]||''}
+function show(){build();if(!S)start(Object.keys(saved).length?Math.min(M.findIndex(m=>!saved[m.id])<0?0:M.findIndex(m=>!saved[m.id]),M.length-1):0);else renderMission();if(matchMedia('(pointer:fine)').matches)setTimeout(()=>$('tin').focus({preventScroll:true}),50)}
+return {show,_test:{fresh:()=>{fresh();setEnv()},run:runLine,get S(){return S},M,start:i=>{cur=i;fresh();M[i].setup();setEnv()},H,complete}};
+})();
+
+function showPractice(){stop();renderMods();$('lessonView').hidden=true;$('practiceView').hidden=false;[...$('mods').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current','false'));$('practiceBtn').setAttribute('aria-current','true');$('prog').textContent='Daily practice';if(location.hash!=='#practice')history.replaceState(null,'','#practice');PRX.show()}
+$('practiceBtn').addEventListener('click',()=>{showPractice();window.scrollTo({top:0})});
 const fromHash=()=>{const k=M.findIndex(m=>'#'+m.id===location.hash);return k<0?0:k};
-addEventListener('hashchange',()=>{const k=fromHash();if(k!==st.m)openModule(k,false)});
+addEventListener('hashchange',()=>{if(location.hash==='#practice'){showPractice();return}const k=fromHash();if(k!==st.m)openModule(k,false)});
 const ro=new ResizeObserver(()=>{const w=$('scroll').clientWidth;if(w&&w!==st.W){st.W=w;render()}});
-openModule(fromHash(),false);
+if(location.hash==='#practice')showPractice();else openModule(fromHash(),false);
 ro.observe($('scroll'));
 }
 </script>
