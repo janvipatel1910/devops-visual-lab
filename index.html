@@ -176,6 +176,41 @@ button.b[aria-pressed=true]{border-color:var(--acc);color:var(--acc);box-shadow:
 .tkeys{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 12px;border-top:1px solid #333}
 .tkeys .b{background:#2a2720;color:#ece6d8;border-color:#444;min-height:40px;font-size:14px}
 .pnote{font-size:14px;color:var(--soft);margin-top:12px}
+.pbtn2{background:var(--c-y);color:#24211c}
+.gtog{display:inline-flex;gap:10px;align-items:center;font:500 14px "IBM Plex Mono",monospace;min-height:44px;margin-bottom:8px;cursor:pointer}
+.gtog input{width:20px;height:20px;accent-color:var(--acc)}
+.gtopics{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.gtopic{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 12%,transparent);font-family:"IBM Plex Mono",monospace}
+.gtopic:hover{border-color:var(--ink)}.gtopic:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gtopic b{font-size:18px}.gtopic small{font-size:13px;color:var(--soft)}
+.gl{font-size:13px;color:var(--soft)}.gl.ok{color:var(--acc)}
+.gbest{font-size:13px;font-weight:700}
+.ghead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px;font-family:"IBM Plex Mono",monospace}
+.ghead #gtopic{font-size:18px}
+.glives .h{font-size:22px;color:var(--line);margin-right:2px}.glives .h.on{color:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gsc{margin-left:auto;font-size:15px}.gsc b{font-size:20px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);max-width:820px}
+.gmeta{display:flex;justify-content:space-between;font:500 13px "IBM Plex Mono",monospace;color:var(--soft)}
+.gtime{height:6px;border-radius:3px;background:var(--line);margin:10px 0 18px;overflow:hidden}
+.gtime i{display:block;height:100%;width:100%;background:var(--acc);transition:width .25s linear}
+.gtime i.low{background:var(--red)}
+.gprompt{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.3;margin:0 0 18px}
+.gform{display:flex;gap:8px;align-items:center;background:var(--term);border-radius:10px;padding:6px 6px 6px 14px}
+.gdollar{color:#7fd6a3;font:16px "IBM Plex Mono",monospace}
+#gin{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:17px "IBM Plex Mono",monospace;outline:none;min-height:44px;caret-color:#7fd6a3}
+#gin:disabled{opacity:.7}
+.gacts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ghintt{font:14px "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--c-y) 35%,transparent);padding:8px 12px;border-radius:8px;margin:10px 0 0}
+.gfb{margin-top:14px;padding:14px;border-radius:10px;border:1.5px solid}
+.gfb.good{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.gfb.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.gfb b{font-size:17px}.gfb p{margin:6px 0 0}
+.gfb code,.gmiss code{font-family:"IBM Plex Mono",monospace;background:var(--term);color:#efe8d8;padding:2px 8px;border-radius:5px;overflow-wrap:anywhere}
+.gbig{font:700 clamp(36px,6vw,56px) "IBM Plex Mono",monospace;margin:4px 0}
+.gmiss{padding:0;list-style:none;display:grid;gap:8px}
+.gmiss li{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--line)}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 foot,footer{display:block;font-size:14px;color:var(--soft);margin-top:24px}
 svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 .nl{font-size:14px;font-weight:700}.loopt{font-size:30px;font-weight:700;fill:color-mix(in srgb,var(--ink) 30%,transparent)}.ns{font-size:13px;fill:var(--soft)}.gl{font-size:13px;font-weight:700;fill:#24211c}
@@ -206,7 +241,7 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 <body>
 <header class="top"><b>DevOps Visual Lab</b><span class="pill">12 modules · step by step</span><span class="pill g" id="prog">Module 1 of 12</span></header>
 <div class="app">
-<aside class="side" aria-label="Modules"><button type="button" class="pbtn" id="practiceBtn" aria-current="false"><b>Daily Linux practice</b><small>8 days · works on a phone</small></button><h2>Course</h2><ul class="mods" id="mods"></ul><div class="foot"><span id="done"></span><button type="button" class="reset" id="reset">Reset progress</button></div></aside>
+<aside class="side" aria-label="Modules"><button type="button" class="pbtn" id="practiceBtn" aria-current="false"><b>Daily Linux practice</b><small>8 days · works on a phone</small></button><button type="button" class="pbtn pbtn2" id="gameBtn" aria-current="false"><b>Command Quest</b><small>game · type the command</small></button><h2>Course</h2><ul class="mods" id="mods"></ul><div class="foot"><span id="done"></span><button type="button" class="reset" id="reset">Reset progress</button></div></aside>
 <main class="main">
 <div id="lessonView">
 <div class="crumb" id="crumb"></div>
@@ -233,6 +268,17 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 <div class="pterm"><div class="tout" id="tout" aria-live="polite"></div><form id="tform" class="tform"><label for="tin" id="tprompt"></label><input id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form><div class="tkeys"><button type="button" class="b" id="ptab">Tab</button><button type="button" class="b" id="pup">↑ Last</button><button type="button" class="b" id="pctrlc">Ctrl+C</button><button type="button" class="b" id="pclear">Clear</button><button type="button" class="b" id="preset">Reset day</button></div></div>
 </div>
 <p class="pnote">This is a practice simulator of an Ubuntu terminal. It knows the commands from this course and gives real Linux error messages. For the real thing, run <code>docker run -it ubuntu bash</code> on your computer.</p>
+</section>
+<section id="gameView" hidden>
+<div class="crumb">Game / Command Quest</div>
+<h1>Command Quest</h1>
+<p class="lede">Read the task and type the real command. 10 questions a round, 3 lives, bonus points for speed and streaks. A wrong answer shows you the right command, so every round teaches you something.</p>
+<div id="gmenu"><label class="gtog"><input type="checkbox" id="gtimer" checked> Timer: 45 seconds a question</label><div class="gtopics" id="gtopics"></div></div>
+<div id="gplay" hidden><div class="ghead"><button type="button" class="b" id="gback">← Topics</button><b id="gtopic"></b><span id="glives" class="glives"></span><span class="gsc">Score <b id="gscore">0</b></span></div>
+<div id="gq" class="gcard"><div class="gmeta"><span id="gprog"></span><span id="gstreak"></span></div><div class="gtime"><i id="gbar"></i></div><p class="gprompt" id="gprompt"></p>
+<form id="gform" class="gform"><span class="gdollar" aria-hidden="true">$</span><input id="gin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Your command"><button type="submit" class="b pri" id="gsub">Check</button></form>
+<p class="ghintt" id="ghintt" hidden></p><div class="gacts"><button type="button" class="b" id="ghint">Hint</button><button type="button" class="b" id="gskip">Skip</button><button type="button" class="b pri" id="gnext" hidden>Next →</button></div><div class="gfb" id="gfb" hidden aria-live="polite"></div></div>
+<div id="gend" class="gcard" hidden></div></div>
 </section>
 <footer><b>DevOps Visual Lab</b> · created by Janvi Patel</footer>
 </main>
@@ -675,7 +721,7 @@ function stop(){st.playing=false;clearTimeout(st.timer);sp++;if(SS)try{SS.cancel
 function playStep(){if(!st.playing)return;narrate(()=>{if(!st.playing)return;st.timer=setTimeout(()=>{if(!st.playing)return;if(st.i>=M[st.m].steps.length-1){stop();if(!passed.has(M[st.m].id))toast('Lesson finished. Take the quiz below to unlock the next module.');return}st.i++;render();playStep()},audioOn?700:3800)})}
 /* modules */
 function openModule(m,push){
-  $('lessonView').hidden=false;$('practiceView').hidden=true;$('practiceBtn').setAttribute('aria-current','false');
+  $('lessonView').hidden=false;$('practiceView').hidden=true;$('practiceBtn').setAttribute('aria-current','false');$('gameView').hidden=true;$('gameBtn').setAttribute('aria-current','false');GQ.stopAll();
   if(!unlocked(m)){const want=m;while(m>0&&!unlocked(m))m--;toast(`${M[want].name} is locked. Pass the ${M[m].name} quiz to move on.`)}
   stop();st.m=m;st.i=0;const mod=M[m];
   $('crumb').textContent=`Module ${String(m+1).padStart(2,'0')} / ${mod.name}`;
@@ -1095,12 +1141,191 @@ function show(){build();if(!S)start(Object.keys(saved).length?Math.min(M.findInd
 return {show,_test:{fresh:()=>{fresh();setEnv()},run:runLine,get S(){return S},M,start:i=>{cur=i;fresh();M[i].setup();setEnv()},H,complete}};
 })();
 
-function showPractice(){stop();renderMods();$('lessonView').hidden=true;$('practiceView').hidden=false;[...$('mods').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current','false'));$('practiceBtn').setAttribute('aria-current','true');$('prog').textContent='Daily practice';if(location.hash!=='#practice')history.replaceState(null,'','#practice');PRX.show()}
+function showPractice(){stop();renderMods();GQ.stopAll();$('gameView').hidden=true;$('gameBtn').setAttribute('aria-current','false');$('lessonView').hidden=true;$('practiceView').hidden=false;[...$('mods').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current','false'));$('practiceBtn').setAttribute('aria-current','true');$('prog').textContent='Daily practice';if(location.hash!=='#practice')history.replaceState(null,'','#practice');PRX.show()}
 $('practiceBtn').addEventListener('click',()=>{showPractice();window.scrollTo({top:0})});
+/* ===== Command Quest: type-the-command game ===== */
+const GQ=(()=>{
+// [prompt, accepted patterns, canonical answer, why (English), ગુજરાતી]
+const Q={
+linux:{name:'Linux',mod:'linux',qs:[
+['Show which folder you are in.',['^pwd$'],'pwd','pwd prints the working directory.','તમે ક્યાં છો તે બતાવે.'],
+['Go to your home folder.',['^cd( ~/?)?$'],'cd ~','cd on its own, or cd ~, goes home.','home folder માં જવા.'],
+['Go up one folder.',['^cd \\.\\./?$'],'cd ..','.. means the folder above this one.','.. એટલે ઉપરનું folder.'],
+['List files with permissions, owner and size.',['^ls -(l|la|al|lh|lah|alh|hl)$'],'ls -l','-l is the long listing.','-l એટલે વિગતવાર યાદી.'],
+['Create /lab/day1, including /lab which does not exist yet.',['^mkdir -p /lab/day1/?$'],'mkdir -p /lab/day1','-p creates missing parent folders.','-p ખૂટતાં ઉપરનાં folders પણ બનાવે.'],
+['Add the line hello to the END of notes.txt without deleting anything.',['^echo ["\']?hello["\']? ?>> ?notes\\.txt$'],'echo "hello" >> notes.txt','>> adds to the end; > would wipe the file.','>> અંતમાં ઉમેરે, > બધું ભૂંસે.'],
+['Make run.sh runnable by everyone but editable only by its owner.',['^chmod 755 (\\./)?run\\.sh$'],'chmod 755 run.sh','7 = rwx for the owner, 5 = r-x for group and others.','7 = owner rwx, 5 = બાકીના r-x.'],
+['Make secret.txt readable and writable by its owner only.',['^chmod 600 (\\./)?secret\\.txt$'],'chmod 600 secret.txt','6 = rw- for the owner, 0 = nothing for anyone else.','6 = owner rw-, 0 = બીજા કોઈને કંઈ નહીં.'],
+['Show only the lines containing ERROR in app.log.',['^grep ["\']?ERROR["\']? app\\.log$'],'grep ERROR app.log','grep WORD FILE.','grep શબ્દ file.'],
+['Count the ERROR lines in app.log using a pipe.',['^grep ["\']?ERROR["\']? app\\.log ?\\| ?wc -l$'],'grep ERROR app.log | wc -l','The pipe sends grep\'s lines to wc -l, which counts them.','pipe થી લાઇન wc -l ને જાય, એ ગણે.'],
+['Show lines in app.log that contain error in ANY case (Error, ERROR).',['^grep -i ["\']?error["\']? app\\.log$'],'grep -i error app.log','-i ignores upper and lower case.','-i મોટા-નાના અક્ષર સરખા ગણે.'],
+['Show the last 20 lines of app.log.',['^tail (-n ?20|-20) app\\.log$'],'tail -n 20 app.log','tail shows the end of a file.','tail છેલ્લી લાઇન બતાવે.'],
+['Watch app.log live as new lines arrive.',['^tail -f app\\.log$'],'tail -f app.log','-f follows the file. Ctrl+C stops it.','-f live જુએ; Ctrl+C થી બંધ.'],
+['List every running process with user and PID.',['^ps (-?aux|-ef)$'],'ps aux','ps aux shows all processes.','બધા ચાલતા process.'],
+['Stop the process with PID 2048.',['^kill 2048$'],'kill 2048','kill uses the PID from ps.','PID થી process બંધ.'],
+['Find every .log file under /var.',['^find /var -name ["\']\\*\\.log["\']$'],'find /var -name "*.log"','* means anything. Quote the pattern.','* એટલે કંઈ પણ.'],
+['Make the user dev the owner of report.txt.',['^chown dev report\\.txt$'],'chown dev report.txt','chown changes the owner (root only).','chown માલિક બદલે.'],
+['Switch to the user dev and go to their home folder.',['^su - dev$'],'su - dev','The - moves you to their home folder.','- તમને એમના home માં લઈ જાય.'],
+['Show which user you are logged in as.',['^whoami$'],'whoami','whoami prints your user name.','તમે કયા user છો.'],
+]},
+networking:{name:'Networking',mod:'networking',qs:[
+['Find the IP address of github.com.',['^(nslookup|dig|host) github\\.com$'],'nslookup github.com','DNS turns a name into an IP address.','DNS નામ થી IP આપે.'],
+['Check if google.com answers, sending exactly 3 packets.',['^ping -c ?3 google\\.com$'],'ping -c 3 google.com','-c 3 stops after 3 packets.','-c 3 એટલે 3 વાર.'],
+['Show only the HTTP headers from https://example.com.',['^curl (-I|--head) https?://example\\.com/?$'],'curl -I https://example.com','-I shows headers, including the status code.','-I ફક્ત headers અને status code.'],
+['Download https://example.com and print it.',['^curl https?://example\\.com/?$'],'curl https://example.com','curl fetches a URL.','curl page લાવે.'],
+['Show which ports are listening on this machine.',['^(ss|netstat) -(tuln|tlnp|tulpn|tunlp|lntu|tln|ltn|lnt)$'],'ss -tuln','t = TCP, u = UDP, l = listening, n = numbers.','કયા ports ખુલ્લા છે.'],
+['Log in to 203.0.113.10 as the user ubuntu over SSH.',['^ssh ubuntu@203\\.0\\.113\\.10$'],'ssh ubuntu@203.0.113.10','ssh USER@HOST.','ssh user@server.'],
+['SSH to ubuntu@203.0.113.10 using the key devops-key.pem.',['^ssh -i \\S*devops-key\\.pem ubuntu@203\\.0\\.113\\.10$'],'ssh -i devops-key.pem ubuntu@203.0.113.10','-i chooses the private key file.','-i key file આપે.'],
+['Show this machine\'s IP addresses (Linux).',['^(ip a|ip addr|ip address|ifconfig|hostname -I)$'],'ip a','ip a lists network interfaces and addresses.','IP સરનામાં બતાવે.'],
+['Type the port number HTTPS uses.',['^443$'],'443','HTTPS = 443, HTTP = 80, SSH = 22.','HTTPS = 443.'],
+['Type the port number SSH uses.',['^22$'],'22','SSH = 22.','SSH = 22.'],
+['Type the port number HTTP uses.',['^80$'],'80','HTTP = 80.','HTTP = 80.'],
+['Show the route packets take to google.com.',['^(traceroute|tracepath|mtr) google\\.com$'],'traceroute google.com','Each line is one router on the way.','દરેક લાઇન રસ્તાનું એક router.'],
+]},
+git:{name:'Git',mod:'git',qs:[
+['Turn the current folder into a Git repository.',['^git init$'],'git init','init creates the hidden .git folder.','.git folder બનાવે.'],
+['See which files have changed.',['^git status$'],'git status','Run it before every add and commit.','કઈ files બદલાઈ.'],
+['Stage app.py for the next commit.',['^git add app\\.py$'],'git add app.py','add puts the file in the staging area.','staging area માં મૂકે.'],
+['Stage every changed file.',['^git add (\\.|-A|--all)$'],'git add .','. means everything in this folder.','બધી files stage.'],
+['Save a snapshot with the message Add login.',['^git commit -m ["\']Add login["\']$'],'git commit -m "Add login"','-m gives the commit message.','-m સંદેશ આપે.'],
+['Send your commits on main to GitHub.',['^git push( -u)?( origin main)?$'],'git push origin main','origin is the GitHub copy.','GitHub પર મોકલે.'],
+['Bring the latest commits down from GitHub.',['^git pull( origin main)?$'],'git pull','pull is the opposite of push.','GitHub થી નીચે લાવે.'],
+['Copy the repo https://github.com/janvipatel1910/devops-visual-lab to your computer.',['^git clone https://github\\.com/janvipatel1910/devops-visual-lab(\\.git)?$'],'git clone https://github.com/janvipatel1910/devops-visual-lab','clone downloads the whole repo with history.','આખો repo copy.'],
+['Create a branch called feature and switch to it, in one command.',['^git (switch -c|checkout -b) feature$'],'git switch -c feature','-c creates the branch.','-c નવી branch બનાવે.'],
+['Switch back to main.',['^git (switch|checkout) main$'],'git switch main','switch moves between branches.','main પર પાછા.'],
+['Bring the feature branch into main (you are on main).',['^git merge feature$'],'git merge feature','merge joins the histories.','બે branch જોડે.'],
+['Show the history, one line per commit.',['^git log --oneline$'],'git log --oneline','Short commit IDs and messages.','ટૂંકો ઇતિહાસ.'],
+['Show exactly what changed in your files.',['^git diff$'],'git diff','Lines with + are new, - are removed.','+ નવું, - કાઢેલું.'],
+['Show which remote (GitHub address) this repo uses.',['^git remote -v$'],'git remote -v','origin is usually your GitHub repo.','GitHub સરનામું.'],
+]},
+docker:{name:'Docker',mod:'docker',qs:[
+['Build an image called myapp:1.0 from the Dockerfile in this folder.',['^docker build -t myapp:1\\.0 \\.$'],'docker build -t myapp:1.0 .','The final . means "this folder".','. એટલે આ folder.'],
+['Run myapp:1.0 in the background, server port 80 to app port 5000.',['^docker run (?=.*-d\\b)(?=.*-p 80:5000\\b).*myapp:1\\.0$'],'docker run -d -p 80:5000 myapp:1.0','-d = background, -p HOST:CONTAINER.','-d background, -p host:container.'],
+['List running containers.',['^docker (ps|container ls)$'],'docker ps','Only running ones.','ચાલતા containers.'],
+['List ALL containers, including stopped ones.',['^docker (ps -a|container ls -a)$'],'docker ps -a','-a includes stopped containers.','બંધ પણ.'],
+['List your images.',['^docker (images|image ls)$'],'docker images','Images are the packed templates.','images ની યાદી.'],
+['Show the logs of the container called web.',['^docker logs( -f)? web$'],'docker logs web','First stop when a container misbehaves.','container ના logs.'],
+['Open a shell inside the running container web.',['^docker exec -it web (ba)?sh$'],'docker exec -it web bash','-it gives you an interactive terminal.','container ની અંદર terminal.'],
+['Stop the container web.',['^docker stop web$'],'docker stop web','Stopped containers can be started again.','container બંધ.'],
+['Remove the container web.',['^docker rm( -f)? web$'],'docker rm web','The image is not touched.','container કાઢે, image રહે.'],
+['Download the nginx image.',['^docker pull nginx(:latest)?$'],'docker pull nginx','pull fetches from a registry.','image download.'],
+['Start every service in compose.yaml in the background.',['^docker compose up -d$'],'docker compose up -d','Compose starts the app and its database together.','બધા services ચાલુ.'],
+['Stop and remove everything compose started.',['^docker compose down$'],'docker compose down','Named volumes keep their data.','બધું બંધ અને દૂર.'],
+['Go back into your stopped container linuxlab, interactively.',['^docker start -ai linuxlab$'],'docker start -ai linuxlab','-a attach, -i interactive.','એ જ container માં પાછા.'],
+]},
+kubernetes:{name:'Kubernetes',mod:'kubernetes',qs:[
+['List the pods.',['^kubectl get (pods|pod|po)$'],'kubectl get pods','Pods hold your containers.','pods ની યાદી.'],
+['List the nodes (servers) in the cluster.',['^kubectl get (nodes|node|no)$'],'kubectl get nodes','Ready means healthy.','servers ની યાદી.'],
+['Create or update everything described in web.yaml.',['^kubectl apply -f web\\.yaml$'],'kubectl apply -f web.yaml','apply sets the desired state.','YAML પ્રમાણે બનાવે.'],
+['Create a deployment called web from the nginx image.',['^kubectl create deployment web --image=nginx$'],'kubectl create deployment web --image=nginx','A deployment keeps pods running.','deployment બનાવે.'],
+['Scale the deployment web to 5 copies.',['^kubectl scale (deployment|deploy)( |/)web --replicas=5$'],'kubectl scale deployment web --replicas=5','Change one number, Kubernetes does the rest.','5 copies.'],
+['Give the deployment web a stable address on port 80.',['^kubectl expose (deployment|deploy)( |/)web --port=80$'],'kubectl expose deployment web --port=80','This creates a Service.','Service બનાવે.'],
+['Show full details and events for the pod web-a.',['^kubectl describe (pod|po)( |/)web-a$'],'kubectl describe pod web-a','Events explain why a pod is failing.','pod ની વિગત અને events.'],
+['Show the logs of the pod web-a.',['^kubectl logs( -f)? web-a$'],'kubectl logs web-a','Same idea as docker logs.','pod ના logs.'],
+['Delete the pod web-a (watch it come back!).',['^kubectl delete (pod|po)( |/)web-a$'],'kubectl delete pod web-a','The deployment replaces it: self-healing.','પાછો આપોઆપ બને.'],
+['List the services.',['^kubectl get (svc|services|service)$'],'kubectl get svc','svc is short for services.','services ની યાદી.'],
+['Watch the pods change live.',['^kubectl get (pods|pod|po) (-w|--watch)$'],'kubectl get pods -w','-w keeps watching. Ctrl+C stops.','live જુઓ.'],
+['Open a shell inside the pod web-a.',['^kubectl exec -it web-a -- (ba)?sh$'],'kubectl exec -it web-a -- sh','-- separates kubectl options from the command.','pod ની અંદર terminal.'],
+]},
+cicd:{name:'CI/CD',mod:'cicd',qs:[
+['Type the name of the file that holds a Jenkins pipeline.',['^Jenkinsfile$'],'Jenkinsfile','It lives in the root of the repo.','Jenkins pipeline ની file.'],
+['Type the folder that holds GitHub Actions workflow files.',['^\\.github/workflows/?$'],'.github/workflows','Each .yml file inside is one workflow.','workflow files નું folder.'],
+['In a workflow file, write the line that runs it on every push.',['^on: ?push$','^on: ?\\[push\\]$'],'on: push','on: says what starts the workflow.','દરેક push પર ચલાવે.'],
+['In a workflow job, write the line that runs it on an Ubuntu machine.',['^runs-on: ?ubuntu-latest$'],'runs-on: ubuntu-latest','The runner is a fresh Linux machine.','Ubuntu machine પર ચાલે.'],
+['In a workflow step, write the line that checks out your code.',['^-? ?uses: ?actions/checkout@v\\d+$'],'uses: actions/checkout@v4','Without it the runner has no code.','code લાવે.'],
+['In a workflow step, write the line that runs pytest.',['^-? ?run: ?pytest$'],'run: pytest','run: runs a shell command.','pytest ચલાવે.'],
+['In a Jenkinsfile, write the step that runs pytest in the shell.',['^sh ["\']pytest["\']$'],"sh 'pytest'","sh runs a shell command in Jenkins.","Jenkins માં shell command."],
+['Run Jenkins in Docker, with its web page on port 8080.',['^docker run (?=.*-p 8080:8080\\b).*jenkins/jenkins(:lts)?$'],'docker run -d -p 8080:8080 jenkins/jenkins:lts','Then open localhost:8080.','Jenkins Docker માં.'],
+]},
+terraform:{name:'Terraform',mod:'terraform',qs:[
+['Download the providers for this Terraform folder.',['^terraform init$'],'terraform init','Always the first command in a new folder.','પહેલો command.'],
+['Preview what would change, without changing anything.',['^terraform plan$'],'terraform plan','+ create, ~ change, - destroy.','શું બદલાશે તે જોવું.'],
+['Create or update the resources.',['^terraform apply$'],'terraform apply','It asks you to type yes.','બનાવે.'],
+['Apply without being asked to type yes.',['^terraform apply -auto-approve$'],'terraform apply -auto-approve','Used in pipelines. Careful!','yes વગર.'],
+['Remove everything Terraform built.',['^terraform destroy$'],'terraform destroy','Do this after labs so you are not billed.','બધું કાઢે.'],
+['Tidy the formatting of your .tf files.',['^terraform fmt$'],'terraform fmt','Fixes spacing and alignment.','format સુધારે.'],
+['Check your .tf files for mistakes.',['^terraform validate$'],'terraform validate','Catches typos before plan.','ભૂલ તપાસે.'],
+['List the resources Terraform is tracking in its state.',['^terraform state list$'],'terraform state list','The state is what Terraform remembers.','state ની યાદી.'],
+]},
+monitoring:{name:'Monitoring',mod:'monitoring',qs:[
+['Show how long the server has been up and its load.',['^uptime$'],'uptime','Load averages for 1, 5 and 15 minutes.','server ક્યારથી ચાલુ.'],
+['Show memory use in human-readable units.',['^free -h$'],'free -h','-h shows MB and GB.','memory કેટલી.'],
+['Show free disk space in human-readable units.',['^df -h$'],'df -h','Look for anything near 100%.','disk કેટલી ભરાઈ.'],
+['Show the total size of /var/log.',['^du -sh /var/log/?$'],'du -sh /var/log','-s total, -h human units.','folder નું કદ.'],
+['Show processes live, sorted by CPU.',['^(top|htop)$'],'top','Press q to quit.','live process.'],
+['Read the metrics a node exporter shows on port 9100.',['^curl (http://)?localhost:9100/metrics$'],'curl localhost:9100/metrics','Prometheus reads this same page.','metrics page.'],
+['Check whether the nginx service is running.',['^(sudo )?systemctl status nginx$'],'systemctl status nginx','Active (running) is good.','service ચાલુ છે?'],
+['Show the logs of the nginx service.',['^(sudo )?journalctl -u nginx( -f)?$'],'journalctl -u nginx','-u chooses the service (unit).','service ના logs.'],
+]},
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const norm=s=>s.replace(/[\u2018\u2019\u201A\u2032]/g,"'").replace(/[\u201C\u201D\u201E\u2033]/g,'"').replace(/\u2014/g,'--').replace(/\u2013/g,'-').replace(/\u00A0/g,' ').trim().replace(/\s+/g,' ');
+const match=(q,ans)=>{const a=norm(ans);return q[1].some(p=>new RegExp(p).test(a))};
+const GK='dvl-game';let best={};try{best=JSON.parse(localStorage.getItem(GK)||'{}')}catch(e){}
+const saveB=()=>{try{localStorage.setItem(GK,JSON.stringify(best))}catch(e){}};
+let G=null,built=false,timerOn=true,learned=()=>new Set();
+const ROUND=10,LIVES=3,SECS=45;
+function menu(){
+  $('gplay').hidden=true;$('gmenu').hidden=false;const L=learned();
+  $('gtopics').innerHTML=Object.entries(Q).map(([k,t])=>`<button type="button" class="gtopic" data-t="${k}"><b>${esc(t.name)}</b><small>${t.qs.length} commands</small><span class="${L.has(t.mod)?'gl ok':'gl'}">${L.has(t.mod)?'learned ✓':'not learned yet'}</span><span class="gbest">${best[k]!=null?'Best '+best[k]:'Not played'}</span></button>`).join('');
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startRound(k){
+  const t=Q[k];G={k,qs:shuffle([...t.qs]).slice(0,Math.min(ROUND,t.qs.length)),i:0,score:0,streak:0,lives:LIVES,right:0,missed:[],hinted:false,locked:false,timer:null,left:SECS};
+  $('gmenu').hidden=true;$('gplay').hidden=false;$('gend').hidden=true;$('gq').hidden=false;$('gtopic').textContent=t.name;next(true);
+}
+function hud(){$('gprog').textContent=`Question ${G.i+1} of ${G.qs.length}`;$('gscore').textContent=G.score;$('gstreak').textContent=G.streak>1?`🔥 ${G.streak} in a row`:'';$('glives').innerHTML=Array.from({length:LIVES},(_,i)=>`<span class="${i<G.lives?'h on':'h'}" aria-hidden="true">♥</span>`).join('')+`<span class="sr">${G.lives} lives left</span>`}
+function next(first){
+  if(!first)G.i++;
+  if(G.i>=G.qs.length||G.lives<=0)return end();
+  const q=G.qs[G.i];G.hinted=false;G.locked=false;
+  $('gprompt').textContent=q[0];$('gin').value='';$('gin').disabled=false;$('gfb').hidden=true;$('gfb').className='gfb';
+  $('gsub').hidden=false;$('ghint').hidden=false;$('gskip').hidden=false;$('gnext').hidden=true;$('ghintt').hidden=true;
+  hud();startTimer();if(matchMedia('(pointer:fine)').matches)$('gin').focus();
+}
+function startTimer(){clearInterval(G.timer);const bar=$('gbar');if(!timerOn){bar.parentNode.hidden=true;return}bar.parentNode.hidden=false;G.left=SECS;bar.style.width='100%';
+  G.timer=setInterval(()=>{G.left-=0.25;bar.style.width=Math.max(0,G.left/SECS*100)+'%';bar.classList.toggle('low',G.left<10);if(G.left<=0){clearInterval(G.timer);resolve(false,'Time\'s up!')}},250)}
+function resolve(ok,why){
+  if(G.locked)return;G.locked=true;clearInterval(G.timer);const q=G.qs[G.i];
+  let pts=0;
+  if(ok){G.streak++;G.right++;pts=(G.hinted?50:100)+(timerOn?Math.round(G.left):0)+(G.streak>=3?25*(G.streak-2):0);G.score+=pts}
+  else{G.streak=0;G.lives--;G.missed.push(q)}
+  $('gin').disabled=true;$('gsub').hidden=true;$('ghint').hidden=true;$('gskip').hidden=true;$('gnext').hidden=false;$('gnext').textContent=(G.i+1>=G.qs.length||G.lives<=0)?'See results →':'Next →';
+  const fb=$('gfb');fb.hidden=false;fb.className='gfb '+(ok?'good':'bad');
+  fb.innerHTML=ok?`<b>Correct! +${pts}</b><p>${esc(q[3])}</p><p lang="gu">${esc(q[4])}</p>`:`<b>${esc(why||'Not quite.')}</b><p>The answer: <code>${esc(q[2])}</code></p><p>${esc(q[3])}</p><p lang="gu">${esc(q[4])}</p>`;
+  hud();$('gnext').focus();
+}
+function submit(){if(!G||G.locked)return;const v=$('gin').value;if(!norm(v)){$('gin').focus();return}resolve(match(G.qs[G.i],v),`Not quite. You typed: ${norm(v)}`)}
+function end(){
+  clearInterval(G.timer);$('gq').hidden=true;const e=$('gend');e.hidden=false;
+  const nb=best[G.k]==null||G.score>best[G.k];if(nb){best[G.k]=G.score;saveB()}
+  const total=G.i+(G.locked?1:0);
+  e.innerHTML=`<h2>${G.lives>0?'Round complete!':'Out of lives!'}</h2><p class="gbig">${G.score} points</p><p>${G.right} right out of ${Math.min(total,G.qs.length)} answered${nb?' · <b>new best!</b>':''}</p>`+
+   (G.missed.length?`<h3>Practise these</h3><ul class="gmiss">${G.missed.map(q=>`<li><span>${esc(q[0])}</span><code>${esc(q[2])}</code></li>`).join('')}</ul>`:'<p>No mistakes. Brilliant! 🎉</p>')+
+   `<div class="gbtns"><button type="button" class="b pri" id="gagain">Play again</button><button type="button" class="b" id="gmenu2">Choose another topic</button></div>`;
+}
+function build(){if(built)return;built=true;
+  $('gtopics').addEventListener('click',ev=>{const b=ev.target.closest('.gtopic');if(b)startRound(b.dataset.t)});
+  $('gform').addEventListener('submit',ev=>{ev.preventDefault();submit()});
+  $('ghint').addEventListener('click',()=>{const q=G.qs[G.i];G.hinted=true;$('ghintt').hidden=false;$('ghintt').textContent=`Starts with: ${q[2].split(' ')[0]}  ·  ${q[2].split(' ').length} word${q[2].split(' ').length>1?'s':''} (half points)`;$('gin').focus()});
+  $('gskip').addEventListener('click',()=>resolve(false,'Skipped.'));
+  $('gnext').addEventListener('click',()=>next());
+  $('gend').addEventListener('click',ev=>{if(ev.target.id==='gagain')startRound(G.k);if(ev.target.id==='gmenu2')menu()});
+  $('gback').addEventListener('click',()=>{clearInterval(G&&G.timer);menu()});
+  $('gtimer').addEventListener('change',ev=>{timerOn=ev.target.checked});
+}
+function show(isLearned){learned=isLearned;build();if(!G||$('gplay').hidden)menu()}
+function stopAll(){if(G)clearInterval(G.timer)}
+return {show,stopAll,_test:{Q,match,norm}};
+})();
+
+function showGame(){stop();renderMods();$('lessonView').hidden=true;$('practiceView').hidden=true;$('gameView').hidden=false;[...$('mods').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current','false'));$('practiceBtn').setAttribute('aria-current','false');$('gameBtn').setAttribute('aria-current','true');$('prog').textContent='Command Quest';if(location.hash!=='#game')history.replaceState(null,'','#game');GQ.show(()=>passed)}
+$('gameBtn').addEventListener('click',()=>{showGame();window.scrollTo({top:0})});
 const fromHash=()=>{const k=M.findIndex(m=>'#'+m.id===location.hash);return k<0?0:k};
-addEventListener('hashchange',()=>{if(location.hash==='#practice'){showPractice();return}const k=fromHash();if(k!==st.m)openModule(k,false)});
+addEventListener('hashchange',()=>{if(location.hash==='#practice'){showPractice();return}if(location.hash==='#game'){showGame();return}const k=fromHash();if(k!==st.m)openModule(k,false)});
 const ro=new ResizeObserver(()=>{const w=$('scroll').clientWidth;if(w&&w!==st.W){st.W=w;render()}});
-if(location.hash==='#practice')showPractice();else openModule(fromHash(),false);
+if(location.hash==='#practice')showPractice();else if(location.hash==='#game')showGame();else openModule(fromHash(),false);
 ro.observe($('scroll'));
 }
 </script>
