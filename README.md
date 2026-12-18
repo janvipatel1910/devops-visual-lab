@@ -33,5 +33,5 @@ I designed the course: the topics and their order, the features (quizzes that un
 ```bash
 git clone https://github.com/janvipatel1910/devops-visual-lab.git
 cd devops-visual-lab
-open index.html        # on a Mac; or just double-click the file
+open index.html
 ```
