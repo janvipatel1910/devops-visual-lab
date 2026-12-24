@@ -236,6 +236,66 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 @keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.85)}}
 .fade{animation:fd .5s both}@keyframes fd{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.edge.on,.pop,.fade{animation:none}.pk{display:none}}
+
+.netx{margin:28px 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}
+.netx h2{margin:0 0 4px;font-size:22px}.netx .nxsub{color:var(--soft);margin:0 0 14px}
+.nxbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nxsc{display:flex;flex-wrap:wrap;gap:6px}
+.nxchip{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.nxchip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.nxchip.ok::before,.nxchip.warn::before,.nxchip.bad::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.nxchip.ok::before{background:var(--acc)}.nxchip.warn::before{background:var(--c-o)}.nxchip.bad::before{background:var(--red)}
+.nxurl{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 10px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.nxu{display:flex;flex-direction:column;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);opacity:.55}
+.nxu b{font-size:17px}.nxu small{font:12px "IBM Plex Sans",system-ui,sans-serif;color:var(--soft)}
+.nxu.on{opacity:1;border-color:var(--ink)}
+.nxu-scheme.on{background:color-mix(in srgb,var(--c-s) 45%,var(--paper))}.nxu-host.on{background:color-mix(in srgb,var(--c-y) 50%,var(--paper))}.nxu-port.on{background:color-mix(in srgb,var(--c-b) 50%,var(--paper))}.nxu-path.on{background:color-mix(in srgb,var(--c-g) 50%,var(--paper))}
+.nxcv{border:1px solid var(--line);border-radius:12px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow-x:auto}
+.nxcv svg{display:block;width:100%;height:auto}
+.nxsrv{fill:color-mix(in srgb,var(--ink) 3%,transparent);stroke:var(--line);stroke-width:2;stroke-dasharray:8 6}
+.nxdk{fill:color-mix(in srgb,var(--c-b) 14%,transparent);stroke:var(--c-b);stroke-width:1.5}
+.nxsl{font:600 15px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}.nxss{font:12px "IBM Plex Sans",system-ui,sans-serif;fill:var(--soft)}
+.nxn rect{stroke:var(--ink);stroke-width:1.5;transition:opacity .3s}
+.nx-o rect{fill:var(--c-o)}.nx-k rect{fill:var(--c-k)}.nx-y rect{fill:var(--c-y)}.nx-s rect{fill:var(--c-s)}.nx-b rect{fill:var(--c-b)}.nx-g rect{fill:var(--c-g)}.nx-p rect{fill:var(--c-p)}
+.nxn .nxbox{stroke-dasharray:5 4}
+.nxn.hl rect{stroke:var(--acc);stroke-width:4}.nxn.bad rect{stroke:var(--red);stroke-width:4}.nxn.off{opacity:.3}
+.nxknob{fill:var(--ink)}
+.nxt{font:700 15px "IBM Plex Sans",system-ui,sans-serif;text-anchor:middle;fill:#24211c}
+.nxs{font:12px "IBM Plex Mono",ui-monospace,monospace;text-anchor:middle;fill:#3d3830}
+.nxe{fill:none;stroke:var(--ink);stroke-width:2.2}.nxe.back{stroke:var(--acc);stroke-dasharray:7 5}.nxe.bad{stroke:var(--red);stroke-dasharray:4 4}
+.nxah{fill:var(--ink)}.nxbh{fill:var(--red)}
+.nxpk{fill:var(--acc);stroke:var(--paper);stroke-width:2}.nxpk.bad{fill:var(--red)}
+.nxel{font:600 13px "IBM Plex Mono",ui-monospace,monospace;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px}.nxel.bad{fill:var(--red)}.nxel.back{fill:var(--acc)}
+.nxtag rect{fill:var(--paper);stroke:var(--line)}.nxtag text{font:600 13px "IBM Plex Sans",system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}
+.nxtag.ok rect{stroke:var(--acc)}.nxtag.warn rect{stroke:var(--c-o)}.nxtag.bad rect{stroke:var(--red)}.nxtag.bad text{fill:var(--red)}
+.nxlow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+@media(max-width:820px){.nxlow{grid-template-columns:1fr}}
+.nxtxt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.nxtxt h3{margin:0;font-size:18px}.nxtxt .g{margin:0 0 6px;color:var(--soft);font-size:15px}.nxtxt p{margin:6px 0 0}
+.nxtw{border-radius:12px;background:var(--term);color:#ede6d6;padding:10px 12px;font:14px/1.5 "IBM Plex Mono",ui-monospace,monospace;position:relative;min-height:120px;overflow-x:auto}
+.nxtw .hd{display:flex;justify-content:space-between;align-items:center;font:12px "IBM Plex Sans",system-ui,sans-serif;color:#a8a091;margin-bottom:6px}
+.nxtw .c{color:#f6d97f}.nxtw .m{color:#8e8779}.nxtw .x{color:#ff7a70}.nxtw .h{color:#4cc985}
+.nxstat{font:700 15px "IBM Plex Mono",ui-monospace,monospace;padding:2px 10px;border-radius:999px;border:1px solid #57524a;color:#ede6d6}
+.nxstat.ok{background:#178a4c;border-color:#178a4c}.nxstat.warn{background:#a8682b;border-color:#a8682b}.nxstat.bad{background:#b23a3a;border-color:#b23a3a}
+.nxnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.nxdots{display:flex;gap:6px;flex-wrap:wrap}.nxdots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.nxdots button[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.nxnav .b:disabled{opacity:.4;cursor:default}
+.netx details{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:0 14px}
+.netx summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.nxtbl{overflow-x:auto;padding-bottom:12px}.nxtbl table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+.nxtbl th,.nxtbl td{text-align:left;vertical-align:top;border-top:1px solid var(--line);padding:8px 8px}.nxtbl th{font-size:13px;color:var(--soft);font-weight:500}
+.nxtbl code,.nxmist code{font:13px "IBM Plex Mono",ui-monospace,monospace;background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.nxmist{list-style:none;margin:0;padding:0 0 12px}.nxmist li{display:grid;gap:4px;border-top:1px solid var(--line);padding:10px 0}
+.nxladder{font:14px/1.6 "IBM Plex Mono",ui-monospace,monospace;background:var(--term);color:#ede6d6;border-radius:10px;padding:10px 12px;margin:0 0 12px;overflow-x:auto;white-space:pre}
+
+.nxgh{fill:var(--acc)}
+.sxtally{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.sxt{position:relative;overflow:hidden;min-width:150px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:600 15px "IBM Plex Mono",ui-monospace,monospace}
+.sxt b{font-family:"IBM Plex Sans",system-ui,sans-serif;margin-right:6px}
+.sxt i{position:absolute;left:0;bottom:0;height:4px;transition:width .4s}
+.sxt.a1 i{background:var(--c-g)}.sxt.a2 i{background:var(--c-p)}
+.sxsent{margin:0;padding:0 0 12px 20px}.sxsent li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -256,6 +316,42 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 <ol class="stepper" id="stepper" aria-label="In this lesson"></ol>
 <div class="nav"><button class="b" id="prev">← Back</button><button class="b pri" id="next">Next →</button></div>
 <div class="cards"><div class="card"><h3>Remember it as</h3><p id="rem"></p></div><div class="card ex"><h3>Real-life example</h3><p id="ex"></p></div><div class="card"><h3>Try it yourself</h3><p id="tryp"></p><pre><code id="tryc"></code></pre></div><div class="card wide" id="tools" hidden><h3>Tools in this loop</h3><div class="tscroll"><table class="tt"><thead><tr><th>Phase</th><th>Tools</th><th>What they do, in one line</th></tr></thead><tbody id="toolsb"></tbody></table></div></div></div>
+<section class="netx" id="netx" hidden aria-labelledby="nxtitle">
+<h2 id="nxtitle">Behind the server: follow one request</h2>
+<p class="nxsub">Pick a scenario and step through it. Watch where the request goes inside the server, and what your terminal would print at each moment.</p>
+<div class="nxbar"><div class="nxsc" id="nxsc" role="group" aria-label="Scenarios"></div><button type="button" class="b" id="nxlang"></button></div>
+<div class="nxurl" id="nxurl" aria-label="Parts of the URL"></div>
+<div class="nxcv"><svg id="nxsvg" viewBox="0 0 1000 440" role="img" aria-label="Diagram of the request travelling from your computer through DNS, the port, Docker and the containers"></svg></div>
+<div class="nxlow"><div class="nxtxt" aria-live="polite"><h3 id="nxh"></h3><p class="g" id="nxhg" lang="gu"></p><p id="nxgu" lang="gu"></p><p id="nxen"></p></div>
+<div class="nxtw"><div class="hd"><span>What your terminal shows</span><span class="nxstat" id="nxstat">…</span></div><div id="nxterm"></div></div></div>
+<div class="nxnav"><div class="nxdots" id="nxdots" aria-label="Steps"></div><div style="display:flex;gap:8px"><button class="b" id="nxprev">← Back</button><button class="b" id="nxplay">Play</button><button class="b pri" id="nxnext">Next →</button></div></div>
+<details open><summary>Where is the problem? (the troubleshooting ladder)</summary>
+<pre class="nxladder">1. nslookup  →  does the name give an IP?   no → DNS problem      curl: (6)
+2. ping      →  is the machine alive?       no → network problem
+3. curl -I   →  is anyone on the door?      no → service / port    curl: (7)
+             →  what does the app say?      200 ok · 3xx moved · 4xx your request · 5xx the server</pre>
+<div class="nxtbl"><table id="nxfix"></table></div></details>
+<details><summary>Today’s lab, 18 Dec: every command you ran and what its output meant</summary><div class="nxtbl"><table id="nxtoday"></table></div></details>
+<details><summary>Mistakes you made and fixed today</summary><ul class="nxmist" id="nxmist"></ul></details>
+</section>
+<section class="netx" id="sdx" hidden aria-labelledby="sxtitle">
+<h2 id="sxtitle">Your load balancer lab (24 Dec)</h2>
+<p class="nxsub">This is the shop you built on your Mac: one nginx load balancer in front of two whoami servers. Pick a scenario and step through what happened.</p>
+<div class="nxbar"><div class="nxsc" id="sxsc" role="group" aria-label="Scenarios"></div><button type="button" class="b" id="sxlang"></button></div>
+<div class="sxtally" id="sxtally" aria-label="Who answered"></div>
+<div class="nxcv"><svg id="sxsvg" viewBox="0 0 1000 400" role="img" aria-label="Diagram of your Mac, the nginx load balancer and two app servers on the private shop network"></svg></div>
+<div class="nxlow"><div class="nxtxt" aria-live="polite"><h3 id="sxh"></h3><p class="g" id="sxhg" lang="gu"></p><p id="sxgu" lang="gu"></p><p id="sxen"></p></div>
+<div class="nxtw"><div class="hd"><span>What your terminal shows</span><span class="nxstat" id="sxstat">…</span></div><div id="sxterm"></div></div></div>
+<div class="nxnav"><div class="nxdots" id="sxdots" aria-label="Steps"></div><div style="display:flex;gap:8px"><button class="b" id="sxprev">← Back</button><button class="b" id="sxplay">Play</button><button class="b pri" id="sxnext">Next →</button></div></div>
+<details open><summary>Vertical vs horizontal scaling</summary><div class="nxtbl"><table><thead><tr><th></th><th>Vertical ⬆️</th><th>Horizontal ➡️</th></tr></thead><tbody>
+<tr><td><b>What</b></td><td>a bigger server (more CPU / RAM)</td><td>more servers behind a load balancer</td></tr>
+<tr><td><b>Limit</b></td><td>stops at the biggest machine you can buy</td><td>almost unlimited</td></tr>
+<tr><td><b>If one breaks</b></td><td>everything stops: still a single point of failure</td><td>the others keep serving (high availability)</td></tr>
+<tr><td><b>ગુજરાતી</b></td><td>મોટો ચૂલો 🍳</td><td>વધુ રસોઇયા 👩‍🍳👨‍🍳 + waiter</td></tr></tbody></table></div></details>
+<details open><summary>Say it in the assessment</summary><ul class="sxsent" id="sxsent"></ul></details>
+<details><summary>Today’s lab, 24 Dec: every command you ran and what its output meant</summary><div class="nxtbl"><table id="sxtoday"></table></div></details>
+<details><summary>Mistakes you made and fixed today</summary><ul class="nxmist" id="sxmist"></ul></details>
+</section>
 <section class="quiz" id="quiz" aria-labelledby="qh"><h2 id="qh">Module quiz</h2><p id="qinfo"></p><form id="qform"></form><div id="qres" aria-live="polite"></div></section>
 </div>
 <section id="practiceView" hidden>
@@ -284,6 +380,359 @@ svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
 </main>
 </div>
 <div id="toast" role="status" hidden></div>
+<script>
+/* NETX: "Behind the server" request explorer for the Networking module */
+const NETX=(()=>{
+const LAY={
+ wide:{vb:'0 0 1000 440',srv:[342,150,645,252],srvT:[360,176],dk:[652,194,330,132],dkT:[664,211],
+  n:{you:[90,230,132,72],phone:[90,362,132,58],dns:[275,78,144,66],door:[425,262,130,96],dock:[580,262,120,72],ngx:[736,262,124,84],app:[900,262,116,84]},
+  back:(A,B,b)=>{const x1=B.x+B.w/2+30,yy=b==='phone'?B.y+44:A.y+A.h/2+118;return{d:`M${A.x} ${A.y+A.h/2+2}V${yy}H${x1}V${B.y}H${B.x+B.w/2+4}`,mx:(A.x+x1)/2,my:yy}}},
+ tall:{vb:'0 0 420 870',srv:[44,250,362,606],srvT:[60,276],dk:[60,560,330,286],dkT:[74,580],
+  n:{you:[125,62,150,64],phone:[315,62,140,58],dns:[315,168,150,62],door:[225,362,170,90],dock:[225,482,170,64],ngx:[225,650,170,80],app:[225,780,170,80]},
+  back:(A,B,b)=>b==='phone'?{d:`M${A.x+A.w/2+2} ${A.y}H404V${B.y+40}H${B.x}V${B.y+B.h/2+4}`,mx:404,my:(A.y+B.y)/2}:{d:`M${A.x-A.w/2-2} ${A.y}H24V${B.y}H${B.x-B.w/2-4}`,mx:24,my:(A.y+B.y)/2}}};
+const META={you:['Your Mac','curl / browser','o'],phone:['Phone','same Wi-Fi','k'],dns:['DNS','name → IP · port 53','y'],door:['Door','','s'],dock:['Docker','','b'],ngx:['nginx','container :80','g'],app:['app','container :5000','p']};
+let L=LAY.wide,N={};
+function setLay(){const el=document.getElementById('nxsvg');const w=el&&el.parentElement.clientWidth||1000;L=w<640?LAY.tall:LAY.wide;N={};for(const id in META){const [x,y,ww,hh]=L.n[id],[t,sub,c]=META[id];N[id]={x,y,w:ww,h:hh,t,s:sub,c,door:id==='door',box:id==='ngx'||id==='app'}}}
+setLay();
+const FIX=[
+ ['What you see','Where the problem is','First command'],
+ ['curl: (6) Could not resolve host','DNS: the name has no IP (often a typo)','nslookup myshop.com'],
+ ['curl: (7) Couldn’t connect','The door: nothing is LISTENING on that port, or the bind is 127.0.0.1','docker ps · lsof -iTCP:8081 -sTCP:LISTEN -P'],
+ ['3xx + Location','Not an error: the page moved','curl -IL (follow it)'],
+ ['4xx','Your request: wrong URL, no permission, not logged in','check the URL and path'],
+ ['5xx (500, 502, 503)','The server side: app crashed or the app behind nginx is down','docker ps -a · docker logs app']];
+const TODAY=[
+ ['nslookup github.com','Asks DNS for the IP of a name.','Server: …#53 = your router answering on port 53 · Non-authoritative answer = a cached copy · Address = the IP.','DNS ને નામનું IP પૂછે. #53 = DNS નો port.'],
+ ['ping -c 3 github.com','Sends 3 small test packets: is the server alive and how fast?','icmp_seq = packet number · ttl = hops left · time = round trip in ms · 0% packet loss = healthy.','server જીવે છે? કેટલું ઝડપી? 0% loss = સારું.'],
+ ['curl -I https://github.com','Asks for the headers only (not the page).','HTTP/2 200 = success · content-type = what came back · strict-transport-security = always use HTTPS · x-frame-options = can’t be framed.','ફક્ત headers. પહેલી લાઇન = status code.'],
+ ['curl -I http://github.com','Same, but plain http.','301 Moved Permanently + Location: https://github.com/ → a redirect, not an error.','3xx = બીજે જાઓ. Location = ક્યાં.'],
+ ['curl -I https://github.com/does-not-exist','A page that isn’t there.','404 Not Found · set-cookie = small notes the browser keeps · x-github-edge-region: uksouth = nearest data centre.','4xx = request ની ભૂલ.'],
+ ['lsof -iTCP -sTCP:LISTEN -P','Lists every door (port) open and waiting on your Mac.','ControlCe on 5000/7000 = AirPlay · rapportd = Handoff · *:7000 = open on every network · each port twice = IPv4 + IPv6.','Mac ના ખુલ્લા દરવાજા. 5000 AirPlay પાસે છે!'],
+ ['docker ps','Running containers only (-a shows stopped ones too).','PORTS empty for linuxlab = no door open · 0.0.0.0:8081->80/tcp = outside:inside.','PORTS = ખુલ્લા દરવાજા.'],
+ ['docker run -d --name web -p 8081:80 nginx','Starts nginx in the background, Mac door 8081 → container door 80.','Unable to find image → pulls layers → Digest = fingerprint → long ID = it started.','-d = background · -p બહાર:અંદર.'],
+ ['docker images','Images saved on your Mac.','Downloaded once, reused for many containers (cookie cutter → cookies) · U = in use.','image એક વાર download.'],
+ ['docker run … -p 127.0.0.1:8082:80 nginx','Same, but only this Mac may connect.','PORTS 127.0.0.1:8082->80/tcp.','ફક્ત Mac અંદરથી.'],
+ ['ipconfig getifaddr en0','Your Mac’s Wi-Fi IP.','192.168.1.142: what your phone uses to reach your Mac.','Wi-Fi IP.'],
+ ['curl -I http://192.168.1.142:8081 / :8082','The proof.','8081 (0.0.0.0) → 200 OK · 8082 (127.0.0.1) → curl: (7). You proved the bind yourself.','તમે જાતે સાબિત કર્યું.'],
+ ['docker stop web web2 · docker rm web web2','Stop, then delete the containers. The nginx image stays.','Each name printed back = done.','stop = બંધ · rm = કાઢો.']];
+const MIST=[
+ ['-p 127.0.0.1:8081:80 → zsh: command not found: -p','-p is an option, not a command. It goes after docker run.'],
+ ['curl -I http:// 192.168.1.142:8081 → curl: (3) No host part','A space inside the URL splits it in two. A URL never has spaces.'],
+ ['docker run --name web2 … twice → name already in use','A name belongs to one container only. Use docker ps -a first.'],
+ ['lsof … | grep -i docker → no output','No containers had ports, and lsof cuts names to 9 letters (com.docke). Remove the filter and look again.'],
+ ['nslook → command not found','Commands need their full name: nslookup.']];
+const J=(u,p)=>({u,p});
+const S=[
+ {id:'ok',lab:'200 OK',cls:'ok',url:['http://','myshop.com',':8081','/'],srv:'Server · 203.0.113.10',bind:'0.0.0.0:8081',steps:[
+  {t:'You send a request',g:'તમે request મોકલો',u:'all',on:{you:'hl'},term:['$ curl -I http://myshop.com:8081/'],
+   en:'The URL has 4 parts: http (the language), myshop.com (the name), :8081 (the door) and / (the page). Computers can’t use names, so first we need an IP address.',
+   gu:'URL ના 4 ભાગ: http (ભાષા), myshop.com (નામ), :8081 (દરવાજો), / (page). Computer નામ નથી સમજતું, એટલે પહેલાં IP જોઈએ.'},
+  {t:'Ask DNS',g:'DNS ને પૂછો',u:'host',on:{dns:'hl'},e:[['you','dns','myshop.com ?']],
+   en:'Your Mac asks DNS, on port 53: what is the IP for myshop.com? This is exactly what nslookup shows you.',
+   gu:'Mac DNS ને port 53 પર પૂછે: myshop.com નું IP શું છે? nslookup આ જ બતાવે.'},
+  {t:'DNS answers',g:'DNS જવાબ આપે',u:'host',on:{you:'hl'},e:[['dns','you','203.0.113.10']],term:['# DNS: myshop.com = 203.0.113.10'],
+   en:'DNS replies with the address 203.0.113.10. Now your Mac knows which computer to go to.',
+   gu:'DNS જવાબ આપે: 203.0.113.10. હવે Mac ને ખબર છે કે કયા computer પર જવું.'},
+  {t:'Knock on door 8081',g:'દરવાજા 8081 પર ટકોરા',u:'port',on:{door:'hl'},e:[['you','door',':8081']],
+   en:'Your Mac connects to 203.0.113.10 on port 8081. Something is LISTENING on that door (0.0.0.0:8081), so the connection opens. That’s the line lsof and docker ps showed you.',
+   gu:'Mac 203.0.113.10 ના port 8081 પર જોડાય. એ દરવાજે કોઈ LISTEN કરે છે (0.0.0.0:8081), એટલે connection ખૂલે. lsof અને docker ps માં આ જ લાઇન હતી.'},
+  {t:'Docker passes it inside',g:'Docker અંદર મોકલે',u:'port',on:{dock:'hl',ngx:'hl'},e:[['door','dock',''],['dock','ngx','→ :80']],
+   en:'That door belongs to Docker. Because of -p 8081:80, Docker forwards outside door 8081 to inside door 80 of the nginx container. outside:inside.',
+   gu:'આ દરવાજો Docker નો છે. -p 8081:80 ના કારણે Docker બહારના 8081 ને container ના અંદરના 80 પર મોકલે. બહાર:અંદર.'},
+  {t:'nginx finds the page',g:'nginx page શોધે',u:'path',on:{ngx:'hl'},tag:{ngx:['index.html ✓','ok']},
+   en:'nginx reads the path (/) and finds index.html on its disk. Nothing is wrong anywhere.',
+   gu:'nginx path (/) વાંચે અને disk પર index.html શોધે. ક્યાંય ભૂલ નથી.'},
+  {t:'Reply: 200 OK',g:'જવાબ: 200 OK',u:'all',on:{you:'hl'},e:[['ngx','you','200 OK','back']],term:['HTTP/1.1 200 OK','Server: nginx','Content-Type: text/html'],st:['200','ok'],
+   en:'The reply travels back the same way. Its first line is the status code: 200 means success.',
+   gu:'જવાબ એ જ રસ્તે પાછો આવે. પહેલી લાઇન status code છે: 200 એટલે સફળ.'}]},
+ {id:'r301',lab:'301 Redirect',cls:'warn',url:['http://','myshop.com',':8081','/old-page'],srv:'Server · 203.0.113.10',bind:'0.0.0.0:8081',steps:[
+  {t:'Same journey',g:'એ જ રસ્તો',u:'all',on:{ngx:'hl'},e:[['you','door',':8081'],['door','dock',''],['dock','ngx','→ :80']],term:['$ curl -I http://myshop.com:8081/old-page'],
+   en:'DNS gives the IP (cached from last time, so it’s instant) and Docker passes the request to nginx, exactly like before.',
+   gu:'DNS IP આપે (ગયા વખતનું cache, તરત), અને Docker request ને nginx સુધી પહોંચાડે, પહેલાંની જેમ.'},
+  {t:'The page has moved',g:'Page ખસી ગયું છે',u:'path',on:{ngx:'hl'},tag:{ngx:['rule: moved','warn']},
+   en:'nginx has a rule: /old-page has moved for good to /new-page. So it doesn’t send a page, it sends directions.',
+   gu:'nginx પાસે નિયમ છે: /old-page કાયમ માટે /new-page પર ખસ્યું. એટલે page નહીં, રસ્તો બતાવે.'},
+  {t:'Reply: 301 + Location',g:'જવાબ: 301 + Location',u:'all',on:{you:'hl'},e:[['ngx','you','301','back']],term:['HTTP/1.1 301 Moved Permanently','Location: http://myshop.com:8081/new-page'],st:['301','warn'],
+   en:'3xx means “go somewhere else”, and Location says where. A browser follows it by itself; curl only follows it if you add -L. Just like http://github.com today.',
+   gu:'3xx = “બીજે જાઓ”, Location = ક્યાં. Browser જાતે જાય; curl ફક્ત -L ઉમેરો ત્યારે. આજે http://github.com માં આ જ જોયું.'}]},
+ {id:'n404',lab:'404 Not found',cls:'bad',url:['http://','myshop.com',':8081','/janvi-not-here'],srv:'Server · 203.0.113.10',bind:'0.0.0.0:8081',steps:[
+  {t:'Same journey',g:'એ જ રસ્તો',u:'all',on:{ngx:'hl'},e:[['you','door',':8081'],['door','dock',''],['dock','ngx','→ :80']],term:['$ curl -I http://myshop.com:8081/janvi-not-here'],
+   en:'DNS, the door and Docker all work. The request reaches nginx.',gu:'DNS, દરવાજો અને Docker બધું ચાલે. Request nginx સુધી પહોંચે.'},
+  {t:'nginx looks for the file',g:'nginx file શોધે',u:'path',on:{ngx:'hl'},tag:{ngx:['no such file','bad']},
+   en:'nginx looks on its disk for /janvi-not-here. It isn’t there.',gu:'nginx disk પર /janvi-not-here શોધે. એ નથી.'},
+  {t:'Reply: 404',g:'જવાબ: 404',u:'path',on:{you:'hl'},e:[['ngx','you','404','back']],term:['HTTP/1.1 404 Not Found','Server: nginx'],st:['404','bad'],
+   en:'The server is healthy and it answered. The problem is the request: that page doesn’t exist. 4xx = check the URL you asked for.',
+   gu:'Server સારું છે અને જવાબ આપ્યો. ભૂલ request માં છે: એ page નથી. 4xx = તમારું URL તપાસો.'}]},
+ {id:'b502',lab:'502 Bad Gateway',cls:'bad',url:['http://','myshop.com',':8081','/api/courses'],srv:'Server · 203.0.113.10',bind:'0.0.0.0:8081',steps:[
+  {t:'Same journey',g:'એ જ રસ્તો',u:'all',on:{ngx:'hl'},e:[['you','door',':8081'],['door','dock',''],['dock','ngx','→ :80']],term:['$ curl -I http://myshop.com:8081/api/courses'],
+   en:'The request reaches nginx as usual.',gu:'Request હંમેશની જેમ nginx સુધી પહોંચે.'},
+  {t:'nginx asks the app',g:'nginx app ને પૂછે',u:'path',on:{ngx:'hl',app:'hl'},e:[['ngx','app',':5000']],
+   en:'/api paths aren’t files. nginx is a middleman (a gateway): it forwards them to the app container on port 5000.',
+   gu:'/api વાળા path file નથી. nginx વચેટિયો (gateway) છે: એ app container ના port 5000 પર આગળ મોકલે.'},
+  {t:'The app is down',g:'App બંધ છે',u:'path',on:{app:'bad'},e:[['ngx','app','no answer','bad']],tag:{app:['Exited (1)','bad']},
+   en:'Nobody answers on port 5000: the app container crashed or was stopped.',gu:'Port 5000 પર કોઈ જવાબ નથી: app container crash થયું કે બંધ છે.'},
+  {t:'Reply: 502',g:'જવાબ: 502',u:'all',on:{you:'hl',app:'bad'},e:[['ngx','you','502','back']],term:['HTTP/1.1 502 Bad Gateway','Server: nginx','','# fix it:','$ docker ps -a','$ docker logs app','$ docker start app'],st:['502','bad'],
+   en:'nginx itself is fine, so it does reply, but with 502: “the app behind me failed”. Reception is open, the doctor is missing. Check docker ps -a, then docker logs app.',
+   gu:'nginx ઠીક છે એટલે જવાબ આપે, પણ 502: “મારી પાછળની app નિષ્ફળ”. Reception ખુલ્લું, ડૉક્ટર ગેરહાજર. docker ps -a, પછી docker logs app.'}]},
+ {id:'c7',lab:'curl: (7)',cls:'bad',url:['http://','myshop.com',':8081','/'],srv:'Server · 203.0.113.10',bind:'nothing',steps:[
+  {t:'The container is stopped',g:'Container બંધ છે',u:'port',on:{door:'bad',dock:'off',ngx:'off',app:'off'},tag:{door:['nothing LISTENING','bad']},term:['$ docker stop web'],
+   en:'Someone ran docker stop web. Now nothing is LISTENING on port 8081.',gu:'કોઈએ docker stop web ચલાવ્યું. હવે port 8081 પર કોઈ LISTEN નથી કરતું.'},
+  {t:'DNS still works',g:'DNS હજી ચાલે',u:'host',on:{dns:'hl',door:'bad',dock:'off',ngx:'off',app:'off'},e:[['you','dns','myshop.com ?'],['dns','you','203.0.113.10']],term:['$ curl -I http://myshop.com:8081/'],
+   en:'DNS still gives the IP, and the machine is switched on, so ping works too. The problem is further in.',gu:'DNS હજી IP આપે, machine ચાલુ છે એટલે ping પણ ચાલે. તકલીફ અંદર છે.'},
+  {t:'Knock: refused',g:'ટકોરા: ના',u:'port',on:{you:'hl',door:'bad',dock:'off',ngx:'off',app:'off'},e:[['you','door','refused','bad']],term:['curl: (7) Failed to connect to myshop.com port 8081: Couldn\'t connect to server'],st:['(7)','bad'],
+   en:'The knock is refused straight away. No program answered, so there is no status code at all. (7) is curl’s own error, not the server’s.',
+   gu:'ટકોરા તરત નકારાય. કોઈ program એ જવાબ ન આપ્યો, એટલે status code જ નથી. (7) curl ની પોતાની error છે, server ની નહીં.'},
+  {t:'How to fix it',g:'ઉકેલ',u:'port',on:{door:'bad',dock:'off',ngx:'off',app:'off'},term:['','$ docker ps','$ lsof -iTCP:8081 -sTCP:LISTEN -P','$ docker start web'],st:['(7)','bad'],
+   en:'curl (7) means: check the service and the port. Is it running (docker ps)? Is anyone on that door (lsof)? Then start it again.',
+   gu:'curl (7) = service અને port તપાસો. ચાલે છે? (docker ps) દરવાજે કોઈ છે? (lsof) પછી ફરી start કરો.'}]},
+ {id:'c6',lab:'curl: (6) DNS',cls:'bad',url:['http://','myshp.com',':8081','/'],srv:'Server · 203.0.113.10',bind:'0.0.0.0:8081',steps:[
+  {t:'A typo in the name',g:'નામમાં typo',u:'host',on:{you:'hl'},term:['$ curl -I http://myshp.com:8081/'],
+   en:'You typed myshp.com, with a letter missing.',gu:'તમે myshp.com લખ્યું, એક અક્ષર ખૂટે છે.'},
+  {t:'DNS has no answer',g:'DNS પાસે જવાબ નથી',u:'host',on:{dns:'bad',door:'off',dock:'off',ngx:'off',app:'off'},e:[['you','dns','myshp.com ?'],['dns','you','not found','bad']],
+   en:'DNS has no address for that name (NXDOMAIN). The request never leaves your Mac: the server is never even contacted.',
+   gu:'DNS પાસે એ નામનું IP નથી (NXDOMAIN). Request Mac ની બહાર જ નથી જતી: server સુધી પહોંચતી જ નથી.'},
+  {t:'curl: (6)',g:'curl: (6)',u:'host',on:{you:'hl',dns:'bad',door:'off',dock:'off',ngx:'off',app:'off'},term:['curl: (6) Could not resolve host: myshp.com','','$ nslookup myshp.com',"** server can't find myshp.com: NXDOMAIN"],st:['(6)','bad'],
+   en:'(6) means DNS failed. Check the spelling first, then confirm with nslookup. Bottom step of the ladder.',
+   gu:'(6) = DNS નિષ્ફળ. પહેલાં spelling, પછી nslookup. સીડીનું પહેલું પગથિયું.'}]},
+ {id:'bind',lab:'0.0.0.0 vs 127.0.0.1',cls:'warn',url:['http://','192.168.1.142',':8081','/'],srv:'Your Mac · 192.168.1.142',bind:'0.0.0.0:8081',phone:1,steps:[
+  {t:'Your phone on the same Wi-Fi',g:'એ જ Wi-Fi પર phone',u:'host',on:{phone:'hl',dns:'off'},term:['$ ipconfig getifaddr en0','192.168.1.142'],
+   en:'This time the server is your own Mac, and your phone visits it using the Wi-Fi IP 192.168.1.142. No DNS needed: you typed the number.',
+   gu:'આ વખતે server તમારું પોતાનું Mac છે, અને phone Wi-Fi IP 192.168.1.142 થી આવે. DNS ની જરૂર નથી: નંબર જાતે લખ્યો.'},
+  {t:'web listens on 0.0.0.0',g:'web 0.0.0.0 પર LISTEN',u:'port',on:{phone:'hl',door:'hl',dock:'hl',ngx:'hl',dns:'off'},e:[['phone','door',':8081'],['door','dock',''],['dock','ngx','→ :80']],term:['$ curl -I http://192.168.1.142:8081'],
+   en:'web was started with -p 8081:80, which listens on 0.0.0.0: every network. So the phone’s knock is accepted.',
+   gu:'web ને -p 8081:80 થી ચલાવ્યું, જે 0.0.0.0 પર LISTEN કરે: બધાં network. એટલે phone ના ટકોરા સ્વીકારાય.'},
+  {t:'200 OK on the phone',g:'Phone પર 200 OK',u:'all',on:{phone:'hl',dns:'off'},e:[['ngx','phone','200 OK','back']],term:['HTTP/1.1 200 OK'],st:['200','ok'],
+   en:'“Welcome to nginx!” opens on the phone.',gu:'Phone પર “Welcome to nginx!” ખૂલે.'},
+  {t:'web2 listens on 127.0.0.1',g:'web2 127.0.0.1 પર LISTEN',u:'port',port:':8082',bind:'127.0.0.1:8082',on:{door:'hl',dns:'off'},tag:{door:['loopback only','warn']},term:['','$ docker run -d --name web2 -p 127.0.0.1:8082:80 nginx'],
+   en:'web2 was started with -p 127.0.0.1:8082:80. It only listens on loopback: the Mac talking to itself.',
+   gu:'web2 ને -p 127.0.0.1:8082:80 થી ચલાવ્યું. એ ફક્ત loopback પર LISTEN કરે: Mac પોતાની સાથે.'},
+  {t:'The phone is refused',g:'Phone ને ના',u:'port',port:':8082',bind:'127.0.0.1:8082',on:{phone:'hl',door:'bad',dns:'off'},e:[['phone','door','refused','bad']],term:['$ curl -I http://192.168.1.142:8082',"curl: (7) Couldn't connect to server"],st:['(7)','bad'],
+   en:'Only the Mac itself can open localhost:8082. On a cloud server, use 127.0.0.1 for databases and admin tools so the internet can’t reach them.',
+   gu:'ફક્ત Mac પોતે localhost:8082 ખોલી શકે. Cloud server પર database અને admin tools માટે 127.0.0.1 વાપરો, જેથી internet પહોંચી ન શકે.'}]}];
+let sc=0,k=0,both=true,timer=null,built=false;
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const el=document.getElementById('netx');if(built&&el&&!el.hidden){const o=L;setLay();if(o!==L)draw()}},150)});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $n=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{both=localStorage.getItem('dvl-netx-lang')!=='en'}catch(err){}
+function edgePt(n,tx,ty){const dx=tx-n.x,dy=ty-n.y,hw=n.w/2+4,hh=n.h/2+4;const s=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9);return[n.x+dx*s,n.y+dy*s]}
+function pathFor(a,b,back){const A=N[a],B=N[b];
+ if(back)return L.back(A,B,b);
+ let [x1,y1]=edgePt(A,B.x,B.y),[x2,y2]=edgePt(B,A.x,A.y);
+ const rev=(a==='dns'&&b==='you');const ln=Math.hypot(x2-x1,y2-y1)||1,o=rev?-9:(a==='you'&&b==='dns'?9:0);
+ const ox=-(y2-y1)/ln*o,oy=(x2-x1)/ln*o;x1+=ox;y1+=oy;x2+=ox;y2+=oy;
+ return{d:`M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`,mx:(x1+x2)/2,my:(y1+y2)/2}}
+function draw(say){setLay();const s=S[sc],p=s.steps[k];const bind=p.bind||s.bind;$n('nxsvg').setAttribute('viewBox',L.vb);const tall=L===LAY.tall;
+ let h=`<defs><marker id="nxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nxah"/></marker><marker id="nxb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nxbh"/></marker></defs>`;
+ const [sx,sy,sw,sh]=L.srv,[dx,dy,dw,dh]=L.dk;
+ h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="16" class="nxsrv"/><text x="${L.srvT[0]}" y="${L.srvT[1]}" class="nxsl">${esc(s.srv)}</text><text x="${L.srvT[0]}" y="${L.srvT[1]+18}" class="nxss">everything in here is “behind the server”</text>`;
+ h+=`<rect x="${dx}" y="${dy}" width="${dw}" height="${dh}" rx="12" class="nxdk"/><text x="${L.dkT[0]}" y="${L.dkT[1]}" class="nxss">Docker containers</text>`;
+ const st=p.on||{};
+ for(const id in N){if(id==='phone'&&!s.phone)continue;const n=N[id],state=st[id]||'';
+  let sub=n.s;if(id==='door')sub=bind;if(id==='dock')sub='-p '+(p.port||s.url[2]).slice(1)+':80';
+  const t=id==='door'?'Door '+(p.port||s.url[2]):n.t;
+  h+=`<g class="nxn nx-${n.c} ${state}" transform="translate(${n.x-n.w/2} ${n.y-n.h/2})"><rect width="${n.w}" height="${n.h}" rx="${n.door?6:12}" class="${n.box?'nxbox':''}"/>`;
+  if(n.door)h+=`<circle cx="${n.w-10}" cy="${n.h/2+30}" r="4" class="nxknob"/>`;
+  h+=`<text x="${n.w/2}" y="${n.h/2-4}" class="nxt">${esc(t)}</text><text x="${n.w/2}" y="${n.h/2+15}" class="nxs">${esc(sub)}</text></g>`;
+  if(p.tag&&p.tag[id]){const [tx,tc]=p.tag[id];h+=`<g class="nxtag ${tc}" transform="translate(${n.x} ${n.y-n.h/2-14})"><rect x="${-tx.length*3.9-10}" y="-13" width="${tx.length*7.8+20}" height="24" rx="12"/><text y="4">${esc(tx)}</text></g>`}}
+ (p.e||[]).forEach((e,i)=>{const [a,b,lab,kind]=e;const back=kind==='back',bad=kind==='bad';const P=pathFor(a,b,back);const cls=bad?'bad':(back?'back':'');
+  h+=`<path id="nxp${i}" d="${P.d}" class="nxe ${cls}" marker-end="url(#${bad?'nxb':'nxa'})"/>`;
+  if(!RM)h+=`<circle r="7" class="nxpk ${cls}"><animateMotion dur="${back?2.2:1.3}s" repeatCount="indefinite" ${bad?'keyPoints="0;0.85;0.85" keyTimes="0;0.6;1" calcMode="linear"':''}><mpath href="#nxp${i}"/></animateMotion></circle>`;
+  if(lab)h+=`<text x="${P.mx}" y="${P.my-10}" class="nxel ${cls}">${esc(lab)}</text>`});
+ $n('nxsvg').innerHTML=h;
+ const parts=['scheme','host','port','path'],url=s.url.slice();if(p.port)url[2]=p.port;
+ $n('nxurl').innerHTML=url.map((x,i)=>`<span class="nxu nxu-${parts[i]} ${p.u==='all'||p.u===parts[i]?'on':''}"><b>${esc(x)}</b><small>${['language','name → DNS','door (port)','page → nginx'][i]}</small></span>`).join('');
+ $n('nxh').textContent=`${k+1}. ${p.t}`;$n('nxhg').textContent=p.g;$n('nxhg').hidden=!both;
+ $n('nxen').textContent=p.en;$n('nxgu').textContent=p.gu;$n('nxgu').hidden=!both;
+ const lines=[];for(let j=0;j<=k;j++)(s.steps[j].term||[]).forEach(l=>lines.push(l));
+ $n('nxterm').innerHTML=lines.map(l=>`<div class="${/^\$/.test(l)?'c':/^#/.test(l)?'m':/^curl: \(|Bad|Not Found|can't/.test(l)?'x':/^HTTP/.test(l)?'h':''}">${esc(l)||'&nbsp;'}</div>`).join('')||'<div class="m"># nothing yet</div>';
+ const sb=$n('nxstat');const fin=p.st||null;sb.className='nxstat '+(fin?fin[1]:'');sb.textContent=fin?fin[0]:'…';
+ $n('nxdots').innerHTML=s.steps.map((x,j)=>`<button type="button" data-j="${j}" aria-label="Step ${j+1}: ${esc(x.t)}" aria-current="${j===k}">${j+1}</button>`).join('');
+ $n('nxprev').disabled=k===0&&sc===0;$n('nxnext').textContent=k<s.steps.length-1?'Next →':(sc<S.length-1?'Next scenario →':'Start again');
+ [...$n('nxsc').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===sc)));
+ $n('nxlang').textContent=both?'Showing: ગુજરાતી + English':'Showing: English only';
+ if(say&&typeof audioOn!=='undefined'&&audioOn&&typeof speak==='function')speak(p.t+'. '+p.en)}
+function next(){const s=S[sc];if(k<s.steps.length-1)k++;else{sc=(sc+1)%S.length;k=0}draw(1)}
+function prev(){if(k>0)k--;else if(sc>0){sc--;k=S[sc].steps.length-1}draw(1)}
+function stopPlay(){if(timer){clearInterval(timer);timer=null}const b=$n('nxplay');if(b)b.textContent='Play'}
+function build(){if(built)return;built=true;
+ $n('nxsc').innerHTML=S.map((s,j)=>`<button type="button" class="nxchip ${s.cls}" data-s="${j}" aria-pressed="false">${esc(s.lab)}</button>`).join('');
+ $n('nxsc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;stopPlay();sc=+b.dataset.s;k=0;draw(1)});
+ $n('nxdots').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;stopPlay();k=+b.dataset.j;draw(1)});
+ $n('nxnext').addEventListener('click',()=>{stopPlay();next()});$n('nxprev').addEventListener('click',()=>{stopPlay();prev()});
+ $n('nxplay').addEventListener('click',()=>{if(timer){stopPlay();return}$n('nxplay').textContent='Pause';timer=setInterval(()=>{const s=S[sc];if(k>=s.steps.length-1){stopPlay();return}k++;draw(1)},4200)});
+ $n('nxlang').addEventListener('click',()=>{both=!both;try{localStorage.setItem('dvl-netx-lang',both?'both':'en')}catch(err){}draw()});
+ $n('nxfix').innerHTML=`<thead><tr>${FIX[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${FIX.slice(1).map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`).join('')}</tbody>`;
+ $n('nxtoday').innerHTML=`<thead><tr><th>Command</th><th>What it does</th><th>What the output meant</th><th>ગુજરાતીમાં</th></tr></thead><tbody>${TODAY.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody>`;
+ $n('nxmist').innerHTML=MIST.map(m=>`<li><code>${esc(m[0])}</code><span>${esc(m[1])}</span></li>`).join('');
+ draw()}
+return{show(on){const el=$n('netx');if(!el)return;el.hidden=!on;if(on)build();else stopPlay()},stop:stopPlay}})();
+
+const SDX=(()=>{
+const LAY={
+ wide:{vb:'0 0 1000 400',net:[318,30,664,350],netT:[336,56],
+  n:{you:[110,200,150,74],lb:[470,200,170,96],app1:[830,110,150,80],app2:[830,290,150,80]}},
+ tall:{vb:'0 0 420 800',net:[16,200,388,584],netT:[32,226],
+  n:{you:[210,70,180,66],lb:[210,340,190,96],app1:[112,620,160,80],app2:[308,620,160,80]}}};
+const META={you:['Your Mac','curl localhost:8090','o'],lb:['lb (nginx)','8090 → 80','y'],app1:['app1','whoami :80 · 58da…','g'],app2:['app2','whoami :80 · b299…','p']};
+const S=[
+ {id:'rr',lab:'Round robin',cls:'ok',steps:[
+  {t:'Ask the load balancer',g:'Load balancer ને પૂછો',on:{you:'hl',lb:'hl'},e:[['you','lb',':8090']],term:['$ curl -s localhost:8090 | grep Hostname'],tally:[0,0],
+   en:'Only lb has a door on your Mac (-p 8090:80). app1 and app2 have no -p, so they stay hidden inside the private shop network.',
+   gu:'ફક્ત lb નો દરવાજો Mac પર છે (-p 8090:80). app1 અને app2 ને -p નથી, એટલે એ ખાનગી shop network ની અંદર છુપાયેલાં રહે.'},
+  {t:'Request 1 → app1',g:'Request 1 → app1',on:{lb:'hl',app1:'hl'},e:[['lb','app1','app1:80'],['lb','you','reply','back']],term:['Hostname: 58da9a806ec2   ← app1'],tally:[1,0],
+   en:'lb finds app1 by its name: Docker’s built-in DNS turns “app1” into the container’s IP.',
+   gu:'lb app1 ને નામથી શોધે: Docker નું અંદરનું DNS “app1” ને container ના IP માં ફેરવે.'},
+  {t:'Request 2 → app2',g:'Request 2 → app2',on:{lb:'hl',app2:'hl'},e:[['lb','app2','app2:80'],['lb','you','reply','back']],term:['Hostname: b299630155d2   ← app2'],tally:[1,1],
+   en:'Next turn goes to the next server. Like dealing cards: one each, in turn.',gu:'આગલો વારો આગલા server નો. પત્તાં વહેંચીએ તેમ: વારાફરતી એક-એક.'},
+  {t:'Request 3 → app1 again',g:'Request 3 → ફરી app1',on:{lb:'hl',app1:'hl'},e:[['lb','app1','app1:80'],['lb','you','reply','back']],term:['Hostname: 58da9a806ec2   ← app1'],tally:[2,1],
+   en:'Back to the start of the list. This pattern is called round robin, nginx’s default.',gu:'પાછા યાદીની શરૂઆતમાં. આને round robin કહેવાય, nginx નો default.'},
+  {t:'30 requests: 15 / 15',g:'30 requests: 15 / 15',on:{app1:'hl',app2:'hl'},e:[['lb','app1',''],['lb','app2','']],term:['','$ for i in $(seq 1 30); do curl -s localhost:8090 | grep Hostname; done | sort | uniq -c','  15 Hostname: 58da9a806ec2','  15 Hostname: b299630155d2'],tally:[15,15],st:['15 / 15','ok'],
+   en:'An even split. sort groups the same lines together and uniq -c counts them: count first, then the line.',
+   gu:'બરાબર અડધું. sort સરખી લાઇનો ભેગી કરે, uniq -c ગણે: પહેલાં ગણતરી, પછી લાઇન.'}]},
+ {id:'zone',lab:'Without zone: 17 / 13',cls:'warn',steps:[
+  {t:'nginx has 10 workers',g:'nginx પાસે 10 workers',on:{lb:'hl'},tag:{lb:['10 workers 👷','warn']},term:['$ docker exec lb nproc','10'],tally:[0,0],
+   en:'nginx runs one worker per CPU. Your Docker has 10 CPUs, so 10 workers. Without zone, each worker keeps its own count.',
+   gu:'nginx દરેક CPU દીઠ એક worker ચલાવે. Docker પાસે 10 CPU, એટલે 10 workers. zone વગર દરેક worker પોતાની અલગ ગણતરી રાખે.'},
+  {t:'6 requests, all app1!',g:'6 requests, બધા app1!',on:{lb:'hl',app1:'hl',app2:'off'},e:[['lb','app1','app1 ×6']],tag:{lb:['each new worker → app1','warn']},term:['$ for i in 1 2 3 4 5 6; do curl -s localhost:8090 | grep Hostname; done','Hostname: 58da9a806ec2','Hostname: 58da9a806ec2','Hostname: 58da9a806ec2','… (6 times)'],tally:[6,0],
+   en:'Every curl is a new connection, often picked up by a fresh worker, and each fresh worker’s first turn is app1. Expected ≠ result → investigate.',
+   gu:'દરેક curl = નવું connection, ઘણી વાર નવો worker લે, અને દરેક નવા worker નો પહેલો વારો app1. અપેક્ષા ≠ પરિણામ → તપાસો.'},
+  {t:'30 requests: 17 / 13',g:'30 requests: 17 / 13',on:{app1:'hl',app2:'hl'},e:[['lb','app1','17'],['lb','app2','13']],term:['','  17 Hostname: 58da9a806ec2','  13 Hostname: b299630155d2'],tally:[17,13],st:['17 / 13','warn'],
+   en:'Once warmed up, each worker alternates, but app1 got extra requests at the start.',gu:'ગરમ થયા પછી દરેક worker વારાફરતી આપે, પણ શરૂઆતમાં app1 ને વધારાના મળ્યા.'},
+  {t:'Fix: zone shop 64k;',g:'ઉકેલ: zone shop 64k;',on:{lb:'hl',app1:'hl',app2:'hl'},e:[['lb','app1','15'],['lb','app2','15']],tag:{lb:['shared notebook 📒','ok']},term:['','upstream shop {','    zone shop 64k;','    server app1:80;','    server app2:80;','}','$ docker exec lb nginx -t','$ docker exec lb nginx -s reload','  15 Hostname: 58da9a806ec2','  15 Hostname: b299630155d2'],tally:[15,15],st:['15 / 15','ok'],
+   en:'zone gives all workers one shared memory area, so they share one count. Even after a reload with fresh workers, the split is 15 / 15.',
+   gu:'zone બધા workers ને એક shared memory આપે, એટલે ગણતરી એક જ. Reload પછી નવા workers હોય તો પણ 15 / 15.'}]},
+ {id:'fail',lab:'app2 down → still 200',cls:'ok',steps:[
+  {t:'app2 crashes',g:'app2 બંધ પડે',on:{app2:'bad'},tag:{app2:['Exited (2)','bad']},term:['$ docker stop app2','app2'],tally:[0,0],
+   en:'docker stop is a realistic rehearsal of a crash: nginx can’t tell “stopped on purpose” from “crashed”. It only sees “no answer”.',
+   gu:'docker stop = crash નું સાચું નાટક: nginx ને ખબર નથી પડતી કે જાણીજોઈને બંધ કે crash. એ ફક્ત “જવાબ નથી” જુએ.'},
+  {t:'lb tries app2: refused',g:'lb app2 ને પૂછે: ના',on:{lb:'hl',app2:'bad'},e:[['lb','app2','refused','bad']],tally:[0,0],
+   en:'It’s app2’s turn. lb knocks, and nobody is behind the door.',gu:'app2 નો વારો. lb ટકોરા મારે, દરવાજા પાછળ કોઈ નથી.'},
+  {t:'lb retries on app1',g:'lb app1 પર ફરી પ્રયત્ન',on:{lb:'hl',app1:'hl',app2:'bad'},e:[['lb','app2','refused','bad'],['lb','app1','retry ✓']],tag:{app2:['unwell for 10 s 🤒','warn']},tally:[1,0],
+   en:'nginx immediately passes the same request to the next server, and marks app2 as unavailable for about 10 seconds.',
+   gu:'nginx એ જ request તરત આગલા server ને આપે, અને app2 ને લગભગ 10 સેકન્ડ “બીમાર” ગણે.'},
+  {t:'Customer gets 200',g:'ગ્રાહકને 200',on:{you:'hl',app1:'hl',app2:'bad'},e:[['lb','app1',''],['lb','you','200 OK','back']],term:['','$ for i in $(seq 1 30); do curl -s -o /dev/null -w "%{http_code}\\n" localhost:8090; done | sort | uniq -c','  30 200'],tally:[30,0],st:['30 × 200','ok'],
+   en:'The customer never notices. That’s high availability: you removed the single point of failure. Vertical scaling (a bigger server) can’t do this, because it’s still one server.',
+   gu:'ગ્રાહકને ખબર પણ ન પડે. આ high availability: તમે SPOF હટાવ્યો. Vertical scaling (મોટું server) આ ન કરી શકે, કારણ કે એ પણ એક જ server છે.'}]},
+ {id:'b502',lab:'502: both down',cls:'bad',steps:[
+  {t:'app1 crashes too',g:'app1 પણ બંધ',on:{app1:'bad',app2:'bad'},tag:{app1:['Exited (2)','bad'],app2:['Exited (2)','bad']},term:['$ docker stop app1'],tally:[0,0],
+   en:'Now nobody is left behind the load balancer.',gu:'હવે load balancer પાછળ કોઈ બચ્યું નથી.'},
+  {t:'No live upstreams',g:'કોઈ જીવતું upstream નથી',on:{lb:'bad',app1:'bad',app2:'bad'},e:[['lb','app1','✗','bad'],['lb','app2','✗','bad']],tag:{lb:['no live upstreams','bad']},tally:[0,0],
+   en:'lb itself is running fine, but its whole team is down.',gu:'lb પોતે બરાબર ચાલે છે, પણ એની આખી team બંધ છે.'},
+  {t:'Reply: 502 Bad Gateway',g:'જવાબ: 502 Bad Gateway',on:{you:'hl',lb:'bad',app1:'bad',app2:'bad'},e:[['lb','you','502','back']],term:['','$ for i in $(seq 1 30); do curl -s -o /dev/null -w "%{http_code}\\n" localhost:8090; done | sort | uniq -c','  30 502'],tally:[0,0],st:['502','bad'],
+   en:'Reception is open, the doctor is missing: 502 means the server behind the gateway failed.',gu:'Reception ખુલ્લું, ડૉક્ટર ગેરહાજર: 502 = gateway પાછળનું server નિષ્ફળ.'},
+  {t:'Find the cause',g:'કારણ શોધો',on:{lb:'bad',app1:'bad',app2:'bad'},term:['','$ docker logs lb --tail 3','192.168.65.1 - - "GET / HTTP/1.1" 502 158 "curl/8.7.1"','[error] no live upstreams while connecting to upstream','$ docker ps -a --filter network=shop','lb    Up 37 minutes','app2  Exited (2) 12 minutes ago','app1  Exited (2) 6 minutes ago'],tally:[0,0],st:['502','bad'],
+   en:'Step 1: docker logs (what did lb see?). Step 2: docker ps -a (who is down?). The STATUS column is the container’s state (Up / Exited), not an HTTP code.',
+   gu:'પગલું 1: docker logs (lb એ શું જોયું?). પગલું 2: docker ps -a (કોણ બંધ?). STATUS column = container ની હાલત (Up / Exited), HTTP code નહીં.'},
+  {t:'Fix: start them',g:'ઉકેલ: start કરો',on:{lb:'hl',app1:'hl',app2:'hl'},e:[['lb','app1',''],['lb','app2',''],['lb','you','200 OK','back']],term:['','$ docker start app1 app2','  10 200'],tally:[5,5],st:['10 × 200','ok'],
+   en:'Both are back and the shop is open again.',gu:'બન્ને પાછા, shop ફરી ખુલ્લી.'}]},
+ {id:'cfg',lab:'Broken config: nginx -t',cls:'bad',steps:[
+  {t:'You change the config',g:'તમે config બદલો',on:{lb:'hl'},tag:{lb:['new config?','warn']},term:['$ cat > nginx.conf <<\'EOF\'','  …','EOF'],tally:[0,0],
+   en:'A heredoc writes everything up to EOF into the file. Pasting many commands at once can run the next one before the file has fully reached the container.',
+   gu:'Heredoc EOF સુધીનું બધું file માં લખે. ઘણા commands એકસાથે paste કરો તો file container સુધી પૂરી પહોંચે એ પહેલાં આગલો command ચાલી શકે.'},
+  {t:'Test first: nginx -t',g:'પહેલાં test: nginx -t',on:{lb:'bad'},tag:{lb:['test failed','bad']},term:['$ docker exec lb nginx -t','[emerg] unexpected end of file, expecting ";" or "}" … default.conf:9','nginx: configuration file … test failed'],tally:[0,0],st:['test failed','bad'],
+   en:'[emerg] is the most serious level. “Expecting } at line 9” means nginx saw a file that ended too early.',
+   gu:'[emerg] = સૌથી ગંભીર સ્તર. “લાઇન 9 પર } જોઈએ” = nginx ને file વહેલી પૂરી થતી દેખાઈ.'},
+  {t:'Old config keeps running',g:'જૂનું config ચાલુ રહે',on:{you:'hl',lb:'hl',app1:'hl',app2:'hl'},e:[['you','lb',':8090'],['lb','app1',''],['lb','app2','']],tag:{lb:['still the old config','warn']},term:['$ docker exec lb nginx -s reload','[emerg] unexpected end of file …','  15 Hostname: 58da…   ← looks fine, but zone isn’t in!'],tally:[15,15],st:['misleading','warn'],
+   en:'A failed reload is refused, so the site stays up on the old config. Good, but the 15 / 15 was misleading: always read the errors before trusting a result.',
+   gu:'નિષ્ફળ reload નકારાય, એટલે site જૂના config થી ચાલુ રહે. સારું, પણ 15 / 15 છેતરામણું હતું: પરિણામ માનતા પહેલાં errors વાંચો.'},
+  {t:'Check → test → reload',g:'તપાસો → test → reload',on:{lb:'hl'},tag:{lb:['zone shop 64k ✓','ok']},term:['','$ cat -n nginx.conf                                  # 11 lines on the Mac','$ docker exec lb cat -n /etc/nginx/conf.d/default.conf  # 11 inside too','$ docker exec lb nginx -t','nginx: … syntax is ok','nginx: … test is successful','$ docker exec lb nginx -s reload','[notice] signal process started'],tally:[0,0],st:['ok','ok'],
+   en:'One at a time: check the file (Mac and container), nginx -t, and only reload when it says “successful”. [notice] is just information.',
+   gu:'એક પછી એક: file તપાસો (Mac અને container), nginx -t, અને “successful” આવે તો જ reload. [notice] = ફક્ત માહિતી.'}]},
+ {id:'ip',lab:'Hidden risk: new IP',cls:'warn',steps:[
+  {t:'nginx remembers the IPs',g:'nginx IP યાદ રાખે',on:{lb:'hl'},tag:{app1:['e.g. 172.18.0.2','ok'],app2:['e.g. 172.18.0.3','ok']},tally:[0,0],
+   en:'At start or reload, nginx asks Docker DNS once for the IPs of app1 and app2, then remembers them. (The IPs here are examples.)',
+   gu:'Start કે reload વખતે nginx Docker DNS ને એક વાર app1, app2 નાં IP પૂછે, પછી યાદ રાખે. (અહીં IP ઉદાહરણ છે.)'},
+  {t:'app2 comes back with a new IP',g:'app2 નવા IP સાથે પાછું',on:{app2:'hl'},tag:{app1:['e.g. 172.18.0.2','ok'],app2:['now 172.18.0.5 (new!)','warn']},term:['$ docker start app2'],tally:[0,0],
+   en:'A restarted container can get a different IP.',gu:'ફરી start થયેલા container ને અલગ IP મળી શકે.'},
+  {t:'nginx knocks on the old address',g:'nginx જૂના સરનામે ટકોરા',on:{lb:'hl',app2:'hl'},e:[['lb','app2','old IP ✗','bad']],tag:{app2:['now 172.18.0.5 (new!)','warn']},tally:[0,0],st:['risk','warn'],
+   en:'If every app moved, you would get 502 even though all apps are running. Last time you were lucky: same order, same IPs.',
+   gu:'બધી apps ખસે તો, બધી ચાલુ હોવા છતાં 502 આવે. ગઈ વખતે નસીબ સારું: એ જ ક્રમ, એ જ IP.'},
+  {t:'Fix: reload after restarts',g:'ઉકેલ: restart પછી reload',on:{lb:'hl',app1:'hl',app2:'hl'},e:[['lb','app1',''],['lb','app2','new IP ✓']],term:['$ docker exec lb nginx -t','$ docker exec lb nginx -s reload'],tally:[0,0],st:['ok','ok'],
+   en:'A reload makes nginx look the names up again. Kubernetes Services do this automatically: coming soon.',
+   gu:'Reload થી nginx નામ ફરી શોધે. Kubernetes Services આ આપોઆપ કરે: જલદી શીખીશું.'}]}];
+const TODAY=[
+ ['docker network create shop','Creates a private network for containers.','Long ID = created. Containers on it find each other by name (Docker DNS).','ખાનગી network. નામથી શોધે.'],
+ ['docker run -d --name app1 --network shop traefik/whoami','Starts a tiny web server that replies with its own name.','Pulled layers + Digest the first time. No -p → hidden from the Mac.','-p નથી = છુપું 🔒'],
+ ['docker ps','Running containers.','PORTS 80/tcp (no 0.0.0.0:…->) = a door inside the container, not connected to the Mac.','80/tcp = અંદરનો દરવાજો જ.'],
+ ['mkdir -p ~/lab/shop && cd ~/lab/shop','Make a folder and go into it.','&& = run the second part only if the first worked.','&& = પહેલું સફળ તો જ.'],
+ ['cat > nginx.conf <<\'EOF\' … EOF','A heredoc: write everything up to EOF into the file.','upstream = the team · server app1:80 = a member · listen 80 · proxy_pass http://shop = pass it on.','EOF સુધી file માં.'],
+ ['docker run -d --name lb --network shop -p 8090:80 -v "$PWD/nginx.conf":/etc/nginx/conf.d/default.conf:ro nginx','Starts the load balancer, with your config file attached.','-v = a volume (Mac file shown inside) · $PWD = current folder · :ro = read-only.','-v = file અંદર દેખાય.'],
+ ['for i in $(seq 1 30); do curl -s localhost:8090 | grep Hostname; done | sort | uniq -c','Ask 30 times, then count who answered.','17 / 13 before zone, 15 / 15 after. Count first, then the line.','30 વાર પૂછો, ગણો.'],
+ ['docker exec lb nproc','Number of CPUs inside lb.','10 → nginx runs 10 workers.','10 workers.'],
+ ['docker exec lb nginx -t','Test the config before using it.','syntax is ok + test is successful = safe. [emerg] … test failed = don’t reload.','reload પહેલાં test.'],
+ ['docker exec lb nginx -s reload','Use the new config without stopping the container.','[notice] signal process started = done (information only).','downtime વગર.'],
+ ['docker stop app2','Stop a container (a crash rehearsal).','Prints the name back = done.','crash નું નાટક.'],
+ ['curl -s -o /dev/null -w "%{http_code}\\n" localhost:8090','Print only the status code.','-o /dev/null = throw the page away · -w = write out.','ફક્ત status code.'],
+ ['docker logs lb --tail 3','The last 3 lines of lb’s log.','Access lines (who, when, what, 502, size, curl) + [error] no live upstreams.','lb ની ડાયરી.'],
+ ['docker ps -a --filter network=shop','All containers on shop, including stopped ones.','Exited (2) = stopped, with exit code 2.','બંધ પણ બતાવે.'],
+ ['docker start app1 app2','Start them again.','10 × 200 = fixed.','ફરી ચાલુ.'],
+ ['docker rm -f lb app1 app2 · docker network rm shop','Clean up.','-f = stop if running, then remove. Your config file stays.','સફાઈ.']];
+const MIST=[
+ ['Guessed “without -p they are open”','Without -p they’re protected: only containers on the same network can reach them.'],
+ ['for -i in 1 2 3 → zsh: parse error near `-i\'','A loop variable has no dash: for i in …'],
+ ['Pasted the heredoc + nginx -t + reload together → [emerg] at line 9','Run them one at a time: check the file, then nginx -t, then reload.'],
+ ['Trusted 15 / 15 while the output had [emerg] errors','Read the errors first. The reload had failed and the old config was still running.'],
+ ['Guessed “502” for a STATUS in docker ps','docker ps STATUS is the container’s state (Up / Exited), not an HTTP code.'],
+ ['“Vertical scaling fixes a SPOF”','A bigger server is still one server. Fix: horizontal scaling + load balancer + health checks.'],
+ ['Pasted a command twice on one line','Glance at the line after pasting, before pressing Enter.']];
+const SENT=[
+ 'Vertical scaling = a bigger server. Horizontal scaling = more servers. Only horizontal removes a single point of failure.',
+ 'One server is a single point of failure. I’d put two or more servers behind a load balancer with health checks, so if one fails, traffic goes to the others.',
+ 'If one backend fails, nginx retries the request on the next server and marks the failed one as unavailable for a short time, so users still get 200.',
+ '502 behind a load balancer: I check docker logs for “no live upstreams”, then docker ps -a to see which backends are down.',
+ 'I always run nginx -t before a reload, so a broken config is caught before it’s applied.'];
+let L=LAY.wide,N={},sc=0,k=0,both=true,timer=null,built=false;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $n=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{both=localStorage.getItem('dvl-netx-lang')!=='en'}catch(err){}
+function setLay(){const el=$n('sxsvg');const w=el&&el.parentElement.clientWidth||1000;L=w<640?LAY.tall:LAY.wide;N={};for(const id in META){const [x,y,ww,hh]=L.n[id],[t,s,c]=META[id];N[id]={x,y,w:ww,h:hh,t,s,c}}}
+function edgePt(n,tx,ty){const dx=tx-n.x,dy=ty-n.y,hw=n.w/2+4,hh=n.h/2+4;const s=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9);return[n.x+dx*s,n.y+dy*s]}
+function pathFor(a,b,back){const A=N[a],B=N[b];let [x1,y1]=edgePt(A,B.x,B.y),[x2,y2]=edgePt(B,A.x,A.y);
+ const ln=Math.hypot(x2-x1,y2-y1)||1,o=back?14:0,ox=-(y2-y1)/ln*o,oy=(x2-x1)/ln*o;x1+=ox;y1+=oy;x2+=ox;y2+=oy;
+ return{d:`M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`,mx:(x1+x2)/2,my:(y1+y2)/2}}
+function draw(say){setLay();const s=S[sc],p=s.steps[k];$n('sxsvg').setAttribute('viewBox',L.vb);
+ let h=`<defs><marker id="sxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nxah"/></marker><marker id="sxb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nxbh"/></marker><marker id="sxg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nxgh"/></marker></defs>`;
+ const [nx,ny,nw,nh]=L.net;
+ h+=`<rect x="${nx}" y="${ny}" width="${nw}" height="${nh}" rx="16" class="nxdk"/><text x="${L.netT[0]}" y="${L.netT[1]}" class="nxsl">Docker network: shop</text><text x="${L.netT[0]}" y="${L.netT[1]+18}" class="nxss">private · only lb has a door on your Mac (-p 8090:80)</text>`;
+ const st=p.on||{};
+ for(const id in N){const n=N[id],state=st[id]||'';
+  h+=`<g class="nxn nx-${n.c} ${state}" transform="translate(${n.x-n.w/2} ${n.y-n.h/2})"><rect width="${n.w}" height="${n.h}" rx="12" class="${id.startsWith('app')?'nxbox':''}"/><text x="${n.w/2}" y="${n.h/2-4}" class="nxt">${esc(n.t)}</text><text x="${n.w/2}" y="${n.h/2+15}" class="nxs">${esc(n.s)}</text></g>`;
+  if(p.tag&&p.tag[id]){const [tx,tc]=p.tag[id];const tw=Math.min(tx.length*7.6+22,id==='lb'?230:180);h+=`<g class="nxtag ${tc}" transform="translate(${n.x} ${n.y-n.h/2-14})"><rect x="${-tw/2}" y="-13" width="${tw}" height="24" rx="12"/><text y="4">${esc(tx)}</text></g>`}}
+ (p.e||[]).forEach((e,i)=>{const [a,b,lab,kind]=e;const back=kind==='back',bad=kind==='bad';const P=pathFor(a,b,back);const cls=bad?'bad':(back?'back':'');
+  h+=`<path id="sxp${i}" d="${P.d}" class="nxe ${cls}" marker-end="url(#${bad?'sxb':back?'sxg':'sxa'})"/>`;
+  if(!RM)h+=`<circle r="7" class="nxpk ${cls}"><animateMotion dur="${back?1.6:1.2}s" repeatCount="indefinite" ${bad?'keyPoints="0;0.85;0.85" keyTimes="0;0.6;1" calcMode="linear"':''}><mpath href="#sxp${i}"/></animateMotion></circle>`;
+  if(lab)h+=`<text x="${P.mx}" y="${P.my-10}" class="nxel ${cls}">${esc(lab)}</text>`});
+ $n('sxsvg').innerHTML=h;
+ const t=p.tally||[0,0],tot=t[0]+t[1]||1;
+ $n('sxtally').innerHTML=`<span class="sxt a1"><b>app1</b> ${t[0]}<i style="width:${t[0]/tot*100}%"></i></span><span class="sxt a2"><b>app2</b> ${t[1]}<i style="width:${t[1]/tot*100}%"></i></span>`;
+ $n('sxh').textContent=`${k+1}. ${p.t}`;$n('sxhg').textContent=p.g;$n('sxhg').hidden=!both;
+ $n('sxen').textContent=p.en;$n('sxgu').textContent=p.gu;$n('sxgu').hidden=!both;
+ const lines=[];for(let j=0;j<=k;j++)(s.steps[j].term||[]).forEach(l=>lines.push(l));
+ $n('sxterm').innerHTML=lines.map(l=>`<div class="${/^\$/.test(l)?'c':/^#/.test(l)?'m':/emerg|\[error\]|failed| 502|Exited|✗/.test(l)?'x':/ 200$|successful|syntax is ok|15 Hostname/.test(l)?'h':''}">${esc(l)||'&nbsp;'}</div>`).join('')||'<div class="m"># nothing yet</div>';
+ const sb=$n('sxstat'),fin=p.st||null;sb.className='nxstat '+(fin?fin[1]:'');sb.textContent=fin?fin[0]:'…';
+ $n('sxdots').innerHTML=s.steps.map((x,j)=>`<button type="button" data-j="${j}" aria-label="Step ${j+1}: ${esc(x.t)}" aria-current="${j===k}">${j+1}</button>`).join('');
+ $n('sxprev').disabled=k===0&&sc===0;$n('sxnext').textContent=k<s.steps.length-1?'Next →':(sc<S.length-1?'Next scenario →':'Start again');
+ [...$n('sxsc').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===sc)));
+ $n('sxlang').textContent=both?'Showing: ગુજરાતી + English':'Showing: English only';
+ if(say&&typeof audioOn!=='undefined'&&audioOn&&typeof speak==='function')speak(p.t+'. '+p.en)}
+function next(){const s=S[sc];if(k<s.steps.length-1)k++;else{sc=(sc+1)%S.length;k=0}draw(1)}
+function prev(){if(k>0)k--;else if(sc>0){sc--;k=S[sc].steps.length-1}draw(1)}
+function stopPlay(){if(timer){clearInterval(timer);timer=null}const b=$n('sxplay');if(b)b.textContent='Play'}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const el=$n('sdx');if(built&&el&&!el.hidden){const o=L;setLay();if(o!==L)draw()}},150)});
+function build(){if(built)return;built=true;
+ $n('sxsc').innerHTML=S.map((s,j)=>`<button type="button" class="nxchip ${s.cls}" data-s="${j}" aria-pressed="false">${esc(s.lab)}</button>`).join('');
+ $n('sxsc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;stopPlay();sc=+b.dataset.s;k=0;draw(1)});
+ $n('sxdots').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;stopPlay();k=+b.dataset.j;draw(1)});
+ $n('sxnext').addEventListener('click',()=>{stopPlay();next()});$n('sxprev').addEventListener('click',()=>{stopPlay();prev()});
+ $n('sxplay').addEventListener('click',()=>{if(timer){stopPlay();return}$n('sxplay').textContent='Pause';timer=setInterval(()=>{const s=S[sc];if(k>=s.steps.length-1){stopPlay();return}k++;draw(1)},4200)});
+ $n('sxlang').addEventListener('click',()=>{both=!both;try{localStorage.setItem('dvl-netx-lang',both?'both':'en')}catch(err){}draw()});
+ $n('sxtoday').innerHTML=`<thead><tr><th>Command</th><th>What it does</th><th>What the output meant</th><th>ગુજરાતીમાં</th></tr></thead><tbody>${TODAY.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody>`;
+ $n('sxmist').innerHTML=MIST.map(m=>`<li><code>${esc(m[0])}</code><span>${esc(m[1])}</span></li>`).join('');
+ $n('sxsent').innerHTML=SENT.map(x=>`<li>${esc(x)}</li>`).join('');
+ draw()}
+return{show(on){const el=$n('sdx');if(!el)return;el.hidden=!on;if(on)build();else stopPlay()},stop:stopPlay}})();
+
+</script>
 <script>
 {
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -731,7 +1180,7 @@ function openModule(m,push){
   $('prog').textContent=`Module ${m+1} of ${M.length}`;
   $('stepper').innerHTML=mod.steps.map((s,k)=>`<li><button type="button" data-k="${k}"><b>${k+1}</b>${e(s.k)}</button></li>`).join('');
   if(location.hash!=='#'+mod.id)history.replaceState(null,'','#'+mod.id);
-  renderMods();render();renderQuiz();
+  renderMods();render();renderQuiz();NETX.show(mod.id==='networking');SDX.show(mod.id==='system-design');
 }
 function go(i){const mod=M[st.m];
   if(i>=mod.steps.length){
@@ -1141,7 +1590,7 @@ function show(){build();if(!S)start(Object.keys(saved).length?Math.min(M.findInd
 return {show,_test:{fresh:()=>{fresh();setEnv()},run:runLine,get S(){return S},M,start:i=>{cur=i;fresh();M[i].setup();setEnv()},H,complete}};
 })();
 
-function showPractice(){stop();renderMods();GQ.stopAll();$('gameView').hidden=true;$('gameBtn').setAttribute('aria-current','false');$('lessonView').hidden=true;$('practiceView').hidden=false;[...$('mods').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current','false'));$('practiceBtn').setAttribute('aria-current','true');$('prog').textContent='Daily practice';if(location.hash!=='#practice')history.replaceState(null,'','#practice');PRX.show()}
+function showPractice(){stop();NETX.stop();SDX.stop();renderMods();GQ.stopAll();$('gameView').hidden=true;$('gameBtn').setAttribute('aria-current','false');$('lessonView').hidden=true;$('practiceView').hidden=false;[...$('mods').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current','false'));$('practiceBtn').setAttribute('aria-current','true');$('prog').textContent='Daily practice';if(location.hash!=='#practice')history.replaceState(null,'','#practice');PRX.show()}
 $('practiceBtn').addEventListener('click',()=>{showPractice();window.scrollTo({top:0})});
 /* ===== Command Quest: type-the-command game ===== */
 const GQ=(()=>{
@@ -1320,7 +1769,7 @@ function stopAll(){if(G)clearInterval(G.timer)}
 return {show,stopAll,_test:{Q,match,norm}};
 })();
 
-function showGame(){stop();renderMods();$('lessonView').hidden=true;$('practiceView').hidden=true;$('gameView').hidden=false;[...$('mods').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current','false'));$('practiceBtn').setAttribute('aria-current','false');$('gameBtn').setAttribute('aria-current','true');$('prog').textContent='Command Quest';if(location.hash!=='#game')history.replaceState(null,'','#game');GQ.show(()=>passed)}
+function showGame(){stop();NETX.stop();SDX.stop();renderMods();$('lessonView').hidden=true;$('practiceView').hidden=true;$('gameView').hidden=false;[...$('mods').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current','false'));$('practiceBtn').setAttribute('aria-current','false');$('gameBtn').setAttribute('aria-current','true');$('prog').textContent='Command Quest';if(location.hash!=='#game')history.replaceState(null,'','#game');GQ.show(()=>passed)}
 $('gameBtn').addEventListener('click',()=>{showGame();window.scrollTo({top:0})});
 const fromHash=()=>{const k=M.findIndex(m=>'#'+m.id===location.hash);return k<0?0:k};
 addEventListener('hashchange',()=>{if(location.hash==='#practice'){showPractice();return}if(location.hash==='#game'){showGame();return}const k=fromHash();if(k!==st.m)openModule(k,false)});
